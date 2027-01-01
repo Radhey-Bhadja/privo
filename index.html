@@ -1476,6 +1476,27 @@
       text-transform: uppercase;
     }
 
+    .reel-hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #A78BFA;
+    }
+
+    .reel-hero-eyebrow i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #A78BFA;
+      box-shadow: 0 0 10px rgba(167, 139, 250, 0.9);
+    }
+
     .reel-hero-sub {
       display: block;
       margin-top: 8px;
@@ -1486,6 +1507,57 @@
       text-transform: uppercase;
       color: #475569;
       padding-left: 0.42em;
+    }
+
+    .reel-hero-desc {
+      display: block;
+      margin: 10px auto 0;
+      max-width: 30ch;
+      white-space: normal;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: clamp(12px, 1.25vw, 13.5px);
+      font-weight: 400;
+      line-height: 1.5;
+      color: rgba(212, 212, 216, 0.62);
+    }
+
+    .reel-hero-scroll {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(228, 228, 231, 0.48);
+    }
+
+    /* Bright dark-mode jewel vector shield inside topbar */
+    .tb-shield-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+    .tb-shield-svg .tbs-stroke {
+      fill: none;
+      stroke: #E4DEFF;
+      stroke-width: 13;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .tb-shield-svg .tbs-mesh {
+      fill: none;
+      stroke: #B8AEF0;
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .tb-shield-svg .tbs-node {
+      fill: #34D399;
+      filter: drop-shadow(0 0 3px rgba(52, 211, 153, 0.85));
     }
 
     /* Sharp cinema rectangular frames stacked edge-to-edge (NOT rounded pills!) */
@@ -3526,17 +3598,17 @@
         letter-spacing: 0.24em;
       }
 
-      /* Dark frosted Privo badge in mobile Sites & About header (<= 768px only) */
+      /* Bright dark-mode Privo shield badge in mobile Sites & About header (<= 768px only) */
       body.mode-reel .tb-logo-box,
       body.mode-about .tb-logo-box {
-        background: rgba(14, 14, 22, 0.92) !important;
-        border: 1px solid rgba(255, 255, 255, 0.16) !important;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+        background: linear-gradient(145deg, #18152B 0%, #0A0912 100%) !important;
+        border: 1px solid rgba(196, 181, 253, 0.42) !important;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.72), 0 0 18px -6px rgba(124, 58, 237, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+        padding: 5px !important;
       }
-      body.mode-reel .tb-logo-box img,
-      body.mode-about .tb-logo-box img {
-        filter: invert(1) hue-rotate(180deg) brightness(1.08);
-        mix-blend-mode: screen !important;
+      body.mode-reel .tb-logo-box .tb-shield-svg,
+      body.mode-about .tb-logo-box .tb-shield-svg {
+        filter: drop-shadow(0 0 5px rgba(167, 139, 250, 0.45));
       }
 
       /* Subtle minimal tagline directly beneath the dark PRIVO wordmark */
@@ -3852,6 +3924,31 @@
       }
 
       /* Mobile-Only Smooth Sites Filmstrip Polish (#reel-shell <= 768px) */
+      #reel-shell .reel-hero-mark {
+        bottom: calc(100% + 22px);
+      }
+      #reel-shell .reel-hero-eyebrow {
+        margin-bottom: 6px;
+        font-size: 8.5px;
+      }
+      #reel-shell .reel-hero-word {
+        font-size: clamp(2.8rem, 12vw, 3.6rem);
+      }
+      #reel-shell .reel-hero-sub {
+        margin-top: 6px;
+        font-size: 9.5px;
+        letter-spacing: 0.34em;
+        color: rgba(228, 228, 231, 0.72) !important;
+      }
+      #reel-shell .reel-hero-desc {
+        margin-top: 7px;
+        font-size: 11.5px;
+        line-height: 1.42;
+      }
+      #reel-shell .reel-hero-scroll {
+        margin-top: 8px;
+        font-size: 8.5px;
+      }
       #reel-shell .reel-track {
         gap: 16px;
       }
@@ -3958,9 +4055,10 @@
     }
 
     body.mode-reel .tb-logo-box {
-      background: rgba(255, 255, 255, 0.96) !important;
-      border-color: rgba(255, 255, 255, 0.25) !important;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
+      background: linear-gradient(145deg, #18152B 0%, #0A0912 100%) !important;
+      border: 1px solid rgba(196, 181, 253, 0.42) !important;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.68), 0 0 18px -6px rgba(124, 58, 237, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+      padding: 5px !important;
     }
 
     body.mode-reel .tb-capsule {
@@ -4149,10 +4247,15 @@
       --pl-accent: #A78BFA !important;
       --pl-emerald: #34D399 !important;
       --pl-ink: #FFFFFF !important;
-      --pl-shield-ink: #F4F4F5 !important;
+      --pl-shield-ink: #DDD6FE !important;
       --pl-cream: #09090D !important;
       --pl-cream-deep: #0D0D14 !important;
       color: #F4F4F5 !important;
+    }
+
+    #privo-preloader .pl-node {
+      fill: #34D399 !important;
+      filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.8));
     }
 
     #privo-preloader .pl-shutter {
@@ -4296,9 +4399,10 @@
     body.mode-about .tb-brand-name { color: #FFFFFF !important; }
     body.mode-about .tb-brand-sub { color: rgba(212, 212, 216, 0.56) !important; }
     body.mode-about .tb-logo-box {
-      background: rgba(255, 255, 255, 0.96) !important;
-      border-color: rgba(255, 255, 255, 0.25) !important;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
+      background: linear-gradient(145deg, #18152B 0%, #0A0912 100%) !important;
+      border: 1px solid rgba(196, 181, 253, 0.42) !important;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.68), 0 0 18px -6px rgba(124, 58, 237, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+      padding: 5px !important;
     }
     body.mode-about .tb-capsule {
       background: rgba(255, 255, 255, 0.06) !important;
@@ -4952,7 +5056,7 @@
     <div class="mf-final" id="mf-final">
       <span class="mf-final-kicker"><i></i>Zero-Trace Web Suite</span>
       <div class="mf-cta-halo">
-        <div class="mf-swipe-track" id="mf-swipe-track" role="button" tabindex="0" aria-label="Swipe right or tap to explore our private sites">
+        <div class="mf-swipe-track" id="mf-swipe-track" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Swipe right to explore our private sites">
           <div class="mf-swipe-fill" id="mf-swipe-fill" aria-hidden="true"></div>
           <span class="mf-swipe-label" id="mf-swipe-label">
             <span>Swipe to explore sites</span>
@@ -4974,7 +5078,17 @@
   <header id="privo-topbar">
     <a href="#home" onclick="navigate('intro', event)" class="tb-brand">
       <div class="tb-logo-box">
-        <img src="logo-shield.png" alt="Privo Shield" />
+        <svg class="tb-shield-svg" viewBox="0 0 280 280" aria-label="Privo Shield">
+          <path class="tbs-mesh" d="M 62 88 L 140 60 M 140 60 L 218 88 M 140 60 L 140 100 M 62 88 L 108 108 M 62 88 Q 52 152 98 214 M 98 214 Q 123 208 140 194 M 98 214 L 140 242" />
+          <path class="tbs-stroke" d="M 239 135 C 243 111 244 86 243 62 C 206 62 170 46 140 22 C 110 46 74 62 37 62 C 36 90 36 118 42 138 C 56 170 96 194 140 194 C 178 194 211 176 229 148" />
+          <path class="tbs-stroke" d="M 42 162 C 53 206 87 247 140 270 C 193 247 227 206 236 162 C 237 154 233 150 228 146 C 204 114 173 100 140 100 C 106 100 75 114 51 144" />
+          <circle class="tbs-stroke" cx="140" cy="147" r="37" />
+          <circle class="tbs-node" cx="140" cy="60" r="10.5" />
+          <circle class="tbs-node" cx="62" cy="88" r="9.5" />
+          <circle class="tbs-node" cx="218" cy="88" r="9.5" />
+          <circle class="tbs-node" cx="98" cy="214" r="9.5" />
+          <circle class="tbs-node" cx="140" cy="242" r="9.5" />
+        </svg>
       </div>
       <div class="tb-brand-text">
         <span class="tb-brand-name">Privo</span>
@@ -5029,8 +5143,11 @@
 
         <!-- Giant Display Title above Slide 01 (scrolls smoothly upward with the filmstrip!) -->
         <div id="reel-hero-mark" class="reel-hero-mark" aria-hidden="true">
+          <span class="reel-hero-eyebrow"><i></i>06 Private Utilities</span>
           <span class="reel-hero-word">Privo</span>
           <span class="reel-hero-sub">Zero-Trace Suite</span>
+          <span class="reel-hero-desc">Client-side tools that vanish when you close the tab.</span>
+          <span class="reel-hero-scroll">Scroll to explore ↓</span>
         </div>
 
         <!-- Frame 01: Group Chat — Authentic Studio Messenger Demo -->
@@ -8043,9 +8160,16 @@
           dragging = false;
           swipeTrack.classList.remove('is-dragging');
           const p = maxDrag > 0 ? curX / maxDrag : 0;
-          // Complete on deliberate swipe (> 65%) OR clean tap (< 8px move)
-          if (p >= 0.65 || curX < 8) {
+          // Mobile view: SWIPE ONLY — never redirect on a plain click/tap!
+          if (p >= 0.65) {
             completeSwipe();
+          } else if (curX < 10) {
+            // Subtle spring nudge to hint "swipe right" without redirecting
+            swipeKnob.style.transform = 'translate3d(18px, 0, 0)';
+            swipeFill.style.width = '76px';
+            window.setTimeout(() => {
+              if (!dragging && !swipeUnlocked) resetSwipeVisual();
+            }, 220);
           } else {
             resetSwipeVisual();
           }
