@@ -3481,9 +3481,9 @@
         pointer-events: none;
       }
 
-      /* Full-screen Retina 60fps Canvas */
+      /* Full-screen Retina 60fps Canvas (fixed viewport lock prevents DPR drift) */
       #mf-canvas {
-        position: absolute;
+        position: fixed;
         inset: 0;
         width: 100%;
         height: 100%;
@@ -3492,47 +3492,54 @@
         touch-action: none;
       }
 
-      /* Subtle cinema film-grain & vignette frame */
+      /* Subtle cinema vignette frame */
       .mf-vignette {
         position: absolute;
         inset: 0;
         z-index: 2;
         pointer-events: none;
-        background: radial-gradient(ellipse 84% 72% at 50% 48%, transparent 32%, rgba(2, 2, 5, 0.68) 100%);
+        background: radial-gradient(ellipse 84% 72% at 50% 48%, transparent 34%, rgba(2, 2, 5, 0.72) 100%);
       }
 
-      /* Whisper-subtle Skip button during playback only */
-      .mf-skip {
+      /* Whisper-subtle cinema act micro-captions during the 8s privacy film */
+      .mf-act-cap {
         position: absolute;
-        top: max(18px, env(safe-area-inset-top, 0px) + 12px);
-        right: 18px;
-        z-index: 10;
-        padding: 7px 14px;
-        border-radius: 9999px;
-        background: rgba(255, 255, 255, 0.07);
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        color: rgba(244, 244, 245, 0.78);
+        left: 24px;
+        right: 24px;
+        top: 66%;
+        z-index: 6;
+        text-align: center;
         font-family: "JetBrains Mono", ui-monospace, monospace;
         font-size: 9.5px;
         font-weight: 700;
-        letter-spacing: 0.16em;
+        letter-spacing: 0.34em;
         text-transform: uppercase;
-        cursor: pointer;
-        transition: opacity 0.36s ease, transform 0.36s ease, background-color 0.2s ease, color 0.2s ease;
-      }
-      .mf-skip:active {
-        background: #FFFFFF;
-        color: #09090D;
-      }
-      #mob-film.mf-ended .mf-skip {
-        opacity: 0;
-        transform: translateY(-8px);
+        color: rgba(228, 228, 231, 0.72);
         pointer-events: none;
+        opacity: 0;
+        transform: translate3d(0, 10px, 0);
+        transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), letter-spacing 0.7s ease;
+      }
+      .mf-act-cap.is-on {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        letter-spacing: 0.24em;
       }
 
-      /* Subtle minimal tagline directly beneath the PRIVO wordmark */
+      /* Dark frosted Privo badge in mobile Sites & About header (<= 768px only) */
+      body.mode-reel .tb-logo-box,
+      body.mode-about .tb-logo-box {
+        background: rgba(14, 14, 22, 0.92) !important;
+        border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+      }
+      body.mode-reel .tb-logo-box img,
+      body.mode-about .tb-logo-box img {
+        filter: invert(1) hue-rotate(180deg) brightness(1.08);
+        mix-blend-mode: screen !important;
+      }
+
+      /* Subtle minimal tagline directly beneath the dark PRIVO wordmark */
       .mf-top-sub {
         position: absolute;
         left: 0;
@@ -3594,13 +3601,13 @@
         pointer-events: none;
       }
 
-      /* FINALE: Dead-center minimalistic CTA button revealed smoothly once film ends */
+      /* FINALE: Dead-center smoked liquid-glass Swipe-to-Explore pill */
       .mf-final {
         position: absolute;
         left: 50%;
         top: 58%;
         z-index: 12;
-        width: min(82vw, 316px);
+        width: min(84vw, 326px);
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -3647,147 +3654,160 @@
         border-radius: 9999px;
         background: linear-gradient(
           135deg,
-          rgba(255, 255, 255, 0.62) 0%,
+          rgba(255, 255, 255, 0.56) 0%,
           rgba(196, 181, 253, 0.28) 38%,
-          rgba(255, 255, 255, 0.1) 62%,
-          rgba(253, 186, 116, 0.44) 100%
+          rgba(255, 255, 255, 0.1) 64%,
+          rgba(253, 186, 116, 0.4) 100%
         );
         box-shadow:
-          0 22px 54px -14px rgba(0, 0, 0, 0.8),
-          0 0 32px -10px rgba(139, 92, 246, 0.42);
+          0 22px 54px -14px rgba(0, 0, 0, 0.85),
+          0 0 30px -12px rgba(139, 92, 246, 0.4);
       }
       .mf-cta-halo::before {
         content: "";
         position: absolute;
         inset: -12px;
         border-radius: 9999px;
-        background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.44) 0%, rgba(251, 146, 60, 0.18) 56%, transparent 78%);
+        background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.34) 0%, rgba(251, 146, 60, 0.14) 56%, transparent 78%);
         filter: blur(18px);
         z-index: -1;
         animation: mf-halo 4s ease-in-out infinite;
         pointer-events: none;
       }
 
-      .mf-cta-btn {
+      /* Smoked liquid-glass Swipe Track */
+      .mf-swipe-track {
         position: relative;
         width: 100%;
-        min-height: 54px;
-        padding: 6px 6px 6px 24px;
+        height: 58px;
         border-radius: 9999px;
-        border: none;
         background: linear-gradient(
           180deg,
-          rgba(255, 255, 255, 0.17) 0%,
-          rgba(255, 255, 255, 0.065) 54%,
-          rgba(196, 181, 253, 0.1) 100%
+          rgba(24, 20, 38, 0.72) 0%,
+          rgba(12, 11, 20, 0.62) 100%
         );
-        backdrop-filter: blur(24px) saturate(190%);
-        -webkit-backdrop-filter: blur(24px) saturate(190%);
-        color: #FFFFFF;
-        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.42);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        font-size: 13.5px;
-        font-weight: 600;
-        letter-spacing: -0.01em;
-        white-space: nowrap;
+        backdrop-filter: blur(26px) saturate(185%);
+        -webkit-backdrop-filter: blur(26px) saturate(185%);
         overflow: hidden;
-        cursor: pointer;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        cursor: grab;
         box-shadow:
-          inset 0 1px 0.5px rgba(255, 255, 255, 0.58),
-          inset 0 -1px 1px rgba(0, 0, 0, 0.3),
-          inset 0 14px 24px -12px rgba(255, 255, 255, 0.22);
-        transition:
-          transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
-          background 0.22s ease,
-          box-shadow 0.22s ease;
+          inset 0 1px 0.5px rgba(255, 255, 255, 0.44),
+          inset 0 -1px 1px rgba(0, 0, 0, 0.45),
+          inset 0 14px 24px -12px rgba(255, 255, 255, 0.12);
       }
-      .mf-cta-btn::before {
+      .mf-swipe-track.is-dragging {
+        cursor: grabbing;
+      }
+      .mf-swipe-track::before {
         content: "";
         position: absolute;
-        left: 14px;
-        right: 14px;
+        left: 16px;
+        right: 16px;
         top: 1px;
-        height: 44%;
+        height: 40%;
         border-radius: 9999px;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0));
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0));
         pointer-events: none;
+        z-index: 2;
       }
-      .mf-cta-btn::after {
+      .mf-swipe-track::after {
         content: "";
         position: absolute;
         top: 0;
         bottom: 0;
         left: 0;
         width: 34%;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
         transform: translateX(-140%) skewX(-22deg);
-        animation: mf-sheen 4.6s ease-in-out infinite;
+        animation: mf-sheen 4.2s ease-in-out infinite;
         pointer-events: none;
-      }
-      .mf-cta-btn:active {
-        transform: scale(0.965);
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.25) 0%,
-          rgba(255, 255, 255, 0.12) 54%,
-          rgba(196, 181, 253, 0.16) 100%
-        );
+        z-index: 2;
       }
 
-      .mf-cta-arrow {
-        position: relative;
+      /* Liquid gradient trail filling smoothly behind the dragged knob */
+      .mf-swipe-fill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 58px;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, rgba(124, 58, 237, 0.55) 0%, rgba(196, 181, 253, 0.36) 55%, rgba(253, 186, 116, 0.46) 100%);
+        pointer-events: none;
         z-index: 1;
-        width: 40px;
-        height: 40px;
+        transition: width 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .mf-swipe-track.is-dragging .mf-swipe-fill {
+        transition: none;
+      }
+
+      .mf-swipe-label {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-left: 34px;
+        padding-right: 16px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: rgba(255, 255, 255, 0.92);
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+        pointer-events: none;
+        z-index: 3;
+        white-space: nowrap;
+        gap: 6px;
+        transition: opacity 0.25s ease;
+      }
+      .mf-swipe-chev {
+        color: rgba(196, 181, 253, 0.72);
+        font-size: 13px;
+        letter-spacing: -2px;
+        animation: mf-chev-nudge 1.8s ease-in-out infinite;
+      }
+      @keyframes mf-chev-nudge {
+        0%, 100% { transform: translateX(0); opacity: 0.45; }
+        50%      { transform: translateX(4px); opacity: 1; }
+      }
+
+      /* Draggable Frosted Crystal Arrow Knob */
+      .mf-swipe-knob {
+        position: absolute;
+        left: 6px;
+        top: 6px;
+        width: 46px;
+        height: 46px;
         border-radius: 50%;
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 100%);
-        border: 1px solid rgba(255, 255, 255, 0.34);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.44);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
         color: #FFFFFF;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 15px;
-        flex-shrink: 0;
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.48),
-          0 6px 16px -4px rgba(0, 0, 0, 0.42);
-        transition: transform 0.2s ease, background 0.2s ease;
-      }
-      .mf-cta-btn:active .mf-cta-arrow {
-        transform: translateX(3px);
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.4) 0%, rgba(196, 181, 253, 0.22) 100%);
-      }
-
-      .mf-sub-actions {
-        display: inline-flex;
-        align-items: center;
-        gap: 16px;
-        margin-top: 2px;
-      }
-      .mf-ghost-link {
-        background: none;
-        border: none;
-        padding: 4px 2px;
-        font-family: "JetBrains Mono", ui-monospace, monospace;
-        font-size: 9.5px;
+        font-size: 17px;
         font-weight: 600;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: rgba(212, 212, 216, 0.56);
-        cursor: pointer;
-        transition: color 0.18s ease;
+        z-index: 4;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.65),
+          0 8px 20px -4px rgba(0, 0, 0, 0.52),
+          0 0 18px -6px rgba(167, 139, 250, 0.55);
+        transform: translate3d(0, 0, 0);
+        transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+        will-change: transform;
       }
-      .mf-ghost-link:active {
-        color: #FFFFFF;
+      .mf-swipe-track.is-dragging .mf-swipe-knob {
+        transition: none;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.48) 0%, rgba(196, 181, 253, 0.28) 100%);
       }
-      .mf-sep {
-        width: 3px;
-        height: 3px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.24);
+      .mf-swipe-track.is-done .mf-swipe-knob {
+        background: linear-gradient(145deg, #FFFFFF 0%, #EDE9FE 100%);
+        color: #09090D;
       }
 
       /* Minimalistic downside text balancing the bottom negative space */
@@ -3902,7 +3922,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .mf-cta-halo::before, .mf-cta-btn::after { animation: none !important; }
+      .mf-cta-halo::before, .mf-swipe-track::after, .mf-swipe-chev { animation: none !important; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -4915,10 +4935,11 @@
     <canvas id="mf-canvas" aria-label="PRIVO"></canvas>
     <div class="mf-vignette" aria-hidden="true"></div>
 
-    <!-- Whisper-subtle Skip button during quick crystallization -->
-    <button type="button" id="mf-skip" class="mf-skip" aria-label="Skip intro animation">Skip</button>
+    <!-- Whisper-subtle cinema act micro-captions -->
+    <div class="mf-act-cap" id="mf-cap-1" aria-hidden="true">Signal Dissolved</div>
+    <div class="mf-act-cap" id="mf-cap-2" aria-hidden="true">Zero Persistence &bull; In Memory</div>
 
-    <!-- Minimalistic tagline directly below the PRIVO wordmark -->
+    <!-- Minimalistic tagline directly below the dark PRIVO wordmark -->
     <div class="mf-top-sub">
       <strong>Privacy, without a trace.</strong>
       <span>Ephemeral web tools that live only in memory.</span>
@@ -4927,19 +4948,18 @@
     <!-- Hairline film progress indicator -->
     <div class="mf-prog" aria-hidden="true"><i id="mf-prog-fill"></i></div>
 
-    <!-- Finale: Dead-center button revealed smoothly when animation completes -->
+    <!-- Finale: Dead-center smoked liquid-glass Swipe-to-Explore pill -->
     <div class="mf-final" id="mf-final">
       <span class="mf-final-kicker"><i></i>Zero-Trace Web Suite</span>
       <div class="mf-cta-halo">
-        <button type="button" class="mf-cta-btn" onclick="enterSites()">
-          <span>Explore Our Private Sites</span>
-          <span class="mf-cta-arrow" aria-hidden="true">→</span>
-        </button>
-      </div>
-      <div class="mf-sub-actions">
-        <button type="button" class="mf-ghost-link" onclick="navigate('about', event)">About</button>
-        <span class="mf-sep" aria-hidden="true"></span>
-        <button type="button" class="mf-ghost-link" id="mf-replay">↺ Replay</button>
+        <div class="mf-swipe-track" id="mf-swipe-track" role="button" tabindex="0" aria-label="Swipe right or tap to explore our private sites">
+          <div class="mf-swipe-fill" id="mf-swipe-fill" aria-hidden="true"></div>
+          <span class="mf-swipe-label" id="mf-swipe-label">
+            <span>Swipe to explore sites</span>
+            <span class="mf-swipe-chev" aria-hidden="true">››</span>
+          </span>
+          <span class="mf-swipe-knob" id="mf-swipe-knob" aria-hidden="true">→</span>
+        </div>
       </div>
     </div>
 
@@ -7447,18 +7467,24 @@
       window.PrivoAbout = { animateCounts };
     })();
 
-    /* ==================== FULL-SCREEN MOBILE CINEMA INTRO FILM (<= 768px) ==================== */
+    /* ==================== FULL-SCREEN 8S MOBILE PRIVACY FILM (<= 768px) ==================== */
     (function () {
       const film = document.getElementById('mob-film');
       const canvas = document.getElementById('mf-canvas');
       if (!film || !canvas) return;
       const ctx = canvas.getContext('2d');
 
-      const skipBtn = document.getElementById('mf-skip');
-      const replayBtn = document.getElementById('mf-replay');
       const progFill = document.getElementById('mf-prog-fill');
+      const cap1 = document.getElementById('mf-cap-1');
+      const cap2 = document.getElementById('mf-cap-2');
 
-      const DURATION = 2650; // Crisp minimal crystallization -> PRIVO lifts -> CTA + minimal text
+      // Swipe-to-explore liquid-glass pill refs
+      const swipeTrack = document.getElementById('mf-swipe-track');
+      const swipeFill = document.getElementById('mf-swipe-fill');
+      const swipeKnob = document.getElementById('mf-swipe-knob');
+      const swipeLabel = document.getElementById('mf-swipe-label');
+
+      const DURATION = 8000; // 8.0s premium abstract privacy cinema film
       const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
       const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
       const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -7474,38 +7500,51 @@
       let ended = false;
       let booted = false;
       let waitObserver = null;
+      let resizeObs = null;
+      let swipeUnlocked = false;
 
-      let wordTargets = []; // Dense hex halftone PRIVO dots
+      let wordTargets = []; // Dense hex halftone dark-titanium PRIVO dots
       let dustSeeds = [];   // Delicate ambient floating dust
+      let signalRows = [];  // Act I encrypted horizontal cipher streams
+      let orbitNodes = [];  // Act II ephemeral orbiting nodes
       const ptr = { x: -9999, y: -9999, active: false };
 
-      function buildAssets() {
+      function getViewportSize() {
         const r = film.getBoundingClientRect();
-        if (r.width < 40 || r.height < 40) return;
-        W = Math.round(r.width);
-        H = Math.round(r.height);
-        dpr = Math.min(2, window.devicePixelRatio || 1);
+        const w = r.width >= 40 ? r.width : (window.innerWidth || 390);
+        const h = r.height >= 40 ? r.height : (window.innerHeight || 844);
+        return { w: Math.round(w), h: Math.round(h), d: Math.min(2, window.devicePixelRatio || 1) };
+      }
+
+      function buildAssets() {
+        const { w, h, d } = getViewportSize();
+        if (w < 40 || h < 40) return;
+        W = w;
+        H = h;
+        dpr = d;
         canvas.width = Math.round(W * dpr);
         canvas.height = Math.round(H * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        // Rasterize razor-sharp PRIVO wordmark into dense hex halftone targets
+        // Rasterize PRIVO strictly at 1x CSS logical coordinates so DPR never halves/crops the wordmark
         const off = document.createElement('canvas');
         off.width = W;
         off.height = H;
         const octx = off.getContext('2d');
+        octx.setTransform(1, 0, 0, 1, 0, 0);
+        octx.clearRect(0, 0, W, H);
         octx.fillStyle = '#FFFFFF';
-        let fs = Math.min(W * 0.29, H * 0.145);
+        let fs = Math.min(W * 0.295, H * 0.145);
         octx.font = '800 ' + fs.toFixed(1) + 'px "Plus Jakarta Sans", system-ui, sans-serif';
         const mw = octx.measureText('PRIVO').width || 1;
-        fs = fs * Math.min(1.06, (W * 0.86) / mw);
+        fs = fs * Math.min(1.06, (W * 0.85) / mw);
         octx.font = '800 ' + fs.toFixed(1) + 'px "Plus Jakarta Sans", system-ui, sans-serif';
         octx.textAlign = 'center';
         octx.textBaseline = 'middle';
         octx.fillText('PRIVO', W * 0.5, H * 0.5);
 
         const data = octx.getImageData(0, 0, W, H).data;
-        const stepX = W < 430 ? 3.5 : 4.2;
+        const stepX = W < 430 ? 3.4 : 4.1;
         const stepY = stepX * 0.866;
         wordTargets = [];
         let row = 0;
@@ -7529,22 +7568,59 @@
           }
         }
 
+        // Act I: Minimal abstract encrypted hex stream bands
+        const HEX = '0123456789ABCDEF';
+        signalRows = [];
+        const rows = 11;
+        for (let i = 0; i < rows; i++) {
+          let str = '';
+          for (let k = 0; k < 28; k++) {
+            str += HEX[(i * 7 + k * 5) % 16];
+            if (k % 2 === 1) str += ' ';
+          }
+          signalRows.push({
+            y: H * (0.20 + (i / (rows - 1)) * 0.44),
+            spd: (i % 2 === 0 ? 1 : -1) * (18 + (i % 4) * 7),
+            off: (i * 53) % W,
+            str,
+            a: 0.08 + (i % 3) * 0.055,
+          });
+        }
+
+        // Act II: Ephemeral orbiting light nodes
+        orbitNodes = [];
+        for (let i = 0; i < 24; i++) {
+          orbitNodes.push({
+            ring: i % 6,
+            ang: (i / 24) * Math.PI * 2,
+            spd: (i % 2 === 0 ? 1 : -1) * (0.45 + (i % 4) * 0.16),
+            sz: 1.0 + (i % 3) * 0.55,
+          });
+        }
+
+        // Ambient serene dust
         dustSeeds = [];
-        for (let i = 0; i < 34; i++) {
+        for (let i = 0; i < 32; i++) {
           dustSeeds.push({
             x: Math.random(),
             y: Math.random(),
-            spd: 6 + (i % 5) * 2.2,
+            spd: 5 + (i % 5) * 1.9,
             tw: Math.random() * Math.PI * 2,
-            sz: 0.75 + Math.random() * 0.6,
+            sz: 0.7 + Math.random() * 0.55,
           });
         }
+      }
+
+      function setActCaption(t) {
+        if (cap1) cap1.classList.toggle('is-on', t >= 520 && t < 2350);
+        if (cap2) cap2.classList.toggle('is-on', t >= 2900 && t < 4950);
       }
 
       function finishFilm() {
         if (ended) return;
         ended = true;
         film.classList.add('mf-ended');
+        setActCaption(99999);
         if (progFill) progFill.style.transform = 'scaleX(1)';
       }
 
@@ -7553,6 +7629,16 @@
           raf = null;
           return;
         }
+
+        // Self-healing DPR & viewport lock: eliminates the half-canvas top-left quadrant bug permanently
+        const vp = getViewportSize();
+        const needW = Math.round(vp.w * vp.d);
+        const needH = Math.round(vp.h * vp.d);
+        if (canvas.width !== needW || canvas.height !== needH || W !== vp.w || H !== vp.h || dpr !== vp.d) {
+          buildAssets();
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
         const rawT = ended ? DURATION + (now - startAt) : (now - startAt);
         const t = ended ? DURATION : Math.min(DURATION, rawT);
         const sec = now * 0.001;
@@ -7560,126 +7646,283 @@
         if (!ended && progFill) {
           progFill.style.transform = 'scaleX(' + clamp01(t / DURATION).toFixed(4) + ')';
         }
-        if (!ended && t >= 2250) finishFilm();
+        if (!ended) setActCaption(t);
+        if (!ended && t >= 7520) finishFilm();
 
-        // 1. Velvety obsidian backdrop + serene breathing violet-amber aurora
+        // 1. Deep Obsidian Cinema Base + Subtle Ambient Atmosphere
         ctx.fillStyle = '#040407';
         ctx.fillRect(0, 0, W, H);
 
         const cx = W * 0.5;
-        const liftP = easeInOutCubic(clamp01((t - 1550) / 880));
-        const auroraY = H * (0.46 - 0.145 * liftP);
-        const pulse = 0.86 + 0.14 * Math.sin(sec * 1.05);
+        const liftP = easeInOutCubic(clamp01((t - 6750) / 1000));
+        const wordY = H * (0.47 - 0.185 * liftP);
+        const pulse = 0.88 + 0.12 * Math.sin(sec * 1.0);
 
-        const bg1 = ctx.createRadialGradient(
-          cx - W * 0.16 + Math.sin(sec * 0.42) * 22,
-          auroraY - 30 + Math.cos(sec * 0.34) * 14,
-          10,
+        // Soft global ambient studio glow
+        const amb = ctx.createRadialGradient(
+          cx - W * 0.18 + Math.sin(sec * 0.35) * 20,
+          wordY + Math.cos(sec * 0.28) * 14,
+          12,
           cx,
-          auroraY,
-          Math.max(W, H) * 0.58
+          wordY + 20,
+          Math.max(W, H) * 0.62
         );
-        bg1.addColorStop(0, 'rgba(124, 58, 237, ' + (0.34 * pulse).toFixed(3) + ')');
-        bg1.addColorStop(0.45, 'rgba(67, 56, 202, ' + (0.14 * pulse).toFixed(3) + ')');
-        bg1.addColorStop(1, 'rgba(4, 4, 7, 0)');
-        ctx.fillStyle = bg1;
+        amb.addColorStop(0, 'rgba(124, 58, 237, ' + (0.28 * pulse).toFixed(3) + ')');
+        amb.addColorStop(0.5, 'rgba(55, 48, 163, ' + (0.11 * pulse).toFixed(3) + ')');
+        amb.addColorStop(1, 'rgba(4, 4, 7, 0)');
+        ctx.fillStyle = amb;
         ctx.fillRect(0, 0, W, H);
 
-        const bg2 = ctx.createRadialGradient(
-          cx + W * 0.28 + Math.cos(sec * 0.36) * 18,
-          auroraY + 115,
+        const ambR = ctx.createRadialGradient(
+          cx + W * 0.26,
+          wordY + 120,
           8,
-          cx + W * 0.18,
-          auroraY + 95,
+          cx + W * 0.2,
+          wordY + 100,
           W * 0.72
         );
-        bg2.addColorStop(0, 'rgba(251, 146, 60, ' + (0.15 * pulse).toFixed(3) + ')');
-        bg2.addColorStop(1, 'rgba(4, 4, 7, 0)');
-        ctx.fillStyle = bg2;
+        ambR.addColorStop(0, 'rgba(251, 146, 60, ' + (0.13 * pulse).toFixed(3) + ')');
+        ambR.addColorStop(1, 'rgba(4, 4, 7, 0)');
+        ctx.fillStyle = ambR;
         ctx.fillRect(0, 0, W, H);
 
-        // 2. Subtle opening sonar pulse behind PRIVO crystallization
-        if (t < 1550) {
-          const rt = clamp01(t / 1450);
-          ctx.strokeStyle = 'rgba(196, 181, 253, ' + ((1 - rt) * 0.32).toFixed(3) + ')';
-          ctx.lineWidth = 1.1;
+        // 2. ACT I (0.0s -> 2.65s): Abstract Encrypted Signal Field wiped by Frosted Glass Curtain
+        if (t < 2700) {
+          const aIn = clamp01(t / 480);
+          const aOut = 1 - clamp01((t - 2200) / 480);
+          const actA = aIn * aOut;
+          const wipeP = easeInOutCubic(clamp01((t - 650) / 1600));
+          const wipeX = -W * 0.08 + wipeP * (W * 1.18);
+
+          // Ultra-fine vanishing architectural perspective grid
+          ctx.save();
+          ctx.globalAlpha = actA * 0.65;
+          ctx.strokeStyle = 'rgba(167, 139, 250, 0.14)';
+          ctx.lineWidth = 0.8;
+          const hy = H * 0.43;
+          for (let i = -4; i <= 4; i++) {
+            ctx.beginPath();
+            ctx.moveTo(cx + i * 18, hy);
+            ctx.lineTo(cx + i * W * 0.28, H * 0.92);
+            ctx.stroke();
+          }
+          for (let j = 0; j < 7; j++) {
+            const p = ((j / 7) + (sec * 0.14) % 1);
+            const y = hy + Math.pow(p, 1.9) * (H * 0.48);
+            ctx.globalAlpha = actA * (1 - Math.abs(p - 0.5) * 1.6) * 0.22;
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(W, y);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // Encrypted hex streams clipped to right side of sweeping frosted privacy blade
+          ctx.save();
           ctx.beginPath();
-          ctx.arc(cx, H * 0.46, easeOutExpo(rt) * W * 0.72, 0, Math.PI * 2);
-          ctx.stroke();
+          ctx.rect(wipeX, 0, W - wipeX + 80, H);
+          ctx.clip();
+          ctx.font = '600 10.5px "JetBrains Mono", ui-monospace, monospace';
+          ctx.textBaseline = 'middle';
+          for (let i = 0; i < signalRows.length; i++) {
+            const sr = signalRows[i];
+            const drift = ((sr.off + sec * sr.spd) % W + W) % W - W * 0.25;
+            ctx.fillStyle = 'rgba(196, 181, 253, ' + (sr.a * actA).toFixed(3) + ')';
+            ctx.fillText(sr.str, drift, sr.y);
+            ctx.fillText(sr.str, drift - W * 0.72, sr.y);
+          }
+          ctx.restore();
+
+          // Razor-sharp translucent vertical glass privacy blade sweeping left -> right
+          if (t >= 600 && t <= 2380) {
+            const ba = Math.sin(clamp01((t - 600) / 1780) * Math.PI);
+            const bg = ctx.createLinearGradient(wipeX - 72, 0, wipeX + 18, 0);
+            bg.addColorStop(0, 'rgba(124, 58, 237, 0)');
+            bg.addColorStop(0.75, 'rgba(167, 139, 250, ' + (0.22 * ba).toFixed(3) + ')');
+            bg.addColorStop(1, 'rgba(255, 255, 255, ' + (0.55 * ba).toFixed(3) + ')');
+            ctx.fillStyle = bg;
+            ctx.fillRect(wipeX - 72, 0, 90, H);
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, ' + (0.85 * ba).toFixed(3) + ')';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(wipeX, H * 0.14);
+            ctx.lineTo(wipeX, H * 0.72);
+            ctx.stroke();
+          }
         }
 
-        // 3. Swirling luminous halftone "PRIVO" crystallizing straight into place -> crown lift -> touch scatter
-        const formP = easeOutExpo(clamp01(t / 1480));
-        const wordY = H * (0.46 - 0.175 * liftP); // glides cleanly up to 28.5% above minimal text & button
-        const wordSc = 1 - 0.05 * liftP;
-        const sheenX = ((t - 1050) / 1050) * (W * 1.4) - W * 0.2;
-        const rad = 54, r2 = rad * rad;
+        // 3. ACT II (2.4s -> 5.4s): Optical Frosted Glass Vault Aperture (6 3D rotating rings)
+        if (t >= 2350 && t < 5480) {
+          const openP = easeOutExpo(clamp01((t - 2350) / 1100));
+          const closeP = easeInOutCubic(clamp01((t - 4550) / 880));
+          const cy2 = H * 0.43;
+          const alpha2 = clamp01((t - 2350) / 380) * (1 - clamp01((t - 5150) / 320));
+          const maxR = Math.min(W * 0.36, H * 0.19);
 
-        for (let i = 0; i < wordTargets.length; i++) {
-          const d = wordTargets[i];
-          const gx = cx + d.ox * wordSc;
-          const gy = wordY + d.hy * wordSc;
+          ctx.save();
+          ctx.globalAlpha = alpha2;
 
-          let dx, dy;
-          if (!ended && formP < 0.999) {
-            const spread = 1 - formP;
-            const swAng = spread * 2.0 + d.ph;
-            const offR = spread * (W * 0.44 + Math.abs(d.ox) * 0.58);
-            dx = gx + Math.cos(swAng) * offR;
-            dy = gy + Math.sin(swAng) * offR * 0.62;
-            d.x = dx;
-            d.y = dy;
-            d.vx = 0;
-            d.vy = 0;
-          } else {
-            let tx = gx, ty = gy;
-            if (ptr.active) {
-              const ex = gx - ptr.x;
-              const ey = gy - ptr.y;
-              const d2 = ex * ex + ey * ey;
-              if (d2 < r2 && d2 > 0.01) {
-                const dist = Math.sqrt(d2);
-                const push = Math.pow(1 - dist / rad, 1.35) * 32;
-                tx = gx + (ex / dist) * push;
-                ty = gy + (ey / dist) * push;
-              }
-            }
-            d.vx = (d.vx + (tx - d.x) * 0.14) * 0.72;
-            d.vy = (d.vy + (ty - d.y) * 0.14) * 0.72;
-            d.x += d.vx;
-            d.y += d.vy;
-            dx = d.x;
-            dy = d.y;
-          }
-
-          const disp = Math.abs(dx - gx) + Math.abs(dy - gy);
-          const sheen = Math.max(0, 1 - Math.abs(dx - sheenX) / 56);
-          const shimmer = 0.8 + 0.2 * Math.sin(sec * 2.1 + d.ph);
-          const baseA = Math.min(1, formP * 1.45) * shimmer;
-
-          if (disp > 4 || sheen > 0.42) {
-            ctx.fillStyle = 'rgba(255, 255, 255, ' + Math.min(1, baseA + 0.14).toFixed(3) + ')';
-          } else if (d.col < 0.34) {
-            ctx.fillStyle = 'rgba(210, 198, 255, ' + baseA.toFixed(3) + ')';
-          } else if (d.col < 0.68) {
-            ctx.fillStyle = 'rgba(255, 255, 255, ' + baseA.toFixed(3) + ')';
-          } else {
-            ctx.fillStyle = 'rgba(253, 200, 145, ' + baseA.toFixed(3) + ')';
-          }
-
-          const rr = (disp > 4 ? 1.55 : sheen > 0.3 ? 1.36 : 1.1) * (0.72 + 0.28 * formP);
+          // Subtle luminous dark vault core
+          const cg = ctx.createRadialGradient(cx, cy2, 2, cx, cy2, maxR * 0.9 * (1 - closeP * 0.7));
+          cg.addColorStop(0, 'rgba(196, 181, 253, 0.28)');
+          cg.addColorStop(0.45, 'rgba(124, 58, 237, 0.12)');
+          cg.addColorStop(1, 'rgba(4, 4, 7, 0)');
+          ctx.fillStyle = cg;
           ctx.beginPath();
-          ctx.arc(dx, dy, rr, 0, Math.PI * 2);
+          ctx.arc(cx, cy2, maxR, 0, Math.PI * 2);
           ctx.fill();
+
+          for (let i = 0; i < 6; i++) {
+            const frac = (i + 1) / 6;
+            const r = maxR * frac * (0.25 + 0.75 * openP) * (1 - closeP * 0.88);
+            const tilt = 0.56 + 0.32 * Math.sin(sec * 0.9 + i * 0.7);
+            const rot = (i % 2 === 0 ? 1 : -1) * (sec * (0.35 + i * 0.08) + i * 0.5);
+            ctx.save();
+            ctx.translate(cx, cy2);
+            ctx.rotate(rot);
+            ctx.scale(1, tilt);
+            const rg = ctx.createLinearGradient(-r, -r, r, r);
+            rg.addColorStop(0, i % 3 === 2 ? 'rgba(253, 186, 116, 0.75)' : 'rgba(255, 255, 255, 0.72)');
+            rg.addColorStop(0.5, 'rgba(167, 139, 250, 0.34)');
+            rg.addColorStop(1, 'rgba(255, 255, 255, 0.06)');
+            ctx.strokeStyle = rg;
+            ctx.lineWidth = i === 5 ? 1.5 : 1.1;
+            ctx.beginPath();
+            ctx.arc(0, 0, Math.max(2, r), 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Orbiting ephemeral light specks that curve cleanly around perimeter & dissolve
+          for (let k = 0; k < orbitNodes.length; k++) {
+            const n = orbitNodes[k];
+            const frac = (n.ring + 1) / 6;
+            const r = maxR * frac * (0.25 + 0.75 * openP) * (1 - closeP * 0.88);
+            const tilt = 0.56 + 0.32 * Math.sin(sec * 0.9 + n.ring * 0.7);
+            const rot = (n.ring % 2 === 0 ? 1 : -1) * (sec * (0.35 + n.ring * 0.08) + n.ring * 0.5);
+            const a = n.ang + sec * n.spd;
+            const lx = Math.cos(a) * r;
+            const ly = Math.sin(a) * r * tilt;
+            const px = cx + lx * Math.cos(rot) - ly * Math.sin(rot);
+            const py = cy2 + lx * Math.sin(rot) + ly * Math.cos(rot);
+            ctx.fillStyle = n.ring % 3 === 2 ? 'rgba(253, 186, 116, 0.82)' : 'rgba(255, 255, 255, 0.88)';
+            ctx.beginPath();
+            ctx.arc(px, py, n.sz * (1 - closeP * 0.5), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
         }
 
-        // 4. Whisper-quiet drifting ambient starlight dust
-        const da = clamp01(t / 1200) * 0.34;
+        // 4. ACT III (5.15s -> 6.35s): Horizontal Cinema Flare Line Opening Into Backlit PRIVO Halo
+        if (t >= 5100 && t < 6450) {
+          const fl = clamp01((t - 5100) / 1280);
+          const flA = Math.sin(fl * Math.PI);
+          const flW = easeOutExpo(Math.min(1, fl * 1.4)) * W * 0.96;
+          const fy = H * 0.47;
+          const fg = ctx.createLinearGradient(cx - flW * 0.5, fy, cx + flW * 0.5, fy);
+          fg.addColorStop(0, 'rgba(124, 58, 237, 0)');
+          fg.addColorStop(0.28, 'rgba(167, 139, 250, ' + (0.72 * flA).toFixed(3) + ')');
+          fg.addColorStop(0.5, 'rgba(255, 255, 255, ' + (0.95 * flA).toFixed(3) + ')');
+          fg.addColorStop(0.72, 'rgba(253, 186, 116, ' + (0.62 * flA).toFixed(3) + ')');
+          fg.addColorStop(1, 'rgba(253, 186, 116, 0)');
+          ctx.fillStyle = fg;
+          ctx.fillRect(cx - flW * 0.5, fy - 1.2, flW, 2.4);
+        }
+
+        // 5. ACT III -> IV -> FINALE: Luminous Backlight + DARK-TITANIUM Halftone "PRIVO"
+        if (t >= 5220) {
+          const formP = easeOutExpo(clamp01((t - 5220) / 1520));
+          const wordSc = 1 - 0.04 * liftP;
+          const sheenX = ((t - 6150) / 1080) * (W * 1.4) - W * 0.2;
+
+          // Rich luminous backlit aura carved directly behind the dark engraved PRIVO wordmark
+          const haloA = Math.min(1, formP * 1.35) * (0.86 + 0.14 * Math.sin(sec * 1.15));
+          ctx.save();
+          ctx.translate(cx, wordY);
+          ctx.scale(1.9, 0.62);
+          const bgGlow = ctx.createRadialGradient(0, 0, 8, 0, 0, W * 0.32);
+          bgGlow.addColorStop(0, 'rgba(196, 181, 253, ' + (0.68 * haloA).toFixed(3) + ')');
+          bgGlow.addColorStop(0.5, 'rgba(124, 58, 237, ' + (0.38 * haloA).toFixed(3) + ')');
+          bgGlow.addColorStop(0.82, 'rgba(251, 146, 60, ' + (0.14 * haloA).toFixed(3) + ')');
+          bgGlow.addColorStop(1, 'rgba(4, 4, 7, 0)');
+          ctx.fillStyle = bgGlow;
+          ctx.beginPath();
+          ctx.arc(0, 0, W * 0.32, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // SMALL surgical touch dispersion pointer (rad = 24, push = 13)
+          const rad = 24, r2 = rad * rad;
+
+          for (let i = 0; i < wordTargets.length; i++) {
+            const d = wordTargets[i];
+            const gx = cx + d.ox * wordSc;
+            const gy = wordY + d.hy * wordSc;
+
+            let dx, dy;
+            if (!ended && formP < 0.999) {
+              const spread = 1 - formP;
+              const swAng = spread * 2.1 + d.ph;
+              const offR = spread * (W * 0.42 + Math.abs(d.ox) * 0.56);
+              dx = gx + Math.cos(swAng) * offR;
+              dy = gy + Math.sin(swAng) * offR * 0.58;
+              d.x = dx;
+              d.y = dy;
+              d.vx = 0;
+              d.vy = 0;
+            } else {
+              let tx = gx, ty = gy;
+              if (ptr.active) {
+                const ex = gx - ptr.x;
+                const ey = gy - ptr.y;
+                const d2 = ex * ex + ey * ey;
+                if (d2 < r2 && d2 > 0.01) {
+                  const dist = Math.sqrt(d2);
+                  const push = Math.pow(1 - dist / rad, 1.35) * 13;
+                  tx = gx + (ex / dist) * push;
+                  ty = gy + (ey / dist) * push;
+                }
+              }
+              d.vx = (d.vx + (tx - d.x) * 0.16) * 0.72;
+              d.vy = (d.vy + (ty - d.y) * 0.16) * 0.72;
+              d.x += d.vx;
+              d.y += d.vy;
+              dx = d.x;
+              dy = d.y;
+            }
+
+            const disp = Math.abs(dx - gx) + Math.abs(dy - gy);
+            const sheen = Math.max(0, 1 - Math.abs(dx - sheenX) / 50);
+            const baseA = Math.min(1, formP * 1.45);
+
+            // Dark anodized-obsidian engraved halftone PRIVO with refined metallic sheen glints
+            if (disp > 2.5) {
+              ctx.fillStyle = 'rgba(210, 198, 255, ' + Math.min(1, baseA).toFixed(3) + ')';
+            } else if (sheen > 0.35) {
+              ctx.fillStyle = 'rgba(138, 124, 174, ' + baseA.toFixed(3) + ')';
+            } else if (d.col < 0.34) {
+              ctx.fillStyle = 'rgba(22, 18, 36, ' + (0.94 * baseA).toFixed(3) + ')';
+            } else if (d.col < 0.68) {
+              ctx.fillStyle = 'rgba(15, 13, 24, ' + (0.96 * baseA).toFixed(3) + ')';
+            } else {
+              ctx.fillStyle = 'rgba(34, 22, 26, ' + (0.94 * baseA).toFixed(3) + ')';
+            }
+
+            const rr = (disp > 2.5 ? 1.38 : sheen > 0.35 ? 1.28 : 1.18) * (0.72 + 0.28 * formP);
+            ctx.beginPath();
+            ctx.arc(dx, dy, rr, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // 6. Quiet drifting starlight dust
+        const da = clamp01(t / 1400) * 0.3;
         for (let i = 0; i < dustSeeds.length; i++) {
           const p = dustSeeds[i];
           const px = (p.x * W + sec * p.spd) % W;
-          const py = p.y * H + Math.sin(sec * 0.55 + p.tw) * 14;
-          const a = da * (0.35 + 0.65 * Math.sin(sec * 1.6 + p.tw));
+          const py = p.y * H + Math.sin(sec * 0.5 + p.tw) * 12;
+          const a = da * (0.35 + 0.65 * Math.sin(sec * 1.5 + p.tw));
           ctx.fillStyle = 'rgba(255, 255, 255, ' + a.toFixed(3) + ')';
           ctx.beginPath();
           ctx.arc(px, py, p.sz, 0, Math.PI * 2);
@@ -7691,10 +7934,13 @@
 
       function startPlayback() {
         if (!isMobIntro()) return;
+        swipeUnlocked = false;
+        resetSwipeVisual();
         buildAssets();
         ended = false;
         film.classList.remove('mf-ended', 'mf-leaving');
         if (progFill) progFill.style.transform = 'scaleX(0)';
+        setActCaption(0);
         if (prefersReduced()) {
           startAt = performance.now() - DURATION;
           finishFilm();
@@ -7723,16 +7969,7 @@
         }
       }
 
-      function skipToEnd() {
-        if (!isMobIntro()) return;
-        startAt = performance.now() - DURATION;
-        finishFilm();
-        if (!raf) raf = window.requestAnimationFrame(renderFrame);
-      }
-
-      if (skipBtn) skipBtn.addEventListener('click', skipToEnd);
-      if (replayBtn) replayBtn.addEventListener('click', startPlayback);
-
+      // Surgical small touch pointer over dark PRIVO wordmark
       const setPtr = (e) => {
         const touch = e.touches && e.touches[0];
         if (!touch || !ended) return;
@@ -7745,19 +7982,94 @@
       canvas.addEventListener('touchmove', setPtr, { passive: true });
       canvas.addEventListener('touchend', () => { ptr.active = false; }, { passive: true });
 
-      function refresh() {
-        if (!isMobIntro()) {
-          if (raf) { window.cancelAnimationFrame(raf); raf = null; }
-          return;
-        }
-        if (!booted) bootWhenReady();
-        else {
-          buildAssets();
-          if (!raf) raf = window.requestAnimationFrame(renderFrame);
-        }
+      // ===== LIQUID-GLASS SWIPE-TO-EXPLORE PILL (Pointer Events + Tap fallback) =====
+      let dragging = false;
+      let startX = 0;
+      let curX = 0;
+      let maxDrag = 0;
+      let labelSpan = swipeLabel ? swipeLabel.querySelector('span') : null;
+
+      function resetSwipeVisual() {
+        if (!swipeTrack || !swipeKnob || !swipeFill || !swipeLabel) return;
+        swipeTrack.classList.remove('is-dragging', 'is-done');
+        swipeKnob.style.transform = 'translate3d(0, 0, 0)';
+        swipeKnob.textContent = '→';
+        swipeFill.style.width = '58px';
+        swipeLabel.style.opacity = '1';
+        if (labelSpan) labelSpan.textContent = 'Swipe to explore sites';
       }
 
-      window.addEventListener('resize', () => {
+      function completeSwipe() {
+        if (swipeUnlocked) return;
+        swipeUnlocked = true;
+        dragging = false;
+        if (swipeTrack) swipeTrack.classList.remove('is-dragging');
+        if (swipeTrack) swipeTrack.classList.add('is-done');
+        const tr = swipeTrack ? swipeTrack.getBoundingClientRect() : null;
+        const travel = tr ? Math.max(0, tr.width - 58) : maxDrag;
+        if (swipeKnob) {
+          swipeKnob.style.transform = 'translate3d(' + travel.toFixed(1) + 'px, 0, 0)';
+          swipeKnob.textContent = '✓';
+        }
+        if (swipeFill) swipeFill.style.width = '100%';
+        if (swipeLabel) swipeLabel.style.opacity = '0';
+        try { if (navigator.vibrate) navigator.vibrate(16); } catch (_) {}
+        window.setTimeout(() => { enterSites(); }, 180);
+      }
+
+      if (swipeTrack && swipeKnob && swipeFill && swipeLabel) {
+        swipeTrack.addEventListener('pointerdown', (e) => {
+          if (swipeUnlocked || !ended) return;
+          const tr = swipeTrack.getBoundingClientRect();
+          maxDrag = Math.max(0, tr.width - 58);
+          startX = e.clientX;
+          curX = 0;
+          dragging = true;
+          swipeTrack.classList.add('is-dragging');
+          try { swipeTrack.setPointerCapture(e.pointerId); } catch (_) {}
+        });
+
+        swipeTrack.addEventListener('pointermove', (e) => {
+          if (!dragging || swipeUnlocked) return;
+          curX = Math.max(0, Math.min(maxDrag, e.clientX - startX));
+          const p = maxDrag > 0 ? curX / maxDrag : 0;
+          swipeKnob.style.transform = 'translate3d(' + curX.toFixed(1) + 'px, 0, 0)';
+          swipeFill.style.width = (58 + curX).toFixed(1) + 'px';
+          swipeLabel.style.opacity = String(Math.max(0, 1 - p * 1.45).toFixed(3));
+        });
+
+        const endDrag = () => {
+          if (!dragging || swipeUnlocked) return;
+          dragging = false;
+          swipeTrack.classList.remove('is-dragging');
+          const p = maxDrag > 0 ? curX / maxDrag : 0;
+          // Complete on deliberate swipe (> 65%) OR clean tap (< 8px move)
+          if (p >= 0.65 || curX < 8) {
+            completeSwipe();
+          } else {
+            resetSwipeVisual();
+          }
+        };
+
+        swipeTrack.addEventListener('pointerup', endDrag);
+        swipeTrack.addEventListener('pointercancel', endDrag);
+        swipeTrack.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            completeSwipe();
+          }
+        });
+      }
+
+      // Live resize & bfcache safety listeners
+      if ('ResizeObserver' in window) {
+        resizeObs = new ResizeObserver(() => {
+          if (isMobIntro()) buildAssets();
+        });
+        resizeObs.observe(film);
+      }
+
+      function handleViewportChange() {
         if (isMobIntro()) {
           buildAssets();
           if (!booted) bootWhenReady();
@@ -7766,7 +8078,28 @@
           window.cancelAnimationFrame(raf);
           raf = null;
         }
-      }, { passive: true });
+      }
+
+      window.addEventListener('resize', handleViewportChange, { passive: true });
+      window.addEventListener('orientationchange', handleViewportChange, { passive: true });
+      window.addEventListener('pageshow', handleViewportChange, { passive: true });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', handleViewportChange, { passive: true });
+      }
+
+      function refresh() {
+        if (!isMobIntro()) {
+          if (raf) { window.cancelAnimationFrame(raf); raf = null; }
+          return;
+        }
+        swipeUnlocked = false;
+        resetSwipeVisual();
+        if (!booted) bootWhenReady();
+        else {
+          buildAssets();
+          if (!raf) raf = window.requestAnimationFrame(renderFrame);
+        }
+      }
 
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => {
@@ -7774,7 +8107,7 @@
         });
       }
 
-      window.PrivoMobFilm = { refresh, replay: startPlayback, skip: skipToEnd };
+      window.PrivoMobFilm = { refresh, replay: startPlayback };
       bootWhenReady();
     })();
   </script>
