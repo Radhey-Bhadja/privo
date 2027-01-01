@@ -3553,10 +3553,10 @@
         pointer-events: none;
       }
 
-      /* Mobile slide-in sheet transition: Sites glides in from right while #mob-film parallax-exits left */
+      /* Mobile slide-in sheet transition: Sites glides smoothly in from right over 1s */
       @keyframes mf-push-out {
         0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
-        100% { transform: translate3d(-28%, 0, 0) scale(0.965); opacity: 0.4; }
+        100% { transform: translate3d(-24%, 0, 0) scale(0.96); opacity: 0.35; }
       }
       @keyframes mf-push-in {
         0%   { transform: translate3d(100%, 0, 0); }
@@ -3575,19 +3575,24 @@
         pointer-events: none;
         font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
         will-change: transform, opacity;
-        animation: mf-push-out 0.64s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        animation: mf-push-out 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
       body.mf-slide-active #reel-shell {
         z-index: 30;
-        box-shadow: -28px 0 72px rgba(0, 0, 0, 0.85), -1px 0 0 rgba(255, 255, 255, 0.16);
+        box-shadow: -24px 0 60px rgba(0, 0, 0, 0.72);
         will-change: transform;
-        animation: mf-push-in 0.64s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        animation: mf-push-in 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
       body.mf-slide-active #privo-topbar {
         z-index: 85;
-        box-shadow: -28px 0 72px rgba(0, 0, 0, 0.45);
         will-change: transform;
-        animation: mf-push-in 0.64s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        animation: mf-push-in 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
 
       /* Full-screen Retina 60fps Canvas (fixed viewport lock prevents DPR drift) */
@@ -4186,43 +4191,6 @@
       #reel-shell .reel-track-viewport {
         touch-action: none;
         overscroll-behavior: none;
-      }
-      .reel-mob-dots {
-        position: fixed;
-        right: 10px;
-        top: 50%;
-        transform: translateY(-50%);
-        z-index: 36;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 5px;
-        border-radius: 9999px;
-        background: rgba(12, 12, 20, 0.62);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        transition: opacity 0.22s ease;
-      }
-      body.xr-is-open .reel-mob-dots {
-        opacity: 0;
-        pointer-events: none;
-      }
-      .reel-mob-dots button {
-        width: 5px;
-        height: 5px;
-        padding: 0;
-        border: none;
-        border-radius: 9999px;
-        background: rgba(255, 255, 255, 0.32);
-        cursor: pointer;
-        transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease, box-shadow 0.24s ease;
-      }
-      .reel-mob-dots button.is-active {
-        height: 20px;
-        background: #FFFFFF;
-        box-shadow: 0 0 10px rgba(167, 139, 250, 0.85);
       }
     }
 
@@ -5372,23 +5340,12 @@
     <!-- Left Vertical Hairline Tick Ruler -->
     <div id="reel-ruler-left" class="reel-ruler-left" aria-hidden="true"></div>
 
-    <!-- Mobile-Only Floating Progress Pill Rail -->
-    <div id="reel-mob-dots" class="reel-mob-dots" aria-label="Jump to site">
-      <button type="button" class="is-active" data-dot="0" aria-label="Group Chat"></button>
-      <button type="button" data-dot="1" aria-label="1-on-1 Chat"></button>
-      <button type="button" data-dot="2" aria-label="Video Call"></button>
-      <button type="button" data-dot="3" aria-label="QR Scanner"></button>
-      <button type="button" data-dot="4" aria-label="Clipboard"></button>
-      <button type="button" data-dot="5" aria-label="OmniCast"></button>
-    </div>
-
     <!-- Continuously Scrolling Filmstrip Track (includes giant PRIVO mark above Frame 01) -->
     <div id="reel-viewport" class="reel-track-viewport">
       <div id="reel-track" class="reel-track">
 
         <!-- Giant Display Title above Slide 01 (scrolls smoothly upward with the filmstrip!) -->
         <div id="reel-hero-mark" class="reel-hero-mark" aria-hidden="true">
-          <span class="reel-hero-eyebrow"><i></i>06 Private Utilities</span>
           <span class="reel-hero-word">Privo</span>
           <span class="reel-hero-sub">Zero-Trace Suite</span>
           <span class="reel-hero-desc">Client-side tools that vanish when you close the tab.</span>
@@ -6157,7 +6114,7 @@
         mfSlideTimer = window.setTimeout(() => {
           document.body.classList.remove('mf-slide-active');
           mfSlideTimer = null;
-        }, 660);
+        }, 1040);
         return;
       }
       const targetEl = document.getElementById('intro-hero');
