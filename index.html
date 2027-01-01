@@ -3573,30 +3573,82 @@
         background: radial-gradient(ellipse 84% 72% at 50% 48%, transparent 34%, rgba(2, 2, 5, 0.72) 100%);
       }
 
-      /* Whisper-subtle cinema act micro-captions during the 8s privacy film */
-      .mf-act-cap {
+      /* Masked Swiss editorial kinetic typography (no AI blur/neon clichés) */
+      .mf-swiss-type {
         position: absolute;
-        left: 24px;
-        right: 24px;
-        top: 66%;
+        left: 0;
+        right: 0;
+        top: 50%;
+        transform: translateY(-54%);
         z-index: 6;
-        text-align: center;
-        font-family: "JetBrains Mono", ui-monospace, monospace;
-        font-size: 9.5px;
-        font-weight: 700;
-        letter-spacing: 0.34em;
-        text-transform: uppercase;
-        color: rgba(228, 228, 231, 0.72);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
         pointer-events: none;
-        opacity: 0;
-        transform: translate3d(0, 10px, 0);
-        transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), letter-spacing 0.7s ease;
+        padding: 0 28px;
       }
-      .mf-act-cap.is-on {
-        opacity: 1;
+      .mf-line-mask {
+        overflow: hidden;
+        padding: 2px 4px;
+      }
+      .mf-line-mask span {
+        display: block;
+        transform: translate3d(0, 118%, 0);
+        transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .mf-swiss-l1 {
+        font-size: clamp(1.95rem, 8.8vw, 2.55rem);
+        font-weight: 400;
+        letter-spacing: -0.025em;
+        line-height: 1.06;
+        color: rgba(161, 161, 170, 0.92);
+      }
+      .mf-swiss-l2 {
+        font-size: clamp(2.15rem, 9.8vw, 2.85rem);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1.04;
+        color: #F5F5F7;
+      }
+      .mf-swiss-type.is-in .mf-line-mask span {
         transform: translate3d(0, 0, 0);
-        letter-spacing: 0.24em;
       }
+      .mf-swiss-type.is-in .mf-line-mask:nth-child(2) span {
+        transition-delay: 0.14s;
+      }
+      .mf-swiss-type.is-out .mf-line-mask span {
+        transform: translate3d(0, -118%, 0);
+        transition: transform 0.56s cubic-bezier(0.7, 0, 0.84, 0);
+      }
+      .mf-swiss-type.is-out .mf-line-mask:nth-child(2) span {
+        transition-delay: 0.06s;
+      }
+
+      /* 4 delicate Leica-style outer corner registration brackets */
+      .mf-corners {
+        position: absolute;
+        inset: max(22px, env(safe-area-inset-top, 0px) + 16px) 22px max(26px, env(safe-area-inset-bottom, 0px) + 20px);
+        z-index: 4;
+        pointer-events: none;
+        opacity: 0.36;
+        transition: opacity 0.6s ease;
+      }
+      #mob-film.mf-ended .mf-corners {
+        opacity: 0.18;
+      }
+      .mf-corners i {
+        position: absolute;
+        width: 11px;
+        height: 11px;
+        border-color: rgba(255, 255, 255, 0.55);
+        border-style: solid;
+        border-width: 0;
+      }
+      .mf-corners i:nth-child(1) { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+      .mf-corners i:nth-child(2) { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+      .mf-corners i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+      .mf-corners i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
 
       /* Bright dark-mode Privo shield badge in mobile Sites & About header (<= 768px only) */
       body.mode-reel .tb-logo-box,
@@ -3925,28 +3977,38 @@
 
       /* Mobile-Only Smooth Sites Filmstrip Polish (#reel-shell <= 768px) */
       #reel-shell .reel-hero-mark {
-        bottom: calc(100% + 22px);
+        position: absolute;
+        top: calc(68px + (50vh - var(--frame-h, 193px) / 2 - 68px) * 0.48);
+        top: calc(68px + (50dvh - var(--frame-h, 193px) / 2 - 68px) * 0.48);
+        bottom: auto;
+        left: 50%;
+        width: min(88vw, 340px);
+        transform: translate(-50%, -50%);
+        text-align: center;
+        z-index: 4;
       }
       #reel-shell .reel-hero-eyebrow {
-        margin-bottom: 6px;
+        margin-bottom: 5px;
         font-size: 8.5px;
       }
       #reel-shell .reel-hero-word {
-        font-size: clamp(2.8rem, 12vw, 3.6rem);
+        font-size: clamp(2.55rem, 11vw, 3.35rem);
+        line-height: 0.9;
       }
       #reel-shell .reel-hero-sub {
-        margin-top: 6px;
-        font-size: 9.5px;
+        margin-top: 5px;
+        font-size: 9px;
         letter-spacing: 0.34em;
         color: rgba(228, 228, 231, 0.72) !important;
       }
       #reel-shell .reel-hero-desc {
-        margin-top: 7px;
+        margin-top: 6px;
         font-size: 11.5px;
-        line-height: 1.42;
+        line-height: 1.4;
+        color: rgba(212, 212, 216, 0.68);
       }
       #reel-shell .reel-hero-scroll {
-        margin-top: 8px;
+        margin-top: 7px;
         font-size: 8.5px;
       }
       #reel-shell .reel-track {
@@ -4964,14 +5026,6 @@
       </div>
 
     </div>
-
-    <!-- Bottom Skip Control -->
-    <div class="pl-hud pl-hud-bottom" style="justify-content: flex-end;">
-      <button type="button" id="pl-skip-btn" class="pl-skip-btn" aria-label="Skip intro animation">
-        <span>Skip</span>
-        <span class="pl-skip-key">ESC</span>
-      </button>
-    </div>
   </div>
 
   <!-- ==================== PAGE 1: EDITORIAL PRIVACY HERO (Text Behind Face!) ==================== -->
@@ -5039,9 +5093,14 @@
     <canvas id="mf-canvas" aria-label="PRIVO"></canvas>
     <div class="mf-vignette" aria-hidden="true"></div>
 
-    <!-- Whisper-subtle cinema act micro-captions -->
-    <div class="mf-act-cap" id="mf-cap-1" aria-hidden="true">Signal Dissolved</div>
-    <div class="mf-act-cap" id="mf-cap-2" aria-hidden="true">Zero Persistence &bull; In Memory</div>
+    <!-- Swiss architectural corner registration marks -->
+    <div class="mf-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <!-- Masked Swiss editorial typography beat (Act I) -->
+    <div class="mf-swiss-type" id="mf-swiss-type" aria-hidden="true">
+      <div class="mf-line-mask"><span class="mf-swiss-l1">Silence,</span></div>
+      <div class="mf-line-mask"><span class="mf-swiss-l2">by design.</span></div>
+    </div>
 
     <!-- Minimalistic tagline directly below the dark PRIVO wordmark -->
     <div class="mf-top-sub">
@@ -6026,7 +6085,7 @@
       const statusText = document.getElementById('pl-status-text');
       const statusLabel = document.getElementById('pl-status-label');
       const stageNum = document.getElementById('pl-stage-num');
-      const skipBtn = document.getElementById('pl-skip-btn');
+      const skipBtn = null;
       const toolChips = Array.from(overlay.querySelectorAll('.pl-tool-chip'));
 
       const RING_CIRCUMFERENCE = 2 * Math.PI * 98; // r="98"
@@ -7584,7 +7643,7 @@
       window.PrivoAbout = { animateCounts };
     })();
 
-    /* ==================== FULL-SCREEN 8S MOBILE PRIVACY FILM (<= 768px) ==================== */
+    /* ==================== 4.6S SWISS EDITORIAL MOBILE FILM (<= 768px) ==================== */
     (function () {
       const film = document.getElementById('mob-film');
       const canvas = document.getElementById('mf-canvas');
@@ -7592,8 +7651,7 @@
       const ctx = canvas.getContext('2d');
 
       const progFill = document.getElementById('mf-prog-fill');
-      const cap1 = document.getElementById('mf-cap-1');
-      const cap2 = document.getElementById('mf-cap-2');
+      const swissType = document.getElementById('mf-swiss-type');
 
       // Swipe-to-explore liquid-glass pill refs
       const swipeTrack = document.getElementById('mf-swipe-track');
@@ -7601,10 +7659,11 @@
       const swipeKnob = document.getElementById('mf-swipe-knob');
       const swipeLabel = document.getElementById('mf-swipe-label');
 
-      const DURATION = 8000; // 8.0s premium abstract privacy cinema film
+      const DURATION = 4600; // Refined 4.6s Swiss motion opener (zero AI clichés)
       const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
       const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
       const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const easeInOutQuart = (t) => (t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2);
 
       const prefersReduced = () =>
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -7621,9 +7680,6 @@
       let swipeUnlocked = false;
 
       let wordTargets = []; // Dense hex halftone dark-titanium PRIVO dots
-      let dustSeeds = [];   // Delicate ambient floating dust
-      let signalRows = [];  // Act I encrypted horizontal cipher streams
-      let orbitNodes = [];  // Act II ephemeral orbiting nodes
       const ptr = { x: -9999, y: -9999, active: false };
 
       function getViewportSize() {
@@ -7643,7 +7699,7 @@
         canvas.height = Math.round(H * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        // Rasterize PRIVO strictly at 1x CSS logical coordinates so DPR never halves/crops the wordmark
+        // Rasterize PRIVO strictly at 1x CSS logical coordinates so DPR never crops/halves the canvas
         const off = document.createElement('canvas');
         off.width = W;
         off.height = H;
@@ -7679,65 +7735,41 @@
                 vx: 0,
                 vy: 0,
                 col: x / W,
-                ph: Math.sin(x * 0.045 + y * 0.032) * 3.14,
               });
             }
           }
         }
-
-        // Act I: Minimal abstract encrypted hex stream bands
-        const HEX = '0123456789ABCDEF';
-        signalRows = [];
-        const rows = 11;
-        for (let i = 0; i < rows; i++) {
-          let str = '';
-          for (let k = 0; k < 28; k++) {
-            str += HEX[(i * 7 + k * 5) % 16];
-            if (k % 2 === 1) str += ' ';
-          }
-          signalRows.push({
-            y: H * (0.20 + (i / (rows - 1)) * 0.44),
-            spd: (i % 2 === 0 ? 1 : -1) * (18 + (i % 4) * 7),
-            off: (i * 53) % W,
-            str,
-            a: 0.08 + (i % 3) * 0.055,
-          });
-        }
-
-        // Act II: Ephemeral orbiting light nodes
-        orbitNodes = [];
-        for (let i = 0; i < 24; i++) {
-          orbitNodes.push({
-            ring: i % 6,
-            ang: (i / 24) * Math.PI * 2,
-            spd: (i % 2 === 0 ? 1 : -1) * (0.45 + (i % 4) * 0.16),
-            sz: 1.0 + (i % 3) * 0.55,
-          });
-        }
-
-        // Ambient serene dust
-        dustSeeds = [];
-        for (let i = 0; i < 32; i++) {
-          dustSeeds.push({
-            x: Math.random(),
-            y: Math.random(),
-            spd: 5 + (i % 5) * 1.9,
-            tw: Math.random() * Math.PI * 2,
-            sz: 0.7 + Math.random() * 0.55,
-          });
-        }
       }
 
-      function setActCaption(t) {
-        if (cap1) cap1.classList.toggle('is-on', t >= 520 && t < 2350);
-        if (cap2) cap2.classList.toggle('is-on', t >= 2900 && t < 4950);
+      function drawRoundRect(x, y, w, h, r) {
+        const rr = Math.min(r, w * 0.5, h * 0.5);
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
+      }
+
+      function syncTypography(t) {
+        if (!swissType) return;
+        if (t >= 200 && t < 1180) {
+          swissType.classList.add('is-in');
+          swissType.classList.remove('is-out');
+        } else if (t >= 1180 && t < 1850) {
+          swissType.classList.remove('is-in');
+          swissType.classList.add('is-out');
+        } else {
+          swissType.classList.remove('is-in', 'is-out');
+        }
       }
 
       function finishFilm() {
         if (ended) return;
         ended = true;
         film.classList.add('mf-ended');
-        setActCaption(99999);
+        syncTypography(99999);
         if (progFill) progFill.style.transform = 'scaleX(1)';
       }
 
@@ -7747,7 +7779,7 @@
           return;
         }
 
-        // Self-healing DPR & viewport lock: eliminates the half-canvas top-left quadrant bug permanently
+        // Self-healing DPR & viewport lock: permanently prevents half-canvas quadrant cutoff
         const vp = getViewportSize();
         const needW = Math.round(vp.w * vp.d);
         const needH = Math.round(vp.h * vp.d);
@@ -7763,287 +7795,206 @@
         if (!ended && progFill) {
           progFill.style.transform = 'scaleX(' + clamp01(t / DURATION).toFixed(4) + ')';
         }
-        if (!ended) setActCaption(t);
-        if (!ended && t >= 7520) finishFilm();
+        if (!ended) syncTypography(t);
+        if (!ended && t >= 4080) finishFilm();
 
-        // 1. Deep Obsidian Cinema Base + Subtle Ambient Atmosphere
-        ctx.fillStyle = '#040407';
+        // 1. Matte Architectural Charcoal Void + Restrained Studio Overhead Key Light
+        ctx.fillStyle = '#070709';
         ctx.fillRect(0, 0, W, H);
 
         const cx = W * 0.5;
-        const liftP = easeInOutCubic(clamp01((t - 6750) / 1000));
-        const wordY = H * (0.47 - 0.185 * liftP);
-        const pulse = 0.88 + 0.12 * Math.sin(sec * 1.0);
+        const liftP = easeInOutQuart(clamp01((t - 3150) / 960));
+        const wordY = H * (0.44 - 0.155 * liftP);
+        const keyPulse = 0.92 + 0.08 * Math.sin(sec * 0.8);
 
-        // Soft global ambient studio glow
-        const amb = ctx.createRadialGradient(
-          cx - W * 0.18 + Math.sin(sec * 0.35) * 20,
-          wordY + Math.cos(sec * 0.28) * 14,
-          12,
-          cx,
-          wordY + 20,
-          Math.max(W, H) * 0.62
-        );
-        amb.addColorStop(0, 'rgba(124, 58, 237, ' + (0.28 * pulse).toFixed(3) + ')');
-        amb.addColorStop(0.5, 'rgba(55, 48, 163, ' + (0.11 * pulse).toFixed(3) + ')');
-        amb.addColorStop(1, 'rgba(4, 4, 7, 0)');
-        ctx.fillStyle = amb;
+        // Single refined cool-studio skylight gradient (zero rainbow neon blobs)
+        const key = ctx.createRadialGradient(cx, H * 0.16, 10, cx, H * 0.30, Math.max(W, H) * 0.68);
+        key.addColorStop(0, 'rgba(130, 120, 172, ' + (0.19 * keyPulse).toFixed(3) + ')');
+        key.addColorStop(0.55, 'rgba(32, 30, 44, ' + (0.16 * keyPulse).toFixed(3) + ')');
+        key.addColorStop(1, 'rgba(7, 7, 9, 0)');
+        ctx.fillStyle = key;
         ctx.fillRect(0, 0, W, H);
 
-        const ambR = ctx.createRadialGradient(
-          cx + W * 0.26,
-          wordY + 120,
-          8,
-          cx + W * 0.2,
-          wordY + 100,
-          W * 0.72
-        );
-        ambR.addColorStop(0, 'rgba(251, 146, 60, ' + (0.13 * pulse).toFixed(3) + ')');
-        ambR.addColorStop(1, 'rgba(4, 4, 7, 0)');
-        ctx.fillStyle = ambR;
-        ctx.fillRect(0, 0, W, H);
-
-        // 2. ACT I (0.0s -> 2.65s): Abstract Encrypted Signal Field wiped by Frosted Glass Curtain
-        if (t < 2700) {
-          const aIn = clamp01(t / 480);
-          const aOut = 1 - clamp01((t - 2200) / 480);
-          const actA = aIn * aOut;
-          const wipeP = easeInOutCubic(clamp01((t - 650) / 1600));
-          const wipeX = -W * 0.08 + wipeP * (W * 1.18);
-
-          // Ultra-fine vanishing architectural perspective grid
-          ctx.save();
-          ctx.globalAlpha = actA * 0.65;
-          ctx.strokeStyle = 'rgba(167, 139, 250, 0.14)';
-          ctx.lineWidth = 0.8;
-          const hy = H * 0.43;
-          for (let i = -4; i <= 4; i++) {
+        // 2. BEAT 1 (0.00s -> 1.55s): Single Precision Center Hairline Rule
+        if (t < 1580) {
+          const lineIn = easeOutExpo(clamp01(t / 620));
+          const lineOut = easeInOutCubic(clamp01((t - 1150) / 380));
+          const lw = Math.min(W * 0.62, 232) * lineIn * (1 - lineOut);
+          const ly = H * 0.56;
+          if (lw > 1) {
+            ctx.strokeStyle = 'rgba(245, 245, 247, ' + (0.34 * (1 - lineOut)).toFixed(3) + ')';
+            ctx.lineWidth = 1;
             ctx.beginPath();
-            ctx.moveTo(cx + i * 18, hy);
-            ctx.lineTo(cx + i * W * 0.28, H * 0.92);
-            ctx.stroke();
-          }
-          for (let j = 0; j < 7; j++) {
-            const p = ((j / 7) + (sec * 0.14) % 1);
-            const y = hy + Math.pow(p, 1.9) * (H * 0.48);
-            ctx.globalAlpha = actA * (1 - Math.abs(p - 0.5) * 1.6) * 0.22;
-            ctx.beginPath();
-            ctx.moveTo(0, y);
-            ctx.lineTo(W, y);
-            ctx.stroke();
-          }
-          ctx.restore();
-
-          // Encrypted hex streams clipped to right side of sweeping frosted privacy blade
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(wipeX, 0, W - wipeX + 80, H);
-          ctx.clip();
-          ctx.font = '600 10.5px "JetBrains Mono", ui-monospace, monospace';
-          ctx.textBaseline = 'middle';
-          for (let i = 0; i < signalRows.length; i++) {
-            const sr = signalRows[i];
-            const drift = ((sr.off + sec * sr.spd) % W + W) % W - W * 0.25;
-            ctx.fillStyle = 'rgba(196, 181, 253, ' + (sr.a * actA).toFixed(3) + ')';
-            ctx.fillText(sr.str, drift, sr.y);
-            ctx.fillText(sr.str, drift - W * 0.72, sr.y);
-          }
-          ctx.restore();
-
-          // Razor-sharp translucent vertical glass privacy blade sweeping left -> right
-          if (t >= 600 && t <= 2380) {
-            const ba = Math.sin(clamp01((t - 600) / 1780) * Math.PI);
-            const bg = ctx.createLinearGradient(wipeX - 72, 0, wipeX + 18, 0);
-            bg.addColorStop(0, 'rgba(124, 58, 237, 0)');
-            bg.addColorStop(0.75, 'rgba(167, 139, 250, ' + (0.22 * ba).toFixed(3) + ')');
-            bg.addColorStop(1, 'rgba(255, 255, 255, ' + (0.55 * ba).toFixed(3) + ')');
-            ctx.fillStyle = bg;
-            ctx.fillRect(wipeX - 72, 0, 90, H);
-
-            ctx.strokeStyle = 'rgba(255, 255, 255, ' + (0.85 * ba).toFixed(3) + ')';
-            ctx.lineWidth = 1.4;
-            ctx.beginPath();
-            ctx.moveTo(wipeX, H * 0.14);
-            ctx.lineTo(wipeX, H * 0.72);
+            ctx.moveTo(cx - lw * 0.5, ly);
+            ctx.lineTo(cx + lw * 0.5, ly);
             ctx.stroke();
           }
         }
 
-        // 3. ACT II (2.4s -> 5.4s): Optical Frosted Glass Vault Aperture (6 3D rotating rings)
-        if (t >= 2350 && t < 5480) {
-          const openP = easeOutExpo(clamp01((t - 2350) / 1100));
-          const closeP = easeInOutCubic(clamp01((t - 4550) / 880));
-          const cy2 = H * 0.43;
-          const alpha2 = clamp01((t - 2350) / 380) * (1 - clamp01((t - 5150) / 320));
-          const maxR = Math.min(W * 0.36, H * 0.19);
+        // 3. BEAT 2 (1.35s -> 2.95s): Tactile Frosted-Glass Privacy Monolith Erasing Trace -> 0
+        if (t >= 1320 && t < 3020) {
+          const openP = easeOutExpo(clamp01((t - 1320) / 560));
+          const foldP = easeInOutCubic(clamp01((t - 2460) / 480));
+          const wipeP = easeInOutCubic(clamp01((t - 1660) / 760));
+          const alpha = Math.min(1, openP * 1.4) * (1 - foldP);
+
+          const mw = Math.min(W * 0.62, 236) * (0.06 + 0.94 * openP);
+          const mh = 112 * (0.02 + 0.98 * openP) * (1 - 0.96 * foldP);
+          const my = H * 0.45 - 0.01 * H * foldP;
+          const mx = cx - mw * 0.5;
+          const topY = my - mh * 0.5;
 
           ctx.save();
-          ctx.globalAlpha = alpha2;
+          ctx.globalAlpha = alpha;
 
-          // Subtle luminous dark vault core
-          const cg = ctx.createRadialGradient(cx, cy2, 2, cx, cy2, maxR * 0.9 * (1 - closeP * 0.7));
-          cg.addColorStop(0, 'rgba(196, 181, 253, 0.28)');
-          cg.addColorStop(0.45, 'rgba(124, 58, 237, 0.12)');
-          cg.addColorStop(1, 'rgba(4, 4, 7, 0)');
-          ctx.fillStyle = cg;
-          ctx.beginPath();
-          ctx.arc(cx, cy2, maxR, 0, Math.PI * 2);
+          // Subtle architectural glass fill + smooth diagonal daylight sheen inside monolith
+          drawRoundRect(mx, topY, mw, Math.max(2, mh), 16);
+          const mg = ctx.createLinearGradient(mx, topY, mx + mw, topY + mh);
+          mg.addColorStop(0, 'rgba(255, 255, 255, 0.09)');
+          mg.addColorStop(0.5, 'rgba(196, 188, 224, 0.045)');
+          mg.addColorStop(1, 'rgba(255, 255, 255, 0.02)');
+          ctx.fillStyle = mg;
           ctx.fill();
 
-          for (let i = 0; i < 6; i++) {
-            const frac = (i + 1) / 6;
-            const r = maxR * frac * (0.25 + 0.75 * openP) * (1 - closeP * 0.88);
-            const tilt = 0.56 + 0.32 * Math.sin(sec * 0.9 + i * 0.7);
-            const rot = (i % 2 === 0 ? 1 : -1) * (sec * (0.35 + i * 0.08) + i * 0.5);
-            ctx.save();
-            ctx.translate(cx, cy2);
-            ctx.rotate(rot);
-            ctx.scale(1, tilt);
-            const rg = ctx.createLinearGradient(-r, -r, r, r);
-            rg.addColorStop(0, i % 3 === 2 ? 'rgba(253, 186, 116, 0.75)' : 'rgba(255, 255, 255, 0.72)');
-            rg.addColorStop(0.5, 'rgba(167, 139, 250, 0.34)');
-            rg.addColorStop(1, 'rgba(255, 255, 255, 0.06)');
-            ctx.strokeStyle = rg;
-            ctx.lineWidth = i === 5 ? 1.5 : 1.1;
-            ctx.beginPath();
-            ctx.arc(0, 0, Math.max(2, r), 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.restore();
-          }
+          // Clip inner moving studio reflection & trace-erase bar
+          ctx.save();
+          ctx.clip();
+          const refX = mx + mw * (wipeP * 1.4 - 0.25);
+          const rg = ctx.createLinearGradient(refX - 42, topY, refX + 42, topY + mh);
+          rg.addColorStop(0, 'rgba(255, 255, 255, 0)');
+          rg.addColorStop(0.5, 'rgba(255, 255, 255, 0.14)');
+          rg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = rg;
+          ctx.fillRect(mx, topY, mw, mh);
 
-          // Orbiting ephemeral light specks that curve cleanly around perimeter & dissolve
-          for (let k = 0; k < orbitNodes.length; k++) {
-            const n = orbitNodes[k];
-            const frac = (n.ring + 1) / 6;
-            const r = maxR * frac * (0.25 + 0.75 * openP) * (1 - closeP * 0.88);
-            const tilt = 0.56 + 0.32 * Math.sin(sec * 0.9 + n.ring * 0.7);
-            const rot = (n.ring % 2 === 0 ? 1 : -1) * (sec * (0.35 + n.ring * 0.08) + n.ring * 0.5);
-            const a = n.ang + sec * n.spd;
-            const lx = Math.cos(a) * r;
-            const ly = Math.sin(a) * r * tilt;
-            const px = cx + lx * Math.cos(rot) - ly * Math.sin(rot);
-            const py = cy2 + lx * Math.sin(rot) + ly * Math.cos(rot);
-            ctx.fillStyle = n.ring % 3 === 2 ? 'rgba(253, 186, 116, 0.82)' : 'rgba(255, 255, 255, 0.88)';
-            ctx.beginPath();
-            ctx.arc(px, py, n.sz * (1 - closeP * 0.5), 0, Math.PI * 2);
-            ctx.fill();
+          // Minimal grey session-trace bars smoothly erased to zero by hairline sweep
+          if (mh > 40) {
+            const barLeft = cx - mw * 0.34;
+            const barW = mw * 0.68;
+            const rowsY = [my - 14, my, my + 14];
+            const widths = [1, 0.72, 0.48];
+            const eraseX = barLeft + barW * wipeP;
+
+            rowsY.forEach((ry, i) => {
+              const rw = barW * widths[i];
+              const remStart = Math.max(barLeft, eraseX);
+              const remEnd = barLeft + rw;
+              if (remEnd > remStart) {
+                ctx.fillStyle = 'rgba(228, 228, 231, 0.26)';
+                drawRoundRect(remStart, ry - 2, remEnd - remStart, 4, 2);
+                ctx.fill();
+              }
+            });
+
+            // Hairline precision wipe cursor inside glass
+            if (wipeP > 0.01 && wipeP < 0.99) {
+              ctx.strokeStyle = 'rgba(245, 245, 247, 0.78)';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(eraseX, my - 26);
+              ctx.lineTo(eraseX, my + 26);
+              ctx.stroke();
+            }
           }
+          ctx.restore();
+
+          // Crisp hairline silver glass rim
+          drawRoundRect(mx, topY, mw, Math.max(2, mh), 16);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
           ctx.restore();
         }
 
-        // 4. ACT III (5.15s -> 6.35s): Horizontal Cinema Flare Line Opening Into Backlit PRIVO Halo
-        if (t >= 5100 && t < 6450) {
-          const fl = clamp01((t - 5100) / 1280);
-          const flA = Math.sin(fl * Math.PI);
-          const flW = easeOutExpo(Math.min(1, fl * 1.4)) * W * 0.96;
-          const fy = H * 0.47;
-          const fg = ctx.createLinearGradient(cx - flW * 0.5, fy, cx + flW * 0.5, fy);
-          fg.addColorStop(0, 'rgba(124, 58, 237, 0)');
-          fg.addColorStop(0.28, 'rgba(167, 139, 250, ' + (0.72 * flA).toFixed(3) + ')');
-          fg.addColorStop(0.5, 'rgba(255, 255, 255, ' + (0.95 * flA).toFixed(3) + ')');
-          fg.addColorStop(0.72, 'rgba(253, 186, 116, ' + (0.62 * flA).toFixed(3) + ')');
-          fg.addColorStop(1, 'rgba(253, 186, 116, 0)');
-          ctx.fillStyle = fg;
-          ctx.fillRect(cx - flW * 0.5, fy - 1.2, flW, 2.4);
-        }
+        // 4. BEAT 3 (2.68s -> 4.60s -> Hold): Clean Masked Reveal of Dark-Titanium Halftone "PRIVO"
+        if (t >= 2650) {
+          const revealP = easeOutExpo(clamp01((t - 2650) / 860));
+          const wordSc = 1 - 0.03 * liftP;
+          const sheenX = ((t - 3200) / 900) * (W * 1.4) - W * 0.2;
 
-        // 5. ACT III -> IV -> FINALE: Luminous Backlight + DARK-TITANIUM Halftone "PRIVO"
-        if (t >= 5220) {
-          const formP = easeOutExpo(clamp01((t - 5220) / 1520));
-          const wordSc = 1 - 0.04 * liftP;
-          const sheenX = ((t - 6150) / 1080) * (W * 1.4) - W * 0.2;
-
-          // Rich luminous backlit aura carved directly behind the dark engraved PRIVO wordmark
-          const haloA = Math.min(1, formP * 1.35) * (0.86 + 0.14 * Math.sin(sec * 1.15));
+          // Dignified backlit studio halo behind engraved dark PRIVO letters
+          const haloA = Math.min(1, revealP * 1.2) * (0.9 + 0.1 * Math.sin(sec * 0.95));
           ctx.save();
           ctx.translate(cx, wordY);
           ctx.scale(1.9, 0.62);
           const bgGlow = ctx.createRadialGradient(0, 0, 8, 0, 0, W * 0.32);
-          bgGlow.addColorStop(0, 'rgba(196, 181, 253, ' + (0.68 * haloA).toFixed(3) + ')');
-          bgGlow.addColorStop(0.5, 'rgba(124, 58, 237, ' + (0.38 * haloA).toFixed(3) + ')');
-          bgGlow.addColorStop(0.82, 'rgba(251, 146, 60, ' + (0.14 * haloA).toFixed(3) + ')');
-          bgGlow.addColorStop(1, 'rgba(4, 4, 7, 0)');
+          bgGlow.addColorStop(0, 'rgba(186, 174, 232, ' + (0.62 * haloA).toFixed(3) + ')');
+          bgGlow.addColorStop(0.5, 'rgba(104, 88, 178, ' + (0.34 * haloA).toFixed(3) + ')');
+          bgGlow.addColorStop(0.84, 'rgba(196, 148, 118, ' + (0.12 * haloA).toFixed(3) + ')');
+          bgGlow.addColorStop(1, 'rgba(7, 7, 9, 0)');
           ctx.fillStyle = bgGlow;
           ctx.beginPath();
           ctx.arc(0, 0, W * 0.32, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
 
-          // SMALL surgical touch dispersion pointer (rad = 24, push = 13)
+          // Small surgical touch pointer (rad = 24, push = 13)
           const rad = 24, r2 = rad * rad;
+
+          // Vertical mask curtain sliding cleanly upward to reveal letters (pure After Effects craft)
+          const capH = Math.min(W * 0.295, H * 0.145) * 0.85;
+          const clipTop = wordY + capH * 0.55 - capH * 1.25 * revealP;
+
+          ctx.save();
+          if (!ended && revealP < 0.995) {
+            ctx.beginPath();
+            ctx.rect(0, clipTop, W, H - clipTop);
+            ctx.clip();
+          }
 
           for (let i = 0; i < wordTargets.length; i++) {
             const d = wordTargets[i];
+            const riseOff = (1 - revealP) * 18;
             const gx = cx + d.ox * wordSc;
-            const gy = wordY + d.hy * wordSc;
+            const gy = wordY + d.hy * wordSc + riseOff;
 
-            let dx, dy;
-            if (!ended && formP < 0.999) {
-              const spread = 1 - formP;
-              const swAng = spread * 2.1 + d.ph;
-              const offR = spread * (W * 0.42 + Math.abs(d.ox) * 0.56);
-              dx = gx + Math.cos(swAng) * offR;
-              dy = gy + Math.sin(swAng) * offR * 0.58;
-              d.x = dx;
-              d.y = dy;
+            let tx = gx, ty = gy;
+            if (ended && ptr.active) {
+              const ex = gx - ptr.x;
+              const ey = gy - ptr.y;
+              const d2 = ex * ex + ey * ey;
+              if (d2 < r2 && d2 > 0.01) {
+                const dist = Math.sqrt(d2);
+                const push = Math.pow(1 - dist / rad, 1.35) * 13;
+                tx = gx + (ex / dist) * push;
+                ty = gy + (ey / dist) * push;
+              }
+            }
+            if (!ended && revealP < 0.98) {
+              d.x = gx;
+              d.y = gy;
               d.vx = 0;
               d.vy = 0;
             } else {
-              let tx = gx, ty = gy;
-              if (ptr.active) {
-                const ex = gx - ptr.x;
-                const ey = gy - ptr.y;
-                const d2 = ex * ex + ey * ey;
-                if (d2 < r2 && d2 > 0.01) {
-                  const dist = Math.sqrt(d2);
-                  const push = Math.pow(1 - dist / rad, 1.35) * 13;
-                  tx = gx + (ex / dist) * push;
-                  ty = gy + (ey / dist) * push;
-                }
-              }
               d.vx = (d.vx + (tx - d.x) * 0.16) * 0.72;
               d.vy = (d.vy + (ty - d.y) * 0.16) * 0.72;
               d.x += d.vx;
               d.y += d.vy;
-              dx = d.x;
-              dy = d.y;
             }
 
+            const dx = d.x, dy = d.y;
             const disp = Math.abs(dx - gx) + Math.abs(dy - gy);
-            const sheen = Math.max(0, 1 - Math.abs(dx - sheenX) / 50);
-            const baseA = Math.min(1, formP * 1.45);
+            const sheen = Math.max(0, 1 - Math.abs(dx - sheenX) / 48);
 
-            // Dark anodized-obsidian engraved halftone PRIVO with refined metallic sheen glints
+            // Engraved dark anodized-obsidian dots with crisp brushed-silver sheen
             if (disp > 2.5) {
-              ctx.fillStyle = 'rgba(210, 198, 255, ' + Math.min(1, baseA).toFixed(3) + ')';
+              ctx.fillStyle = 'rgba(218, 210, 245, 0.96)';
             } else if (sheen > 0.35) {
-              ctx.fillStyle = 'rgba(138, 124, 174, ' + baseA.toFixed(3) + ')';
+              ctx.fillStyle = 'rgba(156, 148, 184, 0.96)';
             } else if (d.col < 0.34) {
-              ctx.fillStyle = 'rgba(22, 18, 36, ' + (0.94 * baseA).toFixed(3) + ')';
+              ctx.fillStyle = 'rgba(22, 19, 34, 0.96)';
             } else if (d.col < 0.68) {
-              ctx.fillStyle = 'rgba(15, 13, 24, ' + (0.96 * baseA).toFixed(3) + ')';
+              ctx.fillStyle = 'rgba(14, 13, 22, 0.98)';
             } else {
-              ctx.fillStyle = 'rgba(34, 22, 26, ' + (0.94 * baseA).toFixed(3) + ')';
+              ctx.fillStyle = 'rgba(30, 22, 26, 0.96)';
             }
 
-            const rr = (disp > 2.5 ? 1.38 : sheen > 0.35 ? 1.28 : 1.18) * (0.72 + 0.28 * formP);
+            const rr = disp > 2.5 ? 1.36 : sheen > 0.35 ? 1.26 : 1.18;
             ctx.beginPath();
             ctx.arc(dx, dy, rr, 0, Math.PI * 2);
             ctx.fill();
           }
-        }
-
-        // 6. Quiet drifting starlight dust
-        const da = clamp01(t / 1400) * 0.3;
-        for (let i = 0; i < dustSeeds.length; i++) {
-          const p = dustSeeds[i];
-          const px = (p.x * W + sec * p.spd) % W;
-          const py = p.y * H + Math.sin(sec * 0.5 + p.tw) * 12;
-          const a = da * (0.35 + 0.65 * Math.sin(sec * 1.5 + p.tw));
-          ctx.fillStyle = 'rgba(255, 255, 255, ' + a.toFixed(3) + ')';
-          ctx.beginPath();
-          ctx.arc(px, py, p.sz, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.restore();
         }
 
         raf = window.requestAnimationFrame(renderFrame);
@@ -8057,7 +8008,7 @@
         ended = false;
         film.classList.remove('mf-ended', 'mf-leaving');
         if (progFill) progFill.style.transform = 'scaleX(0)';
-        setActCaption(0);
+        syncTypography(0);
         if (prefersReduced()) {
           startAt = performance.now() - DURATION;
           finishFilm();
@@ -8099,12 +8050,12 @@
       canvas.addEventListener('touchmove', setPtr, { passive: true });
       canvas.addEventListener('touchend', () => { ptr.active = false; }, { passive: true });
 
-      // ===== LIQUID-GLASS SWIPE-TO-EXPLORE PILL (Pointer Events + Tap fallback) =====
+      // ===== LIQUID-GLASS SWIPE-TO-EXPLORE PILL (SWIPE ONLY ON MOBILE) =====
       let dragging = false;
       let startX = 0;
       let curX = 0;
       let maxDrag = 0;
-      let labelSpan = swipeLabel ? swipeLabel.querySelector('span') : null;
+      const labelSpan = swipeLabel ? swipeLabel.querySelector('span') : null;
 
       function resetSwipeVisual() {
         if (!swipeTrack || !swipeKnob || !swipeFill || !swipeLabel) return;
@@ -8164,7 +8115,6 @@
           if (p >= 0.65) {
             completeSwipe();
           } else if (curX < 10) {
-            // Subtle spring nudge to hint "swipe right" without redirecting
             swipeKnob.style.transform = 'translate3d(18px, 0, 0)';
             swipeFill.style.width = '76px';
             window.setTimeout(() => {
@@ -8185,7 +8135,6 @@
         });
       }
 
-      // Live resize & bfcache safety listeners
       if ('ResizeObserver' in window) {
         resizeObs = new ResizeObserver(() => {
           if (isMobIntro()) buildAssets();
