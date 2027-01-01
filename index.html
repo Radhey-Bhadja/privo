@@ -1387,12 +1387,17 @@
       .tb-brand-name { font-size: 1.08rem; }
       .tb-brand-sub { font-size: 8.5px; letter-spacing: 0.14em; }
       .tb-link { padding: 6px 12px; font-size: 12px; gap: 4px; }
+      main { padding-top: 90px !important; }
     }
 
     @media (max-width: 440px) {
+      .tb-brand { gap: 8px; }
+      .tb-logo-box { width: 34px; height: 34px; border-radius: 10px; }
+      .tb-brand-name { font-size: 1rem; }
       .tb-brand-sub { display: none; }
+      .tb-capsule { padding: 3px; }
       .tb-link svg { display: none; }
-      .tb-link { padding: 6px 11px; font-size: 11.5px; }
+      .tb-link { padding: 6px 10px; font-size: 11.5px; }
     }
 
     /* Push main content below fixed 76px top bar when browsing Grid or About */
@@ -2905,20 +2910,20 @@
     }
 
     /* ===================================================================== */
-    /* PAGE 1: MINIMAL LIGHT-THEME VIDEO-INTRO HERO (Private Accessories)    */
+    /* PAGE 1: EDITORIAL PRIVACY HERO (Dribbble-Matched PRIVO Particle Anim) */
     /* ===================================================================== */
     body.mode-intro {
       overflow-x: clip !important;
       overflow-y: visible !important;
       height: auto;
-      background-color: #FAF8F5 !important;
+      background-color: #09090D !important;
     }
 
     body.mode-intro #privo-topbar,
     body.mode-intro #reel-shell,
     body.mode-intro #xr-overlay,
     body.mode-intro main,
-    body.mode-intro > footer {
+    body.mode-intro > footer:not(#privo-hero-footer) {
       display: none !important;
     }
 
@@ -2936,72 +2941,147 @@
       min-height: 600px;
       overflow: hidden;
       z-index: 10;
-      will-change: transform, opacity;
-      background:
-        radial-gradient(ellipse 46% 36% at 50% 96%, rgba(124, 58, 237, 0.085) 0%, transparent 72%),
-        radial-gradient(ellipse 36% 32% at 88% 88%, rgba(109, 40, 217, 0.055) 0%, transparent 70%),
-        #FAF8F5;
-      color: #0F172A;
+      background-color: #0A0A0F;
+      color: #F4F4F5;
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       user-select: none;
       -webkit-font-smoothing: antialiased;
+      will-change: transform, opacity;
       transition: transform 0.68s cubic-bezier(0.76, 0, 0.18, 1), opacity 0.56s ease, filter 0.56s ease;
       transform-origin: center center;
     }
 
-    /* Cinematic zoom-through exit into Sites */
     #intro-hero.ih-leaving {
       opacity: 0;
-      transform: scale(1.07);
+      transform: scale(1.07) !important;
       filter: blur(8px);
       pointer-events: none;
     }
 
-    #ih-canvas {
+    /* Full-bleed editorial privacy photograph with subtle mouse depth */
+    .ih-photo-layer {
+      position: absolute;
+      inset: -3%;
+      width: 106%;
+      height: 106%;
+      z-index: 0;
+      overflow: hidden;
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .ih-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 24%;
+      display: block;
+      filter: contrast(1.06) saturate(1.08);
+    }
+
+    /* Foreground person silhouette layered IN FRONT of PRIVO particle text! */
+    .ih-fg-layer {
+      position: absolute;
+      inset: -3%;
+      width: 106%;
+      height: 106%;
+      z-index: 6;
+      overflow: hidden;
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    /* Minimalistic editorial eyebrow text above CTA */
+    .ih-min-tagline {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      text-align: center;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Filmic vignette & warm subtle atmosphere over photography */
+    .ih-photo-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 72% 64% at 50% 48%, transparent 25%, rgba(8, 8, 14, 0.42) 100%),
+        linear-gradient(180deg, rgba(8, 8, 14, 0.42) 0%, transparent 22%, transparent 74%, rgba(8, 8, 14, 0.62) 100%);
+    }
+
+    /* 4 subtle vertical editorial hairline grid lines (exact Dribbble layout!) */
+    .ih-grid-lines {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      pointer-events: none;
+    }
+
+    .ih-grid-lines i {
+      display: block;
+      height: 100%;
+      border-right: 1px solid rgba(255, 255, 255, 0.085);
+    }
+
+    .ih-grid-lines i:last-child {
+      border-right: none;
+    }
+
+    /* Interactive colossal "PRIVO" halftone particle canvas across the hero */
+    #ih-privo-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.72;
+      z-index: 4;
+      display: block;
+      cursor: default;
+      touch-action: pan-y;
     }
 
-    /* Minimal Top Bar — ONLY crisp logo & name "Privo" (generous top clearance!) */
-    .ih-header {
+    /* Top 4-column Swiss micro bar matching reference video */
+    .ih-top-grid {
       position: relative;
       z-index: 12;
-      height: 88px;
-      padding: 12px clamp(22px, 4vw, 52px) 0;
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       align-items: center;
-      justify-content: flex-start;
+      padding: max(22px, env(safe-area-inset-top)) clamp(18px, 3.4vw, 44px) 0;
+      pointer-events: none;
     }
 
     .ih-brand {
+      pointer-events: auto;
+      justify-self: start;
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 9px;
       text-decoration: none;
-      color: #0F172A;
+      color: #FFFFFF;
       font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      font-size: 1.28rem;
+      font-size: 15px;
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.02em;
     }
 
     .ih-brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: #FFFFFF;
-      border: 1.5px solid #0F172A;
-      box-shadow: 2px 2px 0 0 #0F172A;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.94);
       padding: 4px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
@@ -3014,161 +3094,42 @@
       mix-blend-mode: multiply;
     }
 
-    /* Main Centered Stage */
-    .ih-stage {
-      position: relative;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 0;
-      perspective: 1400px;
-      z-index: 5;
-    }
-
-    /* Monumental Light-Ink Background Wordmark: "PRIVO" */
-    .ih-bg-word {
-      position: absolute;
-      top: 41%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Anton", "Plus Jakarta Sans", Impact, "Arial Narrow", sans-serif;
-      font-size: clamp(6.5rem, 25vw, 24rem);
-      font-weight: 400;
-      line-height: 0.84;
-      letter-spacing: 0.03em;
+    .ih-micro-link {
+      pointer-events: auto;
+      background: none;
+      border: none;
+      padding: 4px 0;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      white-space: nowrap;
-      pointer-events: none;
-      z-index: 2;
-      will-change: transform;
+      color: rgba(255, 255, 255, 0.72);
+      cursor: pointer;
+      justify-self: start;
+      transition: color 0.18s ease;
     }
 
-    .ih-bg-word span {
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.25) 0%, rgba(15, 23, 42, 0.13) 62%, rgba(15, 23, 42, 0.04) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+    .ih-micro-link:hover {
+      color: #FFFFFF;
     }
 
-    /* Electric Violet Brush Script Typography Overlay */
-    .ih-script-layer {
-      position: absolute;
-      top: 47%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: min(1220px, 90vw);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      pointer-events: none;
-      z-index: 7;
+    .ih-micro-link.is-end {
+      justify-self: end;
     }
 
-    .ih-script-left-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      transform: rotate(-4deg) translateY(8px);
-    }
-
-    .ih-script {
-      font-family: "Permanent Marker", "Plus Jakarta Sans", cursive, sans-serif;
-      font-size: clamp(2.4rem, 6.6vw, 5.7rem);
-      line-height: 0.92;
-      letter-spacing: -0.01em;
-      color: #6D28D9;
-      text-shadow: 0 10px 28px rgba(109, 40, 217, 0.16);
-    }
-
-    .ih-script-right {
-      transform: rotate(-3deg) translateY(20px);
-    }
-
-    .ih-hand-sub {
-      margin-top: 10px;
-      margin-left: 6px;
-      font-family: "Permanent Marker", "Plus Jakarta Sans", sans-serif;
-      font-size: clamp(0.85rem, 1.55vw, 1.3rem);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #0F172A;
-      transform: rotate(1.5deg);
-    }
-
-    /* Floating Light-Theme Studio 3D Visor Centerpiece (seamless multiply!) */
-    .ih-armor-wrap {
-      position: relative;
-      z-index: 6;
-      width: min(610px, 74vw, 66vh);
-      aspect-ratio: 4 / 3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform-style: preserve-3d;
-      will-change: transform;
-      pointer-events: none;
-    }
-
-    .ih-armor-float {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: ih-hover 6.4s ease-in-out infinite;
-    }
-
-    @keyframes ih-hover {
-      0%, 100% { transform: translate3d(0, -10px, 0) scale(1); }
-      50%      { transform: translate3d(0, 12px, 0) scale(1.022); }
-    }
-
-    .ih-armor-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      /* True alpha-transparent crystal padlock — zero box edge, PRIVO shows behind & through crystal! */
-      opacity: 0.94;
-      filter: drop-shadow(0 28px 44px rgba(15, 23, 42, 0.16)) drop-shadow(0 6px 18px rgba(109, 40, 217, 0.12));
-    }
-
-    /* Soft ambient studio floor shadow drifting beneath floating visor */
-    .ih-armor-halo {
-      position: absolute;
-      width: 48%;
-      height: 11%;
-      bottom: 4%;
-      left: 26%;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.22) 0%, rgba(109, 40, 217, 0.1) 46%, transparent 74%);
-      filter: blur(18px);
-      pointer-events: none;
-      animation: ih-halo-pulse 6.4s ease-in-out infinite;
-    }
-
-    @keyframes ih-halo-pulse {
-      0%, 100% { opacity: 0.72; transform: scale(0.92); }
-      50%      { opacity: 0.45; transform: scale(1.06); }
-    }
-
-    /* Prominent Minimal Center Button -> Redirects directly to Sites! */
+    /* Prominent frosted liquid-glass CTA centered beneath the PRIVO dots */
     .ih-center-cta-wrap {
       position: absolute;
       left: 50%;
-      bottom: clamp(20px, 5.8vh, 52px);
+      bottom: clamp(38px, 7.5vh, 72px);
       transform: translateX(-50%);
-      z-index: 11;
+      z-index: 12;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
+      pointer-events: auto;
     }
 
     .ih-enter-btn {
@@ -3176,43 +3137,31 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      padding: 14px 28px;
+      padding: 13px 26px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.36);
-      backdrop-filter: blur(18px) saturate(180%);
-      -webkit-backdrop-filter: blur(18px) saturate(180%);
-      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.34);
       box-shadow:
-        0 18px 42px -12px rgba(15, 23, 42, 0.18),
-        0 0 0 1px rgba(15, 23, 42, 0.08),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
-        inset 0 -1px 0 rgba(109, 40, 217, 0.08);
-      color: #0F172A;
+        0 18px 44px -12px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      color: #FFFFFF;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 14.5px;
-      font-weight: 800;
+      font-size: 14px;
+      font-weight: 700;
       letter-spacing: -0.01em;
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease, background-color 0.22s ease, border-color 0.22s ease;
-    }
-
-    .ih-enter-btn::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, rgba(255, 255, 255, 0.55) 0%, transparent 45%, rgba(139, 92, 246, 0.12) 100%);
-      pointer-events: none;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .ih-enter-btn:hover {
-      background: rgba(255, 255, 255, 0.58);
-      border-color: rgba(124, 58, 237, 0.42);
-      transform: translateY(-2px) scale(1.025);
-      box-shadow:
-        0 24px 52px -12px rgba(109, 40, 217, 0.28),
-        0 0 0 1px rgba(109, 40, 217, 0.22),
-        inset 0 1.5px 0 rgba(255, 255, 255, 1);
+      background: rgba(255, 255, 255, 0.94);
+      color: #0F172A;
+      border-color: #FFFFFF;
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 22px 52px -12px rgba(139, 92, 246, 0.48);
     }
 
     .ih-enter-btn:active {
@@ -3223,198 +3172,155 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: #0F172A;
-      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.2);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 13px;
-      transition: transform 0.22s ease, background-color 0.22s ease;
+      transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
     }
 
     .ih-enter-btn:hover .ih-btn-arrow {
-      background: #6D28D9;
+      background: #0F172A;
+      color: #FFFFFF;
       transform: translateX(3px);
     }
 
     .ih-cta-sub {
       font-family: "JetBrains Mono", monospace;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 600;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: #64748B;
+      color: rgba(255, 255, 255, 0.58);
       white-space: nowrap;
     }
 
-    /* Ultra-Minimal Bottom Editorial Corners (Light Theme, Zero Heavy Boxes!) */
-    .ih-footer {
+    /* Bottom 4-column editorial labels matching Dribbble reference */
+    .ih-bottom-grid {
       position: relative;
       z-index: 10;
-      padding: 0 clamp(22px, 4vw, 52px) max(26px, env(safe-area-inset-bottom));
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .ih-callout {
-      max-width: 256px;
-    }
-
-    .ih-callout h3 {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
-      font-weight: 700;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      padding: 0 clamp(18px, 3.4vw, 44px) max(22px, env(safe-area-inset-bottom));
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 10px;
+      font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #0F172A;
-      margin-bottom: 5px;
+      color: rgba(255, 255, 255, 0.62);
+      pointer-events: none;
     }
 
-    .ih-callout p {
-      font-size: 12px;
-      line-height: 1.5;
-      color: #64748B;
+    .ih-bottom-grid span:last-child {
+      justify-self: end;
     }
 
-    /* Minimalistic Right Text (no box, no button, few words) */
-    .ih-min-meta {
-      text-align: right;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .ih-min-meta h3 {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #0F172A;
-    }
-
-    .ih-min-meta p {
-      font-size: 12px;
-      line-height: 1.5;
-      color: #64748B;
-    }
-
-    /* Kinetic entry right after preloader clears */
-    html.pl-active #intro-hero .ih-bg-word { opacity: 0; transform: translate(-50%, -44%); }
-    html.pl-active #intro-hero .ih-armor-wrap { opacity: 0; transform: scale(0.92); }
-    html.pl-active #intro-hero .ih-script-layer { opacity: 0; }
-    html.pl-active #intro-hero .ih-center-cta-wrap,
-    html.pl-active #intro-hero .ih-footer,
-    html.pl-active #intro-hero .ih-header { opacity: 0; }
-
-    html.pl-entering #intro-hero .ih-bg-word {
-      transition: opacity 0.85s ease 0.1s, transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
-    }
-    html.pl-entering #intro-hero .ih-armor-wrap {
-      transition: opacity 0.8s ease 0.18s, transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.18s;
-    }
-    html.pl-entering #intro-hero .ih-script-layer {
-      transition: opacity 0.72s ease 0.34s;
-    }
-    html.pl-entering #intro-hero .ih-center-cta-wrap,
-    html.pl-entering #intro-hero .ih-footer,
-    html.pl-entering #intro-hero .ih-header {
-      transition: opacity 0.65s ease 0.42s;
-    }
-
-    /* Interactive PRIVO Particle-Dot Footer — Curtain Reveal over Sticky Hero! */
+    /* ===================================================================== */
+    /* PRO UI/UX MONUMENTAL "PRIVO" PARTICLE FOOTER (Curtain Reveal)         */
+    /* ===================================================================== */
     #privo-hero-footer {
       position: relative;
       width: 100%;
-      min-height: 82vh;
-      background: #050506;
+      min-height: 76vh;
+      background:
+        radial-gradient(ellipse 56% 52% at 20% 24%, rgba(124, 58, 237, 0.22) 0%, transparent 66%),
+        radial-gradient(ellipse 46% 48% at 86% 78%, rgba(234, 88, 12, 0.12) 0%, transparent 68%),
+        linear-gradient(180deg, #0D0D14 0%, #07070A 100%);
       color: #F4F4F5;
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      padding: clamp(56px, 8vw, 96px) clamp(20px, 4vw, 56px) max(28px, env(safe-area-inset-bottom));
+      padding: clamp(44px, 6vw, 76px) clamp(20px, 4vw, 56px) max(28px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(36px, 5vw, 60px);
+      gap: clamp(24px, 4vw, 44px);
       overflow: hidden;
       z-index: 30;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: var(--pf-radius, 36px) var(--pf-radius, 36px) 0 0;
-      box-shadow: 0 -28px 80px rgba(0, 0, 0, 0.26);
+      box-shadow: 0 -28px 90px rgba(0, 0, 0, 0.55);
       will-change: border-radius;
     }
 
-    .pf-cols {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(24px, 4vw, 48px);
+    /* Clean minimalist upper editorial strip */
+    .pf-top-strip {
       width: 100%;
-      max-width: 1360px;
+      max-width: 1480px;
       margin: 0 auto;
-    }
-
-    /* Staggered scroll-reveal entrance on all 4 footer columns */
-    .pf-col {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
       opacity: 0;
-      transform: translate3d(0, 32px, 0);
-      transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1), transform 0.82s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translate3d(0, 22px, 0);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .pf-col:nth-child(2) { transition-delay: 0.08s; }
-    .pf-col:nth-child(3) { transition-delay: 0.16s; }
-    .pf-col:nth-child(4) { transition-delay: 0.24s; }
-
-    #privo-hero-footer.pf-revealed .pf-col {
+    #privo-hero-footer.pf-revealed .pf-top-strip {
       opacity: 1;
       transform: translate3d(0, 0, 0);
     }
 
-    .pf-col h4 {
-      font-size: 13px;
+    .pf-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
       font-weight: 600;
-      color: rgba(244, 244, 245, 0.92);
-      margin-bottom: 14px;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(244, 244, 245, 0.68);
     }
 
-    .pf-col ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .pf-kicker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #A78BFA;
+      box-shadow: 0 0 12px rgba(167, 139, 250, 0.85);
     }
 
-    .pf-col a,
-    .pf-col button,
-    .pf-col span {
-      background: none;
-      border: none;
-      padding: 0;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      color: rgba(212, 212, 216, 0.68);
+    .pf-quick-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pf-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(244, 244, 245, 0.88);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      text-align: left;
-      transition: color 0.18s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
 
-    .pf-col span { cursor: default; }
-
-    .pf-col a:hover,
-    .pf-col button:hover {
-      color: #FFFFFF;
+    .pf-pill-link:hover {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+      color: #09090D;
+      transform: translateY(-1px);
     }
 
+    /* COLOSSAL edge-to-edge interactive PRIVO particle wordmark */
     .pf-wordmark-wrap {
       position: relative;
       width: 100%;
-      max-width: 1560px;
-      margin: 0 auto;
-      height: clamp(150px, 27vw, 380px);
+      max-width: 1620px;
+      margin: auto auto 0;
+      height: clamp(190px, 31vw, 430px);
       touch-action: pan-y;
     }
 
@@ -3422,13 +3328,13 @@
       display: block;
       width: 100%;
       height: 100%;
-      cursor: crosshair;
+      cursor: default;
     }
 
     .pf-bottom {
       position: relative;
       width: 100%;
-      max-width: 1360px;
+      max-width: 1480px;
       margin: 0 auto;
       padding-top: 22px;
       display: flex;
@@ -3450,7 +3356,7 @@
       background: rgba(255, 255, 255, 0.16);
       transform-origin: left center;
       transform: scaleX(0);
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
     }
 
     #privo-hero-footer.pf-revealed .pf-bottom::before {
@@ -3460,8 +3366,14 @@
     .pf-legal {
       display: inline-flex;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       flex-wrap: wrap;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(212, 212, 216, 0.56);
     }
 
     .pf-top-btn {
@@ -3471,69 +3383,863 @@
       padding: 10px 20px;
       border-radius: 9999px;
       background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       color: #FFFFFF;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
       transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
 
     .pf-top-btn:hover {
       background: #FFFFFF;
-      color: #050506;
+      color: #09090D;
       border-color: #FFFFFF;
       transform: translateY(-2px);
     }
 
-    /* Responsive mobile refinements for Intro Hero + Particle Footer */
+    /* Kinetic entry right after preloader clears */
+    html.pl-active #intro-hero .ih-top-grid,
+    html.pl-active #intro-hero .ih-bottom-grid,
+    html.pl-active #intro-hero .ih-center-cta-wrap,
+    html.pl-active #intro-hero #ih-privo-canvas {
+      opacity: 0;
+    }
+
+    html.pl-entering #intro-hero #ih-privo-canvas { transition: opacity 0.85s ease 0.14s; }
+    html.pl-entering #intro-hero .ih-top-grid,
+    html.pl-entering #intro-hero .ih-bottom-grid,
+    html.pl-entering #intro-hero .ih-center-cta-wrap { transition: opacity 0.65s ease 0.32s; }
+
+    /* Mobile responsive refinements */
     @media (max-width: 900px) {
-      #intro-hero { min-height: 100dvh; }
-      .ih-header { height: 68px; padding: 0 20px; }
-      .ih-brand { font-size: 1.15rem; gap: 9px; }
-      .ih-brand-mark { width: 32px; height: 32px; }
-      .ih-bg-word { top: 38%; font-size: clamp(4.8rem, 26vw, 10rem); }
-      .ih-armor-wrap { width: min(350px, 78vw, 44dvh); margin-top: -54px; }
-      .ih-script-layer {
-        top: 41%;
-        width: 90vw;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .ih-script { font-size: clamp(1.65rem, 6.2vw, 2.8rem); }
-      .ih-script-left-wrap { transform: rotate(-4deg); }
-      .ih-script-right { transform: rotate(-3deg) translateY(22px); }
-      .ih-hand-sub { font-size: clamp(0.65rem, 2.6vw, 0.9rem); margin-top: 4px; margin-left: 2px; }
-      .ih-center-cta-wrap { bottom: clamp(92px, 16vh, 134px); width: 90vw; }
-      .ih-enter-btn { padding: 13px 24px; font-size: 13.5px; }
-      .ih-cta-sub { font-size: 9px; letter-spacing: 0.14em; }
-      .ih-footer { flex-direction: row; align-items: flex-end; padding: 0 20px 20px; gap: 14px; }
-      .ih-callout { max-width: 190px; }
-      .ih-callout p { font-size: 11px; }
-      .ih-min-meta { text-align: right; }
-      .pf-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
-      .pf-wordmark-wrap { height: clamp(112px, 28vw, 180px); }
+      .ih-top-grid { grid-template-columns: 1fr auto; }
+      .ih-hide-mob { display: none; }
+      .ih-grid-lines { grid-template-columns: repeat(2, 1fr); }
+      .ih-grid-lines i:nth-child(n+3) { display: none; }
+      .ih-bottom-grid { grid-template-columns: 1fr 1fr; }
+      .ih-center-cta-wrap { bottom: max(54px, env(safe-area-inset-bottom, 0px) + 42px); width: min(92vw, 420px); }
+      .ih-enter-btn { padding: 13px 22px; font-size: 13.5px; max-width: 100%; }
+      #privo-hero-footer { min-height: 62vh; padding: 38px 20px max(22px, env(safe-area-inset-bottom)); }
+      .pf-wordmark-wrap { height: clamp(140px, 34vw, 240px); }
     }
 
     @media (max-width: 480px) {
-      .ih-footer { flex-direction: column; align-items: flex-start; gap: 10px; }
-      .ih-callout { max-width: none; }
-      .ih-callout p { display: none; }
-      .ih-min-meta { text-align: left; }
-      .ih-center-cta-wrap { bottom: 116px; }
+      #intro-hero { min-height: 520px; }
+      .ih-photo-img { object-position: 50% 20%; }
+      .ih-min-tagline { font-size: 9.5px; letter-spacing: 0.16em; line-height: 1.45; }
+      .ih-enter-btn { padding: 12px 20px; font-size: 13px; white-space: nowrap; }
+      .pf-top-strip { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .pf-kicker { font-size: 10px; letter-spacing: 0.14em; }
+      .pf-quick-links { width: 100%; gap: 8px; }
+      .pf-pill-link { padding: 7px 13px; font-size: 12px; }
+      .pf-wordmark-wrap { height: clamp(120px, 32vw, 180px); }
+      .pf-legal { gap: 10px 14px; font-size: 10px; }
       .pf-bottom { flex-direction: column; align-items: flex-start; }
       .pf-top-btn { width: 100%; justify-content: center; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .ih-armor-float, .ih-armor-halo { animation: none !important; }
       #intro-hero { transition: opacity 0.25s ease !important; }
       #intro-hero.ih-leaving { transform: none !important; filter: none !important; }
-      .pf-col { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .pf-top-strip { opacity: 1 !important; transform: none !important; transition: none !important; }
       .pf-bottom::before { transform: scaleX(1) !important; transition: none !important; }
       #privo-hero-footer { border-radius: 0 !important; }
+    }
+
+    /* ===================================================================== */
+    /* LUXURY OBSIDIAN DARK THEME FOR SITES FILMSTRIP, SPOTLIGHT & HEADER    */
+    /* ===================================================================== */
+    body.mode-reel {
+      background-color: #09090D !important;
+      color: #F4F4F5;
+    }
+
+    body.mode-reel #privo-topbar {
+      background: rgba(9, 9, 13, 0.72) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+    }
+
+    body.mode-reel .tb-brand,
+    body.mode-reel .tb-brand-name {
+      color: #FFFFFF !important;
+    }
+
+    body.mode-reel .tb-brand-sub {
+      color: rgba(212, 212, 216, 0.56) !important;
+    }
+
+    body.mode-reel .tb-logo-box {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border-color: rgba(255, 255, 255, 0.25) !important;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    body.mode-reel .tb-capsule {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    }
+
+    body.mode-reel .tb-thumb {
+      background: #FFFFFF !important;
+      box-shadow: 0 4px 16px rgba(255, 255, 255, 0.22) !important;
+    }
+
+    body.mode-reel .tb-link {
+      color: rgba(228, 228, 231, 0.68) !important;
+    }
+
+    body.mode-reel .tb-link:hover {
+      color: #FFFFFF !important;
+    }
+
+    body.mode-reel .tb-link.is-active {
+      color: #09090D !important;
+    }
+
+    body.mode-reel #reel-shell {
+      background-color: #09090D !important;
+      background-image:
+        radial-gradient(ellipse 56% 48% at 18% 24%, rgba(124, 58, 237, 0.16) 0%, transparent 66%),
+        radial-gradient(ellipse 46% 44% at 86% 78%, rgba(234, 88, 12, 0.09) 0%, transparent 68%) !important;
+    }
+
+    body.mode-reel .reel-ambient {
+      background: radial-gradient(ellipse 56% 52% at 50% 50%, var(--rl-glow, rgba(129, 140, 248, 0.22)) 0%, transparent 72%) !important;
+    }
+
+    body.mode-reel .reel-hero-word {
+      color: #FFFFFF !important;
+    }
+
+    body.mode-reel .reel-hero-sub {
+      color: rgba(212, 212, 216, 0.6) !important;
+    }
+
+    body.mode-reel .reel-frame {
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      box-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.85);
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    body.mode-reel .reel-frame.is-active {
+      border-color: rgba(255, 255, 255, 0.62) !important;
+      box-shadow: 0 36px 90px -20px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+
+    body.mode-reel .reel-veil {
+      background: #09090D !important;
+      opacity: 0.72 !important;
+    }
+
+    body.mode-reel .reel-frame.is-active .reel-veil {
+      opacity: 0 !important;
+    }
+
+    body.mode-reel .reel-frame:not(.is-active):hover .reel-veil {
+      opacity: 0.42 !important;
+    }
+
+    body.mode-reel .frame-label {
+      color: rgba(228, 228, 231, 0.42) !important;
+    }
+
+    body.mode-reel .reel-frame.is-active .frame-label {
+      color: #FFFFFF !important;
+    }
+
+    body.mode-reel .vf-b {
+      border-color: rgba(255, 255, 255, 0.85) !important;
+    }
+
+    body.mode-reel .rl-tick {
+      background: rgba(255, 255, 255, 0.2) !important;
+    }
+
+    body.mode-reel .rl-tick.is-mid {
+      background: rgba(255, 255, 255, 0.5) !important;
+    }
+
+    body.mode-reel .rl-tick.is-exact {
+      background: #FFFFFF !important;
+    }
+
+    body.mode-reel .reel-bottom-bar {
+      background: linear-gradient(0deg, #09090D 42%, rgba(9, 9, 13, 0.86) 76%, transparent 100%) !important;
+      color: #FFFFFF !important;
+    }
+
+    body.mode-reel .rb-left {
+      color: rgba(212, 212, 216, 0.55) !important;
+    }
+
+    body.mode-reel .rb-sep {
+      background: rgba(255, 255, 255, 0.45) !important;
+    }
+
+    /* Dark Luxury Spotlight, 4-Line Pinwheel Crosshair Grid & INFOS Drawer */
+    body.mode-reel .xr-backdrop {
+      background:
+        radial-gradient(ellipse 56% 48% at 18% 24%, rgba(124, 58, 237, 0.16) 0%, transparent 66%),
+        radial-gradient(ellipse 46% 44% at 86% 78%, rgba(234, 88, 12, 0.09) 0%, transparent 68%),
+        #09090D !important;
+    }
+
+    body.mode-reel .xr-line {
+      background: rgba(255, 255, 255, 0.42) !important;
+    }
+
+    body.mode-reel .xr-node {
+      background: #FFFFFF !important;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
+    }
+
+    body.mode-reel .xr-side-btn {
+      color: rgba(244, 244, 245, 0.82) !important;
+    }
+
+    body.mode-reel .xr-side-btn:hover,
+    body.mode-reel .xr-side-btn.is-active {
+      color: #FFFFFF !important;
+    }
+
+    body.mode-reel .xr-ruler-h i {
+      background: rgba(255, 255, 255, 0.24) !important;
+    }
+
+    body.mode-reel .xr-ruler-h i.is-stop {
+      background: rgba(255, 255, 255, 0.62) !important;
+    }
+
+    body.mode-reel .xr-ruler-h i.is-playhead {
+      background: #FFFFFF !important;
+    }
+
+    body.mode-reel .xr-giant-left {
+      color: #FFFFFF !important;
+    }
+
+    body.mode-reel .xr-infos-panel {
+      background: #0D0D14 !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+      color: rgba(228, 228, 231, 0.8) !important;
+    }
+
+    body.mode-reel .xi-specs strong,
+    body.mode-reel .xi-desc,
+    body.mode-reel .xi-btn-ghost {
+      color: #FFFFFF !important;
+    }
+
+    body.mode-reel .xi-btn-primary {
+      background: #FFFFFF !important;
+      color: #09090D !important;
+    }
+
+    body.mode-reel .xi-btn-primary:hover {
+      background: #A78BFA !important;
+      color: #09090D !important;
+    }
+
+    body.mode-reel .xr-mobile-bar button {
+      background: rgba(15, 15, 22, 0.9) !important;
+      border-color: rgba(255, 255, 255, 0.35) !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Smooth subtle entrance when jumping from Hero into dark Sites */
+    body.mode-reel #reel-shell .reel-track-viewport {
+      perspective: 1400px;
+    }
+
+    /* ===================================================================== */
+    /* OBSIDIAN DARK PRELOADER — Seamless Match with Editorial Privacy Hero  */
+    /* ===================================================================== */
+    #privo-preloader {
+      --pl-accent: #A78BFA !important;
+      --pl-emerald: #34D399 !important;
+      --pl-ink: #FFFFFF !important;
+      --pl-shield-ink: #F4F4F5 !important;
+      --pl-cream: #09090D !important;
+      --pl-cream-deep: #0D0D14 !important;
+      color: #F4F4F5 !important;
+    }
+
+    #privo-preloader .pl-shutter {
+      background-color: #09090D !important;
+    }
+
+    #privo-preloader .pl-shutter-sheet {
+      background-color: #09090D !important;
+      background-image:
+        radial-gradient(ellipse 52% 48% at 22% 30%, rgba(124, 58, 237, 0.24) 0%, transparent 66%),
+        radial-gradient(ellipse 46% 44% at 84% 74%, rgba(234, 88, 12, 0.14) 0%, transparent 68%) !important;
+      background-size: 100% 100%, 100% 100% !important;
+    }
+
+    #privo-preloader .pl-shutter::after {
+      background: linear-gradient(90deg, #7C3AED 0%, #A78BFA 45%, #FDBA74 100%) !important;
+    }
+
+    #privo-preloader.pl-exiting .pl-shutter-top {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24) !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72) !important;
+    }
+
+    #privo-preloader.pl-exiting .pl-shutter-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.24) !important;
+      box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.72) !important;
+    }
+
+    #privo-preloader .pl-seam {
+      height: 1.5px !important;
+      background: linear-gradient(90deg, transparent 0%, #A78BFA 35%, #FFFFFF 50%, #FDBA74 65%, transparent 100%) !important;
+    }
+
+    #privo-preloader .pl-grain {
+      opacity: 0.045 !important;
+    }
+
+    #privo-preloader .pl-orbit-svg circle[stroke*="rgba(15,23,42"] {
+      stroke: rgba(255, 255, 255, 0.12) !important;
+    }
+
+    #privo-preloader .pl-orbit-svg line {
+      stroke: rgba(255, 255, 255, 0.6) !important;
+    }
+
+    #privo-preloader .pl-shield-card {
+      background: rgba(255, 255, 255, 0.045) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    }
+
+    #privo-preloader.pl-run .pl-shield-card {
+      box-shadow: 0 28px 72px -18px rgba(124, 58, 237, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    }
+
+    #privo-preloader.pl-complete .pl-shield-card {
+      border-color: rgba(52, 211, 153, 0.6) !important;
+      box-shadow: 0 28px 80px -16px rgba(52, 211, 153, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+    }
+
+    #privo-preloader .pl-seal-status {
+      background: #0D0D14 !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.3) !important;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6) !important;
+    }
+
+    #privo-preloader.pl-complete .pl-seal-status {
+      background: #10B981 !important;
+      border-color: #34D399 !important;
+    }
+
+    #privo-preloader .pl-wordmark {
+      color: #FFFFFF !important;
+    }
+
+    #privo-preloader .pl-tagline {
+      color: rgba(212, 212, 216, 0.62) !important;
+    }
+
+    #privo-preloader .pl-status-text {
+      color: rgba(228, 228, 231, 0.72) !important;
+    }
+
+    #privo-preloader .pl-percent {
+      color: #FFFFFF !important;
+    }
+
+    #privo-preloader .pl-bar-track {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+    }
+
+    #privo-preloader .pl-bar-fill {
+      background: linear-gradient(90deg, #7C3AED 0%, #A78BFA 52%, #FDBA74 100%) !important;
+    }
+
+    #privo-preloader .pl-bar-ticks i {
+      background: rgba(255, 255, 255, 0.14) !important;
+    }
+
+    #privo-preloader .pl-skip-btn {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      box-shadow: none !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: rgba(255, 255, 255, 0.88) !important;
+    }
+
+    #privo-preloader .pl-skip-btn:hover {
+      background: #FFFFFF !important;
+      color: #09090D !important;
+      border-color: #FFFFFF !important;
+      transform: translateY(-1px) !important;
+    }
+
+    /* ===================================================================== */
+    /* LUXURY DARK-THEME ABOUT PAGE (Pro UI/UX Editorial Bento Architecture) */
+    /* ===================================================================== */
+    body.mode-about {
+      overflow-x: clip;
+      background-color: #09090D !important;
+      background-image:
+        radial-gradient(ellipse 58% 48% at 16% 18%, rgba(124, 58, 237, 0.2) 0%, transparent 66%),
+        radial-gradient(ellipse 46% 42% at 86% 78%, rgba(234, 88, 12, 0.11) 0%, transparent 68%) !important;
+      background-attachment: fixed;
+      color: #F4F4F5 !important;
+    }
+
+    body.mode-about #privo-topbar {
+      background: rgba(9, 9, 13, 0.72) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+    }
+
+    body.mode-about .tb-brand,
+    body.mode-about .tb-brand-name { color: #FFFFFF !important; }
+    body.mode-about .tb-brand-sub { color: rgba(212, 212, 216, 0.56) !important; }
+    body.mode-about .tb-logo-box {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border-color: rgba(255, 255, 255, 0.25) !important;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
+    }
+    body.mode-about .tb-capsule {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    }
+    body.mode-about .tb-thumb {
+      background: #FFFFFF !important;
+      box-shadow: 0 4px 16px rgba(255, 255, 255, 0.22) !important;
+    }
+    body.mode-about .tb-link { color: rgba(228, 228, 231, 0.68) !important; }
+    body.mode-about .tb-link:hover { color: #FFFFFF !important; }
+    body.mode-about .tb-link.is-active { color: #09090D !important; }
+
+    body.mode-about > footer {
+      background: #07070A !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+      color: rgba(212, 212, 216, 0.56) !important;
+    }
+    body.mode-about > footer a {
+      color: #FFFFFF !important;
+    }
+    body.mode-about > footer a:hover {
+      color: #A78BFA !important;
+    }
+    body.mode-about .pl-replay-btn {
+      background: rgba(255, 255, 255, 0.05) !important;
+      border-color: rgba(255, 255, 255, 0.2) !important;
+      color: rgba(228, 228, 231, 0.8) !important;
+    }
+    body.mode-about .pl-replay-btn:hover {
+      background: #FFFFFF !important;
+      border-color: #FFFFFF !important;
+      color: #09090D !important;
+    }
+
+    /* Bento Container */
+    .ab-shell {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 0 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    .ab-head {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #view-about.ab-in .ab-head {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .ab-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #A78BFA;
+    }
+
+    .ab-eyebrow i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #A78BFA;
+      box-shadow: 0 0 12px rgba(167, 139, 250, 0.85);
+    }
+
+    .ab-title {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: clamp(2.4rem, 5.4vw, 4.1rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      color: #FFFFFF;
+    }
+
+    .ab-title span {
+      background: linear-gradient(90deg, #C4B5FD 0%, #FFFFFF 52%, #FDBA74 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .ab-sub {
+      max-width: 56ch;
+      font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+      line-height: 1.65;
+      color: rgba(212, 212, 216, 0.68);
+    }
+
+    /* Asymmetric 2-Column Editorial Bento Grid */
+    .ab-bento {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .ab-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Mouse-Tracked Frosted Spotlight Card */
+    .ab-card {
+      position: relative;
+      border-radius: 26px;
+      padding: clamp(24px, 3vw, 34px);
+      background: rgba(255, 255, 255, 0.032);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+      opacity: 0;
+      transform: translate3d(0, 28px, 0) scale(0.985);
+      transition:
+        opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--ab-d, 0s),
+        transform 0.82s cubic-bezier(0.16, 1, 0.3, 1) var(--ab-d, 0s),
+        border-color 0.28s ease;
+    }
+
+    #view-about.ab-in .ab-card {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .ab-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(167, 139, 250, 0.14), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.32s ease;
+    }
+
+    .ab-card:hover {
+      border-color: rgba(167, 139, 250, 0.34);
+    }
+
+    .ab-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Profile Card (Left) */
+    .ab-profile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      height: 100%;
+    }
+
+    .ab-avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .ab-crest-wrap {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: #463C3B;
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow:
+        0 20px 44px -14px rgba(124, 58, 237, 0.52),
+        0 0 0 4px rgba(255, 255, 255, 0.05);
+      animation: ab-float 5.8s ease-in-out infinite;
+    }
+
+    @keyframes ab-float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-5px); }
+    }
+
+    .ab-avatar-clip {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #463C3B;
+    }
+
+    .ab-avatar-clip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 49.8% 50%;
+      transform: scale(1.29);
+      display: block;
+    }
+
+    .ab-online {
+      position: absolute;
+      bottom: 1px;
+      right: 1px;
+      z-index: 2;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #10B981;
+      border: 3px solid #0E0E15;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.8);
+    }
+
+    .ab-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+
+    .ab-role {
+      margin-top: 6px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(212, 212, 216, 0.6);
+    }
+
+    .ab-bio {
+      font-size: 0.98rem;
+      line-height: 1.72;
+      color: rgba(228, 228, 231, 0.78);
+    }
+
+    .ab-bio strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .ab-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ab-btn-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      color: #09090D;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.22s ease;
+    }
+
+    .ab-btn-main:hover {
+      background: #C4B5FD;
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px -12px rgba(167, 139, 250, 0.55);
+    }
+
+    .ab-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .ab-btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.36);
+      transform: translateY(-2px);
+    }
+
+    /* Live Metrics Strip Card */
+    .ab-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 22px;
+    }
+
+    .ab-stat-num {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+
+    .ab-stat-num em {
+      font-style: normal;
+      color: #A78BFA;
+    }
+
+    .ab-stat-lbl {
+      margin-top: 6px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(212, 212, 216, 0.56);
+    }
+
+    /* Principles List Card */
+    .ab-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ab-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: padding-left 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+    }
+
+    .ab-row:first-child { padding-top: 2px; }
+    .ab-row:last-child { border-bottom: none; padding-bottom: 2px; }
+
+    .ab-row:hover {
+      padding-left: 8px;
+      border-color: rgba(167, 139, 250, 0.32);
+    }
+
+    .ab-row-idx {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #A78BFA;
+      letter-spacing: 0.1em;
+    }
+
+    .ab-row-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-top: 2px;
+    }
+
+    .ab-row-desc {
+      font-size: 12.5px;
+      color: rgba(212, 212, 216, 0.58);
+      margin-top: 2px;
+    }
+
+    .ab-row-arrow {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.32);
+      transition: transform 0.22s ease, color 0.22s ease;
+    }
+
+    .ab-row:hover .ab-row-arrow {
+      color: #C4B5FD;
+      transform: translateX(4px);
+    }
+
+    @media (max-width: 820px) {
+      .ab-bento { grid-template-columns: 1fr; }
+      .ab-shell { gap: 24px; padding: 4px 0 28px; }
+    }
+
+    @media (max-width: 640px) {
+      .ab-title { font-size: clamp(1.95rem, 8.6vw, 2.55rem); line-height: 1.06; }
+      .ab-sub { font-size: 0.92rem; line-height: 1.6; }
+      .ab-card { border-radius: 22px; padding: 20px; }
+      .ab-profile { gap: 22px; }
+      .ab-avatar-row { gap: 14px; }
+      .ab-crest-wrap { width: 68px; height: 68px; }
+      .ab-online { width: 15px; height: 15px; border-width: 2.5px; bottom: 0; right: 0; }
+      .ab-name { font-size: 1.28rem; }
+      .ab-role { font-size: 10px; letter-spacing: 0.08em; }
+      .ab-bio { font-size: 0.92rem; line-height: 1.65; }
+      .ab-actions { flex-direction: column; width: 100%; }
+      .ab-btn-main, .ab-btn-ghost { width: 100%; justify-content: center; padding: 12px 18px; }
+      .ab-stats { gap: 16px 14px; }
+      .ab-stat-num { font-size: clamp(1.65rem, 7vw, 2.1rem); }
+      .ab-stat-lbl { font-size: 9.5px; letter-spacing: 0.11em; }
+      .ab-row { padding: 14px 0; gap: 12px; }
+      .ab-row:hover { padding-left: 0; }
+    }
+
+    @media (max-width: 380px) {
+      .ab-avatar-row { gap: 12px; }
+      .ab-crest-wrap { width: 60px; height: 60px; }
+      .ab-name { font-size: 1.15rem; }
+      .ab-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ab-crest-wrap { animation: none !important; }
+      .ab-head, .ab-card { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
   </style>
 </head>
@@ -3679,116 +4385,57 @@
     </div>
   </div>
 
-  <!-- ==================== PAGE 1: MINIMAL LIGHT-THEME HERO (Private Accessories) ==================== -->
-  <section id="intro-hero" aria-label="Privo Private Accessories Introduction">
-    <canvas id="ih-canvas" aria-hidden="true"></canvas>
+  <!-- ==================== PAGE 1: EDITORIAL PRIVACY HERO (Text Behind Face!) ==================== -->
+  <section id="intro-hero" aria-label="Privo Privacy Introduction">
+    <!-- Layer 0: Full-bleed editorial privacy photograph -->
+    <div class="ih-photo-layer" id="ih-photo-layer" aria-hidden="true">
+      <img src="hero-privacy.jpg" alt="" class="ih-photo-img" />
+    </div>
+    <div class="ih-photo-vignette" aria-hidden="true"></div>
 
-    <!-- Minimal Header: ONLY crisp Privo shield logo & name -->
-    <header class="ih-header">
-      <a href="#home" onclick="navigate('intro', event)" class="ih-brand">
-        <span class="ih-brand-mark"><img src="logo-shield.png" alt="Privo Shield" /></span>
-        <span>Privo</span>
-      </a>
-    </header>
-
-    <!-- Monumental Centerpiece Stage -->
-    <div class="ih-stage" id="ih-stage">
-      <!-- Giant condensed steel-ink display wordmark behind visor -->
-      <div class="ih-bg-word" id="ih-bg-word" aria-hidden="true">
-        <span>PRIVO</span>
-      </div>
-
-      <!-- Floating Light-Theme 3D Privacy Armor Visor -->
-      <div class="ih-armor-wrap" id="ih-armor-wrap">
-        <div class="ih-armor-halo" aria-hidden="true"></div>
-        <div class="ih-armor-float">
-          <img src="hero-accessory.png" alt="Privo Crystal Privacy Padlock" class="ih-armor-img" />
-        </div>
-      </div>
-
-      <!-- Electric Violet Brush Script Typography Overlay -->
-      <div class="ih-script-layer" aria-hidden="true">
-        <div class="ih-script-left-wrap">
-          <span class="ih-script">Private</span>
-          <span class="ih-hand-sub">Created for privacy.</span>
-        </div>
-        <span class="ih-script ih-script-right">Armor</span>
-      </div>
-
-      <!-- Prominent Center Button -> Redirects directly to Sites! -->
-      <div class="ih-center-cta-wrap">
-        <button type="button" id="ih-enter-btn" class="ih-enter-btn" onclick="enterSites()">
-          <span>Explore Private Sites</span>
-          <span class="ih-btn-arrow" aria-hidden="true">→</span>
-        </button>
-        <span class="ih-cta-sub">6 Zero-Trace Web Utilities · No Login</span>
-      </div>
+    <!-- Layer 2: Subtle 4-column Swiss hairline editorial grid -->
+    <div class="ih-grid-lines" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
     </div>
 
-    <!-- Minimal Bottom Editorial Footer (few words, zero clutter) -->
-    <div class="ih-footer">
-      <div class="ih-callout">
-        <h3>Private Accessories</h3>
-        <p>Client-side. Zero footprint.</p>
-      </div>
+    <!-- Layer 4: Colossal interactive halftone particle "PRIVO" canvas (BEHIND face!) -->
+    <canvas id="ih-privo-canvas" aria-label="PRIVO"></canvas>
 
-      <div class="ih-min-meta">
-        <h3>Zero-Trace</h3>
-        <p>No logs. No database.</p>
-      </div>
+    <!-- Layer 6: Foreground transparent portrait cutout (IN FRONT of PRIVO!) -->
+    <div class="ih-fg-layer" id="ih-fg-layer" aria-hidden="true">
+      <img src="hero-privacy-fg.png" alt="" class="ih-photo-img" />
+    </div>
+
+    <!-- Layer 12: Minimal text + frosted liquid-glass center button -> redirects straight to Sites -->
+    <div class="ih-center-cta-wrap">
+      <span class="ih-min-tagline">Digital privacy, engineered silently.</span>
+      <button type="button" id="ih-enter-btn" class="ih-enter-btn" onclick="enterSites()">
+        <span>Explore Private Sites</span>
+        <span class="ih-btn-arrow" aria-hidden="true">→</span>
+      </button>
     </div>
   </section>
 
-  <!-- ==================== INTERACTIVE PRIVO PARTICLE-DOT FOOTER ==================== -->
+  <!-- ==================== MONUMENTAL PRO UI/UX "PRIVO" PARTICLE FOOTER ==================== -->
   <footer id="privo-hero-footer" aria-label="Privo footer">
-    <div class="pf-cols">
-      <div class="pf-col">
-        <h4>Privo</h4>
-        <ul>
-          <li><span>Zero-Trace Web Suite</span></li>
-          <li><span>Client-Side Privacy</span></li>
-          <li><span>India</span></li>
-        </ul>
-      </div>
-      <div class="pf-col">
-        <h4>Creator</h4>
-        <ul>
-          <li><span>Radhey Bhadja</span></li>
-          <li><a href="https://github.com/Radhey-Bhadja" target="_blank" rel="noopener noreferrer">github.com/Radhey-Bhadja ↗</a></li>
-          <li><button type="button" onclick="window.PrivoPreloader && window.PrivoPreloader.replay()">Replay intro ↺</button></li>
-        </ul>
-      </div>
-      <div class="pf-col">
-        <h4>Tools</h4>
-        <ul>
-          <li><a href="https://chatling-era-upg.vercel.app" target="_blank" rel="noopener noreferrer">Group Chat</a></li>
-          <li><a href="https://chatling-era.vercel.app" target="_blank" rel="noopener noreferrer">1-on-1 Chat</a></li>
-          <li><a href="https://ghost-call-vc.vercel.app" target="_blank" rel="noopener noreferrer">Video Call</a></li>
-          <li><a href="https://qrify-scan-lilac.vercel.app" target="_blank" rel="noopener noreferrer">QR Scanner</a></li>
-          <li><a href="https://easy-clipboard-21.vercel.app/" target="_blank" rel="noopener noreferrer">Clipboard</a></li>
-          <li><a href="https://omni-cast.vercel.app" target="_blank" rel="noopener noreferrer">OmniCast</a></li>
-        </ul>
-      </div>
-      <div class="pf-col">
-        <h4>Index</h4>
-        <ul>
-          <li><button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">Home</button></li>
-          <li><button type="button" onclick="enterSites()">Sites</button></li>
-          <li><button type="button" onclick="navigate('about', event)">About</button></li>
-          <li><a href="https://github.com/Radhey-Bhadja" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
-        </ul>
+    <div class="pf-top-strip">
+      <span class="pf-kicker"><span class="pf-kicker-dot" aria-hidden="true"></span>Privo &bull; Zero-Trace Web Suite</span>
+      <div class="pf-quick-links">
+        <button type="button" class="pf-pill-link" onclick="enterSites()">Sites →</button>
+        <button type="button" class="pf-pill-link" onclick="navigate('about', event)">About</button>
+        <a href="https://github.com/Radhey-Bhadja" target="_blank" rel="noopener noreferrer" class="pf-pill-link">GitHub ↗</a>
       </div>
     </div>
 
-    <!-- Interactive particle-dot "privo" wordmark canvas (exact video effect!) -->
+    <!-- Larger, colossal interactive "PRIVO" particle-dot wordmark -->
     <div class="pf-wordmark-wrap" id="pf-wordmark-wrap">
-      <canvas id="pf-canvas" aria-label="privo"></canvas>
+      <canvas id="pf-canvas" aria-label="PRIVO"></canvas>
     </div>
 
     <div class="pf-bottom">
       <div class="pf-legal">
         <span>© 2026 Privo</span>
-        <span>Zero-Trace</span>
+        <span>Radhey Bhadja</span>
         <span>Open Source</span>
       </div>
       <button type="button" class="pf-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
@@ -3914,15 +4561,15 @@
             <div class="v3-grid">
               <div class="v3-tile v3-t1">
                 <svg class="v3-sil" viewBox="0 0 120 120"><circle cx="60" cy="40" r="22" fill="rgba(255,255,255,0.16)"/><path d="M18 120c4-32 22-46 42-46s38 14 42 46" fill="rgba(255,255,255,0.12)"/></svg>
-                <span class="v3-name">Maya <span class="v3-eq"><i></i><i></i><i></i></span></span>
+                <span class="v3-name">Radhey <span class="v3-eq"><i></i><i></i><i></i></span></span>
               </div>
               <div class="v3-tile v3-t2">
                 <svg class="v3-sil" viewBox="0 0 120 120"><circle cx="60" cy="40" r="22" fill="rgba(255,255,255,0.15)"/><path d="M18 120c4-32 22-46 42-46s38 14 42 46" fill="rgba(255,255,255,0.11)"/></svg>
-                <span class="v3-name">Radhey</span>
+                <span class="v3-name">Rudra</span>
               </div>
               <div class="v3-tile v3-t3">
                 <svg class="v3-sil" viewBox="0 0 120 120"><circle cx="60" cy="40" r="22" fill="rgba(255,255,255,0.14)"/><path d="M18 120c4-32 22-46 42-46s38 14 42 46" fill="rgba(255,255,255,0.10)"/></svg>
-                <span class="v3-name">Dev</span>
+                <span class="v3-name">Krish</span>
               </div>
               <div class="v3-tile v3-t4">
                 <svg class="v3-sil" viewBox="0 0 120 120"><circle cx="60" cy="40" r="22" fill="rgba(255,255,255,0.14)"/><path d="M18 120c4-32 22-46 42-46s38 14 42 46" fill="rgba(255,255,255,0.10)"/></svg>
@@ -4446,114 +5093,106 @@
     </div>
 
     <!-- ======================================================== -->
-    <!-- VIEW 2: ABOUT US (PROFESSIONAL CREATOR CARD)            -->
-    <!-- ======================================================== -->
-    <div id="view-about" class="view-panel view-hidden max-w-xl mx-auto space-y-8">
+    <!-- VIEW 2: LUXURY DARK-THEME EDITORIAL BENTO ABOUT PAGE -->
+    <div id="view-about" class="view-panel view-hidden">
+      <div class="ab-shell">
 
-      <!-- View Title -->
-      <div class="text-center space-y-2">
-        <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-          About Privacy Suite
-        </h1>
-        <p class="text-slate-600 text-sm sm:text-base italic">
-          &ldquo;A collection of zero-trace, peer-to-peer web utilities.&rdquo;
-        </p>
-      </div>
+        <!-- Editorial Header -->
+        <header class="ab-head">
+          <span class="ab-eyebrow"><i></i>Creator &amp; Ethos</span>
+          <h1 class="ab-title">Privacy isn't a setting.<br/><span>It's the architecture.</span></h1>
+          <p class="ab-sub">Every utility inside Privo executes entirely in your browser — ephemeral memory, zero persistent storage, and zero tracking by default.</p>
+        </header>
 
-      <!-- Main Container Card (Reference Style) -->
-      <div class="bg-white border-2 border-slate-900 rounded-3xl p-7 sm:p-10 shadow-card-hover space-y-7">
+        <!-- Asymmetric Bento Grid -->
+        <div class="ab-bento">
 
-        <!-- Centered Profile Element with Emblem -->
-        <div class="flex flex-col items-center justify-center text-center">
-          <div class="relative">
-            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-slate-900 bg-[#FAF8F5] p-3 shadow-card-sm flex items-center justify-center overflow-hidden">
-              <img 
-                src="logo-shield.png" 
-                alt="Privo Shield" 
-                class="w-full h-full object-contain"
-              />
+          <!-- Left Profile Feature Card -->
+          <section class="ab-card ab-profile" style="--ab-d: 0.08s;">
+            <div style="display:flex;flex-direction:column;gap:24px;">
+              <div class="ab-avatar-row">
+                <div class="ab-crest-wrap">
+                  <span class="ab-avatar-clip">
+                    <img src="radhey-avatar.jpg" alt="Radhey Bhadja" />
+                  </span>
+                  <span class="ab-online" title="Active Developer"></span>
+                </div>
+                <div>
+                  <h2 class="ab-name">Radhey Bhadja</h2>
+                  <p class="ab-role">Developer &bull; Privacy Engineer</p>
+                </div>
+              </div>
+
+              <p class="ab-bio">
+                Built with a strict <strong>zero-trace philosophy</strong>: no user accounts, no cloud databases, and no hidden analytics. Close the tab and every byte dissolves cleanly from active memory.
+              </p>
             </div>
-            <!-- Online status verified dot -->
-            <span class="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-slate-900 shadow-sm flex items-center justify-center" title="Developer Active">
-              <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-            </span>
+
+            <div class="ab-actions">
+              <a href="https://github.com/Radhey-Bhadja" target="_blank" rel="noopener noreferrer" class="ab-btn-main">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+                <span>GitHub Projects</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <button type="button" class="ab-btn-ghost" onclick="navigate('reel')">Explore Sites →</button>
+            </div>
+          </section>
+
+          <!-- Right Stacked Metrics & Principles -->
+          <div class="ab-stack">
+
+            <section class="ab-card ab-stats" style="--ab-d: 0.16s;">
+              <div>
+                <div class="ab-stat-num">0</div>
+                <div class="ab-stat-lbl">Databases Used</div>
+              </div>
+              <div>
+                <div class="ab-stat-num">0</div>
+                <div class="ab-stat-lbl">Logins Required</div>
+              </div>
+              <div>
+                <div class="ab-stat-num"><span class="ab-count" data-target="6">6</span><em>+</em></div>
+                <div class="ab-stat-lbl">Private Utilities</div>
+              </div>
+              <div>
+                <div class="ab-stat-num"><span class="ab-count" data-target="100">100</span><em>%</em></div>
+                <div class="ab-stat-lbl">Client-Side Run</div>
+              </div>
+            </section>
+
+            <section class="ab-card ab-list" style="--ab-d: 0.24s;">
+              <div class="ab-row">
+                <div>
+                  <div class="ab-row-idx">01</div>
+                  <div class="ab-row-title">Ephemeral Memory</div>
+                  <div class="ab-row-desc">Chats, clips, and calls vanish immediately on exit.</div>
+                </div>
+                <span class="ab-row-arrow" aria-hidden="true">→</span>
+              </div>
+              <div class="ab-row">
+                <div>
+                  <div class="ab-row-idx">02</div>
+                  <div class="ab-row-title">Direct P2P Mesh</div>
+                  <div class="ab-row-desc">WebRTC connects peers with minimal relay surface.</div>
+                </div>
+                <span class="ab-row-arrow" aria-hidden="true">→</span>
+              </div>
+              <div class="ab-row">
+                <div>
+                  <div class="ab-row-idx">03</div>
+                  <div class="ab-row-title">Open &amp; Inspectable</div>
+                  <div class="ab-row-desc">Audit network requests or source code anytime.</div>
+                </div>
+                <span class="ab-row-arrow" aria-hidden="true">→</span>
+              </div>
+            </section>
+
           </div>
-
-          <h2 class="text-2xl font-black text-slate-900 tracking-tight mt-4">
-            RADHEY BHADJA
-          </h2>
-          <p class="text-xs font-mono font-medium text-slate-500 tracking-wider uppercase mt-1">
-            Software Developer &bull; Privacy Engineer
-          </p>
-        </div>
-
-        <!-- Bio Paragraph -->
-        <div class="text-center max-w-md mx-auto">
-          <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
-            This suite of tools is built with a strict <strong class="text-slate-900 font-semibold">privacy-first philosophy</strong>, 
-            ensuring complete anonymity, no user tracking, and absolute data sovereignty. 
-            All tools operate client-side without storing personal data or records.
-          </p>
-        </div>
-
-        <!-- Subtle Dashed Divider -->
-        <div class="border-t-2 border-dashed border-slate-200"></div>
-
-        <!-- Key Details List -->
-        <div class="space-y-4 text-xs sm:text-sm">
-          
-          <div class="flex items-center justify-between py-1 border-b border-slate-100 pb-2.5">
-            <span class="text-slate-500 font-medium">Curated by</span>
-            <span class="font-extrabold text-slate-900">RADHEY BHADJA</span>
-          </div>
-
-          <div class="flex items-center justify-between py-1 border-b border-slate-100 pb-2.5">
-            <span class="text-slate-500 font-medium">Total Tools</span>
-            <span class="font-bold text-indigo-700 font-mono bg-indigo-50 px-3 py-1 rounded-lg border border-indigo-200">
-              6 Web Utilities
-            </span>
-          </div>
-
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between py-1 border-b border-slate-100 pb-2.5 gap-1 sm:gap-4">
-            <span class="text-stone-500 font-medium shrink-0">Architecture</span>
-            <span class="font-mono text-xs font-bold text-slate-800 text-left sm:text-right bg-slate-50 px-2 py-0.5 rounded border border-slate-200">
-              Client-Side / P2P / Zero Database
-            </span>
-          </div>
-
-          <div class="flex items-center justify-between py-1">
-            <span class="text-slate-500 font-medium">GitHub Profile</span>
-            <a 
-              href="https://github.com/Radhey-Bhadja" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="font-mono font-bold text-slate-900 hover:text-indigo-600 inline-flex items-center gap-1.5 transition-colors underline decoration-2 underline-offset-4 decoration-indigo-300 hover:decoration-indigo-600"
-            >
-              <span>github.com/Radhey-Bhadja</span>
-              <span class="text-sm">↗</span>
-            </a>
-          </div>
-
-        </div>
-
-        <!-- Direct Redirection Button -->
-        <div class="pt-2">
-          <a 
-            href="https://github.com/Radhey-Bhadja" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="w-full py-3.5 rounded-2xl font-bold text-sm text-center text-white bg-slate-900 border-2 border-slate-900 shadow-card-sm hover:bg-indigo-600 hover:shadow-card-pressed active:translate-y-0.5 transition-all flex items-center justify-center gap-2.5 group"
-          >
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-            </svg>
-            <span>View All Projects on GitHub</span>
-            <span class="text-base group-hover:translate-x-1 transition-transform">→</span>
-          </a>
         </div>
 
       </div>
-
     </div>
 
   </main>
@@ -4647,7 +5286,7 @@
       let activeBtn = navReel;
       if (normalized === 'intro') {
         activeBtn = navIntro;
-        document.body.classList.remove('mode-reel');
+        document.body.classList.remove('mode-reel', 'mode-about');
         document.body.classList.add('mode-intro');
         if (window.location.hash !== '' && window.location.hash !== '#home' && window.location.hash !== '#intro') {
           history.pushState(null, '', '#home');
@@ -4658,14 +5297,20 @@
       } else if (normalized === 'about') {
         activeBtn = navAbout;
         document.body.classList.remove('mode-intro', 'mode-reel');
+        document.body.classList.add('mode-about');
         if (viewApps) viewApps.classList.add('view-hidden');
-        if (viewAbout) viewAbout.classList.remove('view-hidden');
+        if (viewAbout) {
+          viewAbout.classList.remove('view-hidden', 'ab-in');
+          void viewAbout.offsetWidth;
+          window.requestAnimationFrame(() => viewAbout.classList.add('ab-in'));
+        }
+        if (window.PrivoAbout && window.PrivoAbout.animateCounts) window.PrivoAbout.animateCounts();
         if (navAbout) { navAbout.classList.add('is-active'); navAbout.setAttribute('aria-current', 'page'); }
         if (window.location.hash !== '#about') history.pushState(null, '', '#about');
         window.scrollTo({ top: 0, behavior: 'auto' });
       } else {
         activeBtn = navReel;
-        document.body.classList.remove('mode-intro');
+        document.body.classList.remove('mode-intro', 'mode-about');
         document.body.classList.add('mode-reel');
         if (navReel) { navReel.classList.add('is-active'); navReel.setAttribute('aria-current', 'page'); }
         if (window.location.hash !== '#reel' && window.location.hash !== '#sites') {
@@ -5198,8 +5843,19 @@
         swapText(rbCur, String(idx + 1).padStart(2, '0'));
       }
 
+      let prevScrollPx = 0;
       function applyTrackTransform(scrollPx) {
+        const vel = Math.max(-18, Math.min(18, scrollPx - prevScrollPx));
+        prevScrollPx = scrollPx;
         track.style.transform = 'translate3d(0, ' + (-scrollPx).toFixed(2) + 'px, 0)';
+        // Pro cinema velocity tilt & subtle breathing depth on each frame during scroll
+        const tiltDeg = (-vel * 0.38).toFixed(2);
+        const squeeze = (1 - Math.min(0.032, Math.abs(vel) * 0.0018)).toFixed(4);
+        for (let i = 0; i < frames.length; i++) {
+          frames[i].style.transform = Math.abs(vel) > 0.25
+            ? 'rotateX(' + tiltDeg + 'deg) scale(' + squeeze + ')'
+            : '';
+        }
 
         // Smoothly fade the giant PRIVO mark as you scroll down from Frame 01
         if (heroMark) {
@@ -5613,95 +6269,231 @@
       measure();
     })();
 
-    /* ==================== INTRO HERO: 3D TILT & AMBIENT STUDIO PARTICLES ==================== */
+    /* ==================== HERO: DRIBBBLE-MATCHED "PRIVO" PARTICLE DISPERSION ==================== */
     (function () {
       const hero = document.getElementById('intro-hero');
-      const canvas = document.getElementById('ih-canvas');
-      const armor = document.getElementById('ih-armor-wrap');
-      const bgWord = document.getElementById('ih-bg-word');
-      if (!hero || !canvas || !armor) return;
+      const canvas = document.getElementById('ih-privo-canvas');
+      const photoLayer = document.getElementById('ih-photo-layer');
+      const fgLayer = document.getElementById('ih-fg-layer');
+      if (!hero || !canvas) return;
 
+      const ctx = canvas.getContext('2d');
       const prefersReduced = () =>
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const ctx = canvas.getContext('2d');
-      let W = 0, H = 0, raf = null;
-      let tx = 0, ty = 0, cx = 0, cy = 0;
 
-      const MOTES = Array.from({ length: 42 }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        r: 0.6 + Math.random() * 1.4,
-        vx: (Math.random() - 0.5) * 0.00018,
-        vy: -0.00012 - Math.random() * 0.00024,
-        a: 0.14 + Math.random() * 0.34,
-        violet: Math.random() > 0.66,
-      }));
+      let W = 0, H = 0, dpr = 1, raf = null;
+      let dots = [];
+      let tSec = 0;
+      const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
+      let prevX = -9999, prevY = -9999;
+      let paraTX = 0, paraTY = 0, paraCX = 0, paraCY = 0;
 
-      function resize() {
-        const dpr = Math.min(2, window.devicePixelRatio || 1);
-        W = hero.clientWidth || window.innerWidth;
-        H = hero.clientHeight || window.innerHeight;
+      function buildHeroDots() {
+        const rect = hero.getBoundingClientRect();
+        W = Math.max(300, Math.round(rect.width));
+        H = Math.max(360, Math.round(rect.height));
+        dpr = Math.min(2, window.devicePixelRatio || 1);
         canvas.width = Math.round(W * dpr);
         canvas.height = Math.round(H * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const off = document.createElement('canvas');
+        off.width = W;
+        off.height = H;
+        const octx = off.getContext('2d');
+        octx.clearRect(0, 0, W, H);
+        octx.fillStyle = '#FFFFFF';
+
+        // Fit colossal uppercase "PRIVO" across ~88% of viewport width right across center!
+        let fs = Math.min(H * 0.42, W * 0.28);
+        octx.font = '800 ' + fs.toFixed(1) + 'px "Plus Jakarta Sans", system-ui, sans-serif';
+        const mw = octx.measureText('PRIVO').width || 1;
+        fs = fs * Math.min(1.06, (W * 0.88) / mw);
+        octx.font = '800 ' + fs.toFixed(1) + 'px "Plus Jakarta Sans", system-ui, sans-serif';
+        octx.textAlign = 'center';
+        octx.textBaseline = 'middle';
+        octx.fillText('PRIVO', W / 2, H * 0.485);
+
+        const img = octx.getImageData(0, 0, W, H).data;
+        const stepX = W < 520 ? 4.4 : W < 960 ? 5.4 : 6.2;
+        const stepY = stepX * 0.866;
+        const r = W < 520 ? 1.2 : W < 960 ? 1.45 : 1.65;
+
+        dots = [];
+        let row = 0;
+        for (let y = stepY * 0.5; y < H; y += stepY, row++) {
+          const xo = (row % 2) * (stepX * 0.5);
+          for (let x = xo; x < W; x += stepX) {
+            const ix = Math.round(x), iy = Math.round(y);
+            if (ix < 0 || ix >= W || iy < 0 || iy >= H) continue;
+            if (img[(iy * W + ix) * 4 + 3] > 125) {
+              dots.push({
+                hx: x,
+                hy: y,
+                x,
+                y,
+                vx: 0,
+                vy: 0,
+                r,
+                p: Math.sin(x * 0.04 + y * 0.035) * 3.14,
+              });
+            }
+          }
+        }
+        render(0);
       }
 
-      function frame() {
+      function render(ts) {
+        ctx.clearRect(0, 0, W, H);
+        const t = ts * 0.001;
+
+        const bSoft = [];
+        const bMid = [];
+        const bBright = [];
+        const bHot = [];
+
+        for (let i = 0; i < dots.length; i++) {
+          const d = dots[i];
+          const dx = d.x - d.hx;
+          const dy = d.y - d.hy;
+          const disp = dx * dx + dy * dy;
+
+          if (disp > 36) bHot.push(d);
+          else if (disp > 6) bBright.push(d);
+          else {
+            const gl = Math.sin(d.p + t * 1.4) + Math.cos(d.hx * 0.008 - t * 0.9);
+            if (gl > 1.05) bMid.push(d);
+            else bSoft.push(d);
+          }
+        }
+
+        function draw(list, color, sc) {
+          if (!list.length) return;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          for (let i = 0; i < list.length; i++) {
+            const d = list[i];
+            const rr = d.r * sc;
+            ctx.moveTo(d.x + rr, d.y);
+            ctx.arc(d.x, d.y, rr, 0, Math.PI * 2);
+          }
+          ctx.fill();
+        }
+
+        // Translucent frosted white halftone dots letting the editorial portrait breathe through!
+        draw(bSoft,   'rgba(255, 255, 255, 0.44)', 0.96);
+        draw(bMid,    'rgba(255, 255, 255, 0.68)', 1.04);
+        draw(bBright, 'rgba(244, 240, 255, 0.92)', 1.16);
+        draw(bHot,    'rgba(255, 255, 255, 1.0)',  1.30);
+      }
+
+      function tick(ts) {
         if (!document.body.classList.contains('mode-intro')) {
           raf = null;
           return;
         }
-        ctx.clearRect(0, 0, W, H);
-        for (let i = 0; i < MOTES.length; i++) {
-          const m = MOTES[i];
-          m.x += m.vx;
-          m.y += m.vy;
-          if (m.y < -0.04) { m.y = 1.04; m.x = Math.random(); }
-          if (m.x < -0.04) m.x = 1.04;
-          if (m.x > 1.04) m.x = -0.04;
-          ctx.beginPath();
-          ctx.arc(m.x * W, m.y * H, m.r, 0, Math.PI * 2);
-          ctx.fillStyle = m.violet
-            ? 'rgba(109, 40, 217, ' + (m.a * 0.36).toFixed(2) + ')'
-            : 'rgba(15, 23, 42, ' + (m.a * 0.18).toFixed(2) + ')';
-          ctx.fill();
+        tSec = ts || tSec + 16;
+
+        // Smooth subtle photo depth parallax
+        paraCX += (paraTX - paraCX) * 0.06;
+        paraCY += (paraTY - paraCY) * 0.06;
+        const pTf = 'translate3d(' + (-paraCX * 14).toFixed(1) + 'px, ' + (-paraCY * 10).toFixed(1) + 'px, 0) scale(1.02)';
+        if (photoLayer) photoLayer.style.transform = pTf;
+        if (fgLayer) fgLayer.style.transform = pTf;
+
+        // Crisp organic bubble dispersion right inside PRIVO (exact Dribbble video feel!)
+        const radius = W < 520 ? 44 : W < 960 ? 58 : 74;
+        const r2 = radius * radius;
+        const maxPush = W < 520 ? 30 : W < 960 ? 44 : 58;
+
+        pointer.vx *= 0.82;
+        pointer.vy *= 0.82;
+
+        for (let i = 0; i < dots.length; i++) {
+          const d = dots[i];
+          let tx = d.hx;
+          let ty = d.hy;
+
+          if (pointer.active) {
+            const dx = d.hx - pointer.x;
+            const dy = d.hy - pointer.y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < r2 && d2 > 0.01) {
+              const dist = Math.sqrt(d2);
+              const u = 1 - dist / radius;
+              const fall = Math.pow(u, 1.4);
+              const push = fall * maxPush;
+              tx = d.hx + (dx / dist) * push + pointer.vx * fall * 1.1;
+              ty = d.hy + (dy / dist) * push + pointer.vy * fall * 1.1;
+            }
+          }
+
+          d.vx = (d.vx + (tx - d.x) * 0.14) * 0.72;
+          d.vy = (d.vy + (ty - d.y) * 0.14) * 0.72;
+          d.x += d.vx;
+          d.y += d.vy;
         }
 
-        // Smooth 3D mouse-tilt parallax on floating obsidian privacy visor & wordmark
-        cx += (tx - cx) * 0.08;
-        cy += (ty - cy) * 0.08;
-        armor.style.transform =
-          'rotateY(' + (cx * 9).toFixed(2) + 'deg) rotateX(' + (-cy * 7).toFixed(2) + 'deg) translate3d(' + (cx * 14).toFixed(1) + 'px, ' + (cy * 10).toFixed(1) + 'px, 0)';
-        if (bgWord) {
-          bgWord.style.transform =
-            'translate(calc(-50% + ' + (-cx * 18).toFixed(1) + 'px), calc(-50% + ' + (-cy * 10).toFixed(1) + 'px))';
-        }
-
-        raf = window.requestAnimationFrame(frame);
+        render(tSec);
+        raf = window.requestAnimationFrame(tick);
       }
 
       function resume() {
-        if (prefersReduced()) return;
-        resize();
-        if (!raf && document.body.classList.contains('mode-intro')) {
-          raf = window.requestAnimationFrame(frame);
+        buildHeroDots();
+        if (!prefersReduced() && !raf && document.body.classList.contains('mode-intro')) {
+          raf = window.requestAnimationFrame(tick);
         }
       }
 
-      hero.addEventListener('mousemove', (e) => {
-        if (prefersReduced()) return;
-        tx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-        ty = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      function updatePointer(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const nx = clientX - rect.left;
+        const ny = clientY - rect.top;
+        if (prevX > -9000) {
+          pointer.vx = Math.max(-18, Math.min(18, nx - prevX));
+          pointer.vy = Math.max(-18, Math.min(18, ny - prevY));
+        }
+        prevX = nx; prevY = ny;
+        pointer.x = nx; pointer.y = ny;
+        pointer.active = true;
+        paraTX = (clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+        paraTY = (clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      }
+
+      function clearPointer() {
+        pointer.active = false;
+        prevX = -9999; prevY = -9999;
+        paraTX = 0; paraTY = 0;
+      }
+
+      hero.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY), { passive: true });
+      hero.addEventListener('mouseleave', clearPointer);
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      canvas.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      canvas.addEventListener('touchend', clearPointer, { passive: true });
+
+      let rzTimer = null;
+      window.addEventListener('resize', () => {
+        if (!document.body.classList.contains('mode-intro')) return;
+        window.clearTimeout(rzTimer);
+        rzTimer = window.setTimeout(buildHeroDots, 120);
       }, { passive: true });
 
-      hero.addEventListener('mouseleave', () => { tx = 0; ty = 0; });
-      window.addEventListener('resize', resize, { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          if (document.body.classList.contains('mode-intro')) buildHeroDots();
+        });
+      }
 
       window.PrivoIntro = { resume };
       resume();
     })();
 
-    /* ==================== INTERACTIVE "privo" HEX-GRID RIBBON PARTICLE FOOTER ==================== */
+    /* ==================== MONUMENTAL "PRIVO" PARTICLE-DOT FOOTER ==================== */
     (function () {
       const wrap = document.getElementById('pf-wordmark-wrap');
       const canvas = document.getElementById('pf-canvas');
@@ -5720,11 +6512,10 @@
       const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
       let prevPX = -9999, prevPY = -9999;
 
-      // Exact hexagonal/diamond halftone lattice matching reference video (00:00 -> 00:14)
       function buildParticles() {
         const rect = wrap.getBoundingClientRect();
-        W = Math.max(240, Math.round(rect.width));
-        H = Math.max(120, Math.round(rect.height));
+        W = Math.max(260, Math.round(rect.width));
+        H = Math.max(140, Math.round(rect.height));
         dpr = Math.min(2, window.devicePixelRatio || 1);
         canvas.width = Math.round(W * dpr);
         canvas.height = Math.round(H * dpr);
@@ -5737,23 +6528,20 @@
         octx.clearRect(0, 0, W, H);
         octx.fillStyle = '#000';
 
-        // Fit bold lowercase "privo" edge-to-edge (~94% width) tightly
-        let fontSize = Math.min(H * 1.15, W * 0.42);
+        // Fit COLOSSAL uppercase "PRIVO" edge-to-edge (~95% width!)
+        let fontSize = Math.min(H * 1.18, W * 0.38);
         octx.font = '800 ' + fontSize.toFixed(1) + 'px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif';
-        const measured = octx.measureText('privo').width || 1;
-        const fitScale = Math.min(1, (W * 0.94) / measured);
-        fontSize = fontSize * fitScale;
+        const measured = octx.measureText('PRIVO').width || 1;
+        fontSize = fontSize * Math.min(1.05, (W * 0.95) / measured);
         octx.font = '800 ' + fontSize.toFixed(1) + 'px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif';
         octx.textAlign = 'center';
         octx.textBaseline = 'middle';
-        octx.fillText('privo', W / 2, H / 2 - fontSize * 0.02);
+        octx.fillText('PRIVO', W / 2, H / 2 + fontSize * 0.03);
 
         const img = octx.getImageData(0, 0, W, H).data;
-
-        // Tight hexagonal dot spacing (odd rows offset by +stepX/2)
-        const stepX = W < 520 ? 4.4 : W < 980 ? 5.2 : 5.8;
+        const stepX = W < 520 ? 4.8 : W < 980 ? 5.8 : 6.6;
         const stepY = stepX * 0.866;
-        const dotR = W < 520 ? 1.48 : W < 980 ? 1.72 : 1.92;
+        const dotR = W < 520 ? 1.55 : W < 980 ? 1.85 : 2.15;
 
         particles = [];
         let row = 0;
@@ -5765,13 +6553,12 @@
             if (ix < 0 || ix >= W || iy < 0 || iy >= H) continue;
             if (img[(iy * W + ix) * 4 + 3] > 120) {
               const scatter = !assembled && !prefersReduced();
-              // Pre-seed deterministic shimmer phase for living halftone glint
               const phase = Math.sin(x * 0.045 + y * 0.032) * 3.14159 + Math.cos(x * 0.09 - y * 0.07) * 1.9;
               particles.push({
                 hx: x,
                 hy: y,
-                x: scatter ? x + (Math.random() - 0.5) * W * 0.35 : x,
-                y: scatter ? y + (Math.random() - 0.5) * H * 1.35 : y,
+                x: scatter ? x + (Math.random() - 0.5) * W * 0.25 : x,
+                y: scatter ? y + (Math.random() - 0.5) * H * 1.15 : y,
                 vx: 0,
                 vy: 0,
                 r: dotR,
@@ -5783,16 +6570,15 @@
         drawFrame(0);
       }
 
-      // Batched 60fps draw creating exact teal-mint resting matrix + crisp WHITE displaced contour ribbons!
       function drawFrame(ts) {
         ctx.clearRect(0, 0, W, H);
         const tSec = ts * 0.001;
 
-        // 3 resting teal-mint shimmer buckets + 2 active displaced ribbon buckets
-        const bDark = [];
-        const bMid = [];
-        const bGlint = [];
-        const bCyan = [];
+        const bTeal = [];
+        const bPeri = [];
+        const bViolet = [];
+        const bWarm = [];
+        const bRim = [];
         const bWhite = [];
 
         for (let i = 0; i < particles.length; i++) {
@@ -5801,35 +6587,39 @@
           const dy = p.y - p.hy;
           const disp = dx * dx + dy * dy;
 
-          if (disp > 28) {
-            bWhite.push(p);
-          } else if (disp > 5.5) {
-            bCyan.push(p);
-          } else {
-            const s = Math.sin(p.phase + tSec * 1.65) + Math.cos(p.phase * 1.7 - tSec * 1.15);
-            if (s > 1.35) bGlint.push(p);
-            else if (s > 0.05) bMid.push(p);
-            else bDark.push(p);
+          if (disp > 42) bWhite.push(p);
+          else if (disp > 6) bRim.push(p);
+          else {
+            const nx = p.hx / Math.max(1, W);
+            const wave = Math.sin(p.phase + tSec * 1.45) * 0.07 + Math.cos(nx * 5.2 - tSec * 1.05) * 0.05;
+            const c = nx + wave;
+            if (c < 0.30) bTeal.push(p);
+            else if (c < 0.56) bPeri.push(p);
+            else if (c < 0.80) bViolet.push(p);
+            else bWarm.push(p);
           }
         }
 
-        function fillBucket(list, color) {
+        function fillBucket(list, color, sc) {
           if (!list.length) return;
           ctx.fillStyle = color;
           ctx.beginPath();
           for (let i = 0; i < list.length; i++) {
             const p = list[i];
-            ctx.moveTo(p.x + p.r, p.y);
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            const rr = p.r * sc;
+            ctx.moveTo(p.x + rr, p.y);
+            ctx.arc(p.x, p.y, rr, 0, Math.PI * 2);
           }
           ctx.fill();
         }
 
-        fillBucket(bDark, '#4A8F82');
-        fillBucket(bMid, '#69B5A6');
-        fillBucket(bGlint, '#A7DFD2');
-        fillBucket(bCyan, '#C9F5EC');
-        fillBucket(bWhite, '#FFFFFF');
+        // Studio aurora palette echoing the hero photograph + crisp pure white displaced ribbons
+        fillBucket(bTeal,   'rgba(94, 234, 212, 0.72)', 0.96);
+        fillBucket(bPeri,   'rgba(165, 180, 252, 0.78)', 1.0);
+        fillBucket(bViolet, 'rgba(196, 181, 253, 0.82)', 1.0);
+        fillBucket(bWarm,   'rgba(253, 186, 116, 0.76)', 0.98);
+        fillBucket(bRim,    'rgba(224, 231, 255, 0.95)', 1.14);
+        fillBucket(bWhite,  '#FFFFFF', 1.24);
       }
 
       function tick(ts) {
@@ -5839,12 +6629,11 @@
         }
         timeSec = ts || timeSec + 16;
 
-        // Wide fluid-lens repulsion radius creates exact curved contour ribbons (video 00:01–00:12)
-        const radius = W < 520 ? 64 : W < 980 ? 96 : 122;
+        // Compact surgical hover lens matching user preference
+        const radius = W < 520 ? 32 : W < 980 ? 44 : 54;
         const r2 = radius * radius;
-        const maxPush = W < 520 ? 48 : 82;
+        const maxPush = W < 520 ? 24 : W < 980 ? 36 : 46;
 
-        // Decay smoothed pointer velocity
         pointer.vx *= 0.82;
         pointer.vy *= 0.82;
 
@@ -5860,17 +6649,15 @@
             if (d2 < r2 && d2 > 0.01) {
               const d = Math.sqrt(d2);
               const u = 1 - d / radius;
-              const falloff = Math.pow(u, 1.55);
+              const falloff = Math.pow(u, 1.45);
               const push = falloff * maxPush;
-              // Clean coherent lens push + subtle velocity swirl keeps rows aligned as zebra ribbons!
-              tx = p.hx + (dx / d) * push + pointer.vx * falloff * 1.4;
-              ty = p.hy + (dy / d) * push + pointer.vy * falloff * 1.4;
+              tx = p.hx + (dx / d) * push + pointer.vx * falloff * 1.05;
+              ty = p.hy + (dy / d) * push + pointer.vy * falloff * 1.05;
             }
           }
 
-          // Smooth damped spring directly toward target bent lattice coordinate
-          p.vx = (p.vx + (tx - p.x) * 0.145) * 0.72;
-          p.vy = (p.vy + (ty - p.y) * 0.145) * 0.72;
+          p.vx = (p.vx + (tx - p.x) * 0.16) * 0.72;
+          p.vy = (p.vy + (ty - p.y) * 0.16) * 0.72;
           p.x += p.vx;
           p.y += p.vy;
         }
@@ -5893,18 +6680,15 @@
           pointer.vx = Math.max(-18, Math.min(18, nx - prevPX));
           pointer.vy = Math.max(-18, Math.min(18, ny - prevPY));
         }
-        prevPX = nx;
-        prevPY = ny;
-        pointer.x = nx;
-        pointer.y = ny;
+        prevPX = nx; prevPY = ny;
+        pointer.x = nx; pointer.y = ny;
         pointer.active = true;
         ensureLoop();
       }
 
       function clearPointer() {
         pointer.active = false;
-        prevPX = -9999;
-        prevPY = -9999;
+        prevPX = -9999; prevPY = -9999;
       }
 
       canvas.addEventListener('mousemove', (e) => setPointer(e.clientX, e.clientY), { passive: true });
@@ -5930,14 +6714,11 @@
         }, { threshold: 0.06 });
         obs.observe(wrap);
 
-        // Reveal staggered 4-column index & bottom hairline as velvet footer rises
         const footerEl = document.getElementById('privo-hero-footer');
         if (footerEl) {
           const revObs = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                footerEl.classList.add('pf-revealed');
-              }
+              if (entry.isIntersecting) footerEl.classList.add('pf-revealed');
             });
           }, { threshold: 0.14 });
           revObs.observe(footerEl);
@@ -5950,7 +6731,6 @@
         buildParticles();
       }
 
-      // 60fps Cinema Curtain Scroll Transition: sticky hero recedes while black footer sweeps upward
       const heroEl = document.getElementById('intro-hero');
       const footerElScroll = document.getElementById('privo-hero-footer');
       let curtainRaf = null;
@@ -6014,6 +6794,38 @@
       }
 
       window.PrivoParticleFooter = { refresh };
+    })();
+
+    /* ==================== ABOUT PAGE: SPOTLIGHT CARDS & COUNT-UP ==================== */
+    (function () {
+      const cards = Array.from(document.querySelectorAll('#view-about .ab-card'));
+      cards.forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+        }, { passive: true });
+      });
+
+      function animateCounts() {
+        const nums = Array.from(document.querySelectorAll('#view-about .ab-count'));
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        nums.forEach((el) => {
+          const target = Number(el.dataset.target || 0);
+          if (reduce || !target) { el.textContent = String(target); return; }
+          const start = performance.now();
+          const dur = 820;
+          function step(now) {
+            const p = Math.min(1, (now - start) / dur);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = String(Math.round(target * eased));
+            if (p < 1) window.requestAnimationFrame(step);
+          }
+          window.requestAnimationFrame(step);
+        });
+      }
+
+      window.PrivoAbout = { animateCounts };
     })();
   </script>
 </body>
