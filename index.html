@@ -3412,7 +3412,7 @@
     html.pl-entering #intro-hero .ih-bottom-grid,
     html.pl-entering #intro-hero .ih-center-cta-wrap { transition: opacity 0.65s ease 0.32s; }
 
-    /* Mobile responsive refinements */
+    /* Tablet responsive refinements (desktop > 900px untouched) */
     @media (max-width: 900px) {
       .ih-top-grid { grid-template-columns: 1fr auto; }
       .ih-hide-mob { display: none; }
@@ -3425,11 +3425,472 @@
       .pf-wordmark-wrap { height: clamp(140px, 34vw, 240px); }
     }
 
+    /* ===================================================================== */
+    /* FULL-SCREEN MOBILE CINEMA INTRO FILM (#mob-film) — <= 768px ONLY      */
+    /* Desktop (> 768px) keeps #intro-hero & #privo-hero-footer untouched.   */
+    /* ===================================================================== */
+    #mob-film,
+    .reel-mob-dots {
+      display: none;
+    }
+
+    @keyframes mf-sheen {
+      0%, 62% { transform: translateX(-140%) skewX(-22deg); }
+      100%    { transform: translateX(260%) skewX(-22deg); }
+    }
+
+    @keyframes mf-halo {
+      0%, 100% { opacity: 0.55; transform: scale(0.98); }
+      50%      { opacity: 0.9;  transform: scale(1.04); }
+    }
+
+    @media (max-width: 768px) {
+      /* Replace desktop photo hero + footer completely on mobile */
+      body.mode-intro {
+        overflow: hidden !important;
+        height: 100dvh !important;
+        background: #040407 !important;
+      }
+
+      body.mode-intro #intro-hero,
+      body.mode-intro #privo-hero-footer {
+        display: none !important;
+      }
+
+      body.mode-intro #mob-film {
+        display: block !important;
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        background: #040407;
+        overflow: hidden;
+        z-index: 20;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        transition: opacity 0.44s ease, transform 0.52s cubic-bezier(0.76, 0, 0.18, 1), filter 0.44s ease;
+      }
+
+      #mob-film.mf-leaving {
+        opacity: 0;
+        transform: scale(1.06);
+        filter: blur(8px);
+        pointer-events: none;
+      }
+
+      /* Full-screen Retina 60fps Canvas */
+      #mf-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        z-index: 1;
+        touch-action: none;
+      }
+
+      /* Subtle cinema film-grain & vignette frame */
+      .mf-vignette {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background: radial-gradient(ellipse 84% 72% at 50% 48%, transparent 32%, rgba(2, 2, 5, 0.68) 100%);
+      }
+
+      /* Whisper-subtle Skip button during playback only */
+      .mf-skip {
+        position: absolute;
+        top: max(18px, env(safe-area-inset-top, 0px) + 12px);
+        right: 18px;
+        z-index: 10;
+        padding: 7px 14px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        color: rgba(244, 244, 245, 0.78);
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: opacity 0.36s ease, transform 0.36s ease, background-color 0.2s ease, color 0.2s ease;
+      }
+      .mf-skip:active {
+        background: #FFFFFF;
+        color: #09090D;
+      }
+      #mob-film.mf-ended .mf-skip {
+        opacity: 0;
+        transform: translateY(-8px);
+        pointer-events: none;
+      }
+
+      /* Subtle minimal tagline directly beneath the PRIVO wordmark */
+      .mf-top-sub {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 39%;
+        z-index: 6;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 0 28px;
+        text-align: center;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate3d(0, 12px, 0);
+        transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.06s, transform 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.06s;
+      }
+      #mob-film.mf-ended .mf-top-sub {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+      .mf-top-sub strong {
+        font-size: 14.5px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        color: rgba(255, 255, 255, 0.9);
+      }
+      .mf-top-sub span {
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.5;
+        color: rgba(212, 212, 216, 0.62);
+        max-width: 28ch;
+      }
+
+      /* Thin Cinema Film Progress Hairline at bottom edge */
+      .mf-prog {
+        position: absolute;
+        left: 26px;
+        right: 26px;
+        bottom: max(18px, env(safe-area-inset-bottom, 0px) + 12px);
+        height: 1.5px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+        z-index: 6;
+        transition: opacity 0.4s ease;
+      }
+      .mf-prog i {
+        display: block;
+        height: 100%;
+        width: 100%;
+        transform-origin: left center;
+        transform: scaleX(0);
+        background: linear-gradient(90deg, #7C3AED 0%, #FFFFFF 52%, #FDBA74 100%);
+      }
+      #mob-film.mf-ended .mf-prog {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* FINALE: Dead-center minimalistic CTA button revealed smoothly once film ends */
+      .mf-final {
+        position: absolute;
+        left: 50%;
+        top: 58%;
+        z-index: 12;
+        width: min(82vw, 316px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        transform: translate(-50%, -44%) scale(0.94);
+        opacity: 0;
+        filter: blur(8px);
+        pointer-events: none;
+        transition:
+          opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
+          transform 0.86s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
+          filter 0.65s ease 0.12s;
+      }
+      #mob-film.mf-ended .mf-final {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+        filter: blur(0);
+        pointer-events: auto;
+      }
+
+      .mf-final-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: rgba(228, 228, 231, 0.66);
+      }
+      .mf-final-kicker i {
+        width: 4.5px;
+        height: 4.5px;
+        border-radius: 50%;
+        background: #A78BFA;
+        box-shadow: 0 0 10px rgba(167, 139, 250, 0.9);
+      }
+
+      .mf-cta-halo {
+        position: relative;
+        width: 100%;
+        padding: 1px;
+        border-radius: 9999px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.62) 0%,
+          rgba(196, 181, 253, 0.28) 38%,
+          rgba(255, 255, 255, 0.1) 62%,
+          rgba(253, 186, 116, 0.44) 100%
+        );
+        box-shadow:
+          0 22px 54px -14px rgba(0, 0, 0, 0.8),
+          0 0 32px -10px rgba(139, 92, 246, 0.42);
+      }
+      .mf-cta-halo::before {
+        content: "";
+        position: absolute;
+        inset: -12px;
+        border-radius: 9999px;
+        background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.44) 0%, rgba(251, 146, 60, 0.18) 56%, transparent 78%);
+        filter: blur(18px);
+        z-index: -1;
+        animation: mf-halo 4s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .mf-cta-btn {
+        position: relative;
+        width: 100%;
+        min-height: 54px;
+        padding: 6px 6px 6px 24px;
+        border-radius: 9999px;
+        border: none;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.17) 0%,
+          rgba(255, 255, 255, 0.065) 54%,
+          rgba(196, 181, 253, 0.1) 100%
+        );
+        backdrop-filter: blur(24px) saturate(190%);
+        -webkit-backdrop-filter: blur(24px) saturate(190%);
+        color: #FFFFFF;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.42);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 13.5px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        overflow: hidden;
+        cursor: pointer;
+        box-shadow:
+          inset 0 1px 0.5px rgba(255, 255, 255, 0.58),
+          inset 0 -1px 1px rgba(0, 0, 0, 0.3),
+          inset 0 14px 24px -12px rgba(255, 255, 255, 0.22);
+        transition:
+          transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+          background 0.22s ease,
+          box-shadow 0.22s ease;
+      }
+      .mf-cta-btn::before {
+        content: "";
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        top: 1px;
+        height: 44%;
+        border-radius: 9999px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0));
+        pointer-events: none;
+      }
+      .mf-cta-btn::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 34%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+        transform: translateX(-140%) skewX(-22deg);
+        animation: mf-sheen 4.6s ease-in-out infinite;
+        pointer-events: none;
+      }
+      .mf-cta-btn:active {
+        transform: scale(0.965);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.25) 0%,
+          rgba(255, 255, 255, 0.12) 54%,
+          rgba(196, 181, 253, 0.16) 100%
+        );
+      }
+
+      .mf-cta-arrow {
+        position: relative;
+        z-index: 1;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        color: #FFFFFF;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        flex-shrink: 0;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.48),
+          0 6px 16px -4px rgba(0, 0, 0, 0.42);
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+      .mf-cta-btn:active .mf-cta-arrow {
+        transform: translateX(3px);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.4) 0%, rgba(196, 181, 253, 0.22) 100%);
+      }
+
+      .mf-sub-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 2px;
+      }
+      .mf-ghost-link {
+        background: none;
+        border: none;
+        padding: 4px 2px;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 9.5px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(212, 212, 216, 0.56);
+        cursor: pointer;
+        transition: color 0.18s ease;
+      }
+      .mf-ghost-link:active {
+        color: #FFFFFF;
+      }
+      .mf-sep {
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.24);
+      }
+
+      /* Minimalistic downside text balancing the bottom negative space */
+      .mf-bottom-meta {
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        bottom: max(22px, env(safe-area-inset-bottom, 0px) + 16px);
+        z-index: 8;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+        text-align: center;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate3d(0, 10px, 0);
+        transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.22s, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s;
+      }
+      #mob-film.mf-ended .mf-bottom-meta {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+      .mf-bm-specs {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(228, 228, 231, 0.5);
+      }
+      .mf-bm-specs em {
+        font-style: normal;
+        color: rgba(196, 181, 253, 0.65);
+        margin: 0 6px;
+      }
+      .mf-bm-credit {
+        font-size: 10.5px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        color: rgba(161, 161, 170, 0.42);
+      }
+
+      /* Mobile-Only Smooth Sites Filmstrip Polish (#reel-shell <= 768px) */
+      #reel-shell .reel-track {
+        gap: 16px;
+      }
+      #reel-shell .reel-frame {
+        border-radius: 14px;
+        overflow: hidden;
+        will-change: transform, opacity;
+        transform-origin: center center;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        box-shadow: 0 24px 60px -22px rgba(0, 0, 0, 0.85);
+      }
+      #reel-shell .reel-frame-inner {
+        border-radius: 13px;
+      }
+      #reel-shell .reel-track-viewport {
+        touch-action: none;
+        overscroll-behavior: none;
+      }
+      .reel-mob-dots {
+        position: fixed;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 36;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 5px;
+        border-radius: 9999px;
+        background: rgba(12, 12, 20, 0.62);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        transition: opacity 0.22s ease;
+      }
+      body.xr-is-open .reel-mob-dots {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .reel-mob-dots button {
+        width: 5px;
+        height: 5px;
+        padding: 0;
+        border: none;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.32);
+        cursor: pointer;
+        transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease, box-shadow 0.24s ease;
+      }
+      .reel-mob-dots button.is-active {
+        height: 20px;
+        background: #FFFFFF;
+        box-shadow: 0 0 10px rgba(167, 139, 250, 0.85);
+      }
+    }
+
     @media (max-width: 480px) {
-      #intro-hero { min-height: 520px; }
-      .ih-photo-img { object-position: 50% 20%; }
-      .ih-min-tagline { font-size: 9.5px; letter-spacing: 0.16em; line-height: 1.45; }
-      .ih-enter-btn { padding: 12px 20px; font-size: 13px; white-space: nowrap; }
       .pf-top-strip { flex-direction: column; align-items: flex-start; gap: 14px; }
       .pf-kicker { font-size: 10px; letter-spacing: 0.14em; }
       .pf-quick-links { width: 100%; gap: 8px; }
@@ -3438,6 +3899,10 @@
       .pf-legal { gap: 10px 14px; font-size: 10px; }
       .pf-bottom { flex-direction: column; align-items: flex-start; }
       .pf-top-btn { width: 100%; justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mf-cta-halo::before, .mf-cta-btn::after { animation: none !important; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -4445,6 +4910,46 @@
     </div>
   </footer>
 
+  <!-- ==================== FULL-SCREEN MOBILE CINEMA INTRO FILM (<= 768px ONLY) ==================== -->
+  <section id="mob-film" aria-label="Privo Privacy Introduction Film">
+    <canvas id="mf-canvas" aria-label="PRIVO"></canvas>
+    <div class="mf-vignette" aria-hidden="true"></div>
+
+    <!-- Whisper-subtle Skip button during quick crystallization -->
+    <button type="button" id="mf-skip" class="mf-skip" aria-label="Skip intro animation">Skip</button>
+
+    <!-- Minimalistic tagline directly below the PRIVO wordmark -->
+    <div class="mf-top-sub">
+      <strong>Privacy, without a trace.</strong>
+      <span>Ephemeral web tools that live only in memory.</span>
+    </div>
+
+    <!-- Hairline film progress indicator -->
+    <div class="mf-prog" aria-hidden="true"><i id="mf-prog-fill"></i></div>
+
+    <!-- Finale: Dead-center button revealed smoothly when animation completes -->
+    <div class="mf-final" id="mf-final">
+      <span class="mf-final-kicker"><i></i>Zero-Trace Web Suite</span>
+      <div class="mf-cta-halo">
+        <button type="button" class="mf-cta-btn" onclick="enterSites()">
+          <span>Explore Our Private Sites</span>
+          <span class="mf-cta-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+      <div class="mf-sub-actions">
+        <button type="button" class="mf-ghost-link" onclick="navigate('about', event)">About</button>
+        <span class="mf-sep" aria-hidden="true"></span>
+        <button type="button" class="mf-ghost-link" id="mf-replay">↺ Replay</button>
+      </div>
+    </div>
+
+    <!-- Minimalistic footer text balancing the bottom space -->
+    <div class="mf-bottom-meta">
+      <span class="mf-bm-specs">0 Databases<em>&bull;</em>0 Logins<em>&bull;</em>100% Local</span>
+      <span class="mf-bm-credit">Crafted by Radhey Bhadja</span>
+    </div>
+  </section>
+
   <!-- ==================== ELEVATED HEADER WITH GLIDING CAPSULE NAV ==================== -->
   <header id="privo-topbar">
     <a href="#home" onclick="navigate('intro', event)" class="tb-brand">
@@ -4487,6 +4992,16 @@
 
     <!-- Left Vertical Hairline Tick Ruler -->
     <div id="reel-ruler-left" class="reel-ruler-left" aria-hidden="true"></div>
+
+    <!-- Mobile-Only Floating Progress Pill Rail -->
+    <div id="reel-mob-dots" class="reel-mob-dots" aria-label="Jump to site">
+      <button type="button" class="is-active" data-dot="0" aria-label="Group Chat"></button>
+      <button type="button" data-dot="1" aria-label="1-on-1 Chat"></button>
+      <button type="button" data-dot="2" aria-label="Video Call"></button>
+      <button type="button" data-dot="3" aria-label="QR Scanner"></button>
+      <button type="button" data-dot="4" aria-label="Clipboard"></button>
+      <button type="button" data-dot="5" aria-label="OmniCast"></button>
+    </div>
 
     <!-- Continuously Scrolling Filmstrip Track (includes giant PRIVO mark above Frame 01) -->
     <div id="reel-viewport" class="reel-track-viewport">
@@ -5240,18 +5755,22 @@
     let ihLeavingTimer = null;
 
     function enterSites() {
-      const hero = document.getElementById('intro-hero');
-      if (!hero || !document.body.classList.contains('mode-intro')) {
+      const isMob = window.innerWidth <= 768;
+      const targetEl = isMob
+        ? document.getElementById('mob-film')
+        : document.getElementById('intro-hero');
+      const leaveCls = isMob ? 'mf-leaving' : 'ih-leaving';
+      if (!targetEl || !document.body.classList.contains('mode-intro')) {
         navigate('reel');
         return;
       }
-      if (hero.classList.contains('ih-leaving')) return;
-      hero.classList.add('ih-leaving');
+      if (targetEl.classList.contains(leaveCls)) return;
+      targetEl.classList.add(leaveCls);
       if (ihLeavingTimer) window.clearTimeout(ihLeavingTimer);
       ihLeavingTimer = window.setTimeout(() => {
-        hero.classList.remove('ih-leaving');
+        targetEl.classList.remove(leaveCls);
         navigate('reel');
-      }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 120 : 520);
+      }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 120 : (isMob ? 400 : 520));
     }
 
     function navigate(view, event) {
@@ -5259,6 +5778,7 @@
       if (ihLeavingTimer) { window.clearTimeout(ihLeavingTimer); ihLeavingTimer = null; }
 
       const hero = document.getElementById('intro-hero');
+      const mobFilm = document.getElementById('mob-film');
       const viewApps = document.getElementById('view-apps');
       const viewAbout = document.getElementById('view-about');
       const navIntro = document.getElementById('nav-intro');
@@ -5266,6 +5786,7 @@
       const navAbout = document.getElementById('nav-about');
 
       if (hero) hero.classList.remove('ih-leaving');
+      if (mobFilm) mobFilm.classList.remove('mf-leaving');
 
       const normalized = (!view || view === 'home' || view === 'intro')
         ? 'intro'
@@ -5294,6 +5815,7 @@
         window.scrollTo(0, 0);
         if (window.PrivoIntro && window.PrivoIntro.resume) window.PrivoIntro.resume();
         if (window.PrivoParticleFooter && window.PrivoParticleFooter.refresh) window.PrivoParticleFooter.refresh();
+        if (window.PrivoMobFilm && window.PrivoMobFilm.refresh) window.PrivoMobFilm.refresh();
       } else if (normalized === 'about') {
         activeBtn = navAbout;
         document.body.classList.remove('mode-intro', 'mode-reel');
@@ -5778,6 +6300,16 @@
         }
       }
 
+      // Wire mobile-only floating progress pill rail
+      const mobDotsWrap = document.getElementById('reel-mob-dots');
+      const mobDots = mobDotsWrap ? Array.from(mobDotsWrap.querySelectorAll('button')) : [];
+      mobDots.forEach((btn, i) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          snapToIndex(i);
+        });
+      });
+
       // Build full-width horizontal tick ruler (Spotlight)
       const bottomTicks = [];
       if (rulerH) {
@@ -5837,6 +6369,9 @@
           f.classList.toggle('is-active', act);
           f.setAttribute('tabindex', act ? '0' : '-1');
         });
+        mobDots.forEach((d, i) => {
+          d.classList.toggle('is-active', i === idx);
+        });
 
         swapText(rbName, t.name);
         swapText(rbTag, t.tag);
@@ -5844,17 +6379,34 @@
       }
 
       let prevScrollPx = 0;
+      let isTouchDragging = false;
       function applyTrackTransform(scrollPx) {
+        const isMobView = window.innerWidth <= 768;
         const vel = Math.max(-18, Math.min(18, scrollPx - prevScrollPx));
         prevScrollPx = scrollPx;
         track.style.transform = 'translate3d(0, ' + (-scrollPx).toFixed(2) + 'px, 0)';
-        // Pro cinema velocity tilt & subtle breathing depth on each frame during scroll
-        const tiltDeg = (-vel * 0.38).toFixed(2);
-        const squeeze = (1 - Math.min(0.032, Math.abs(vel) * 0.0018)).toFixed(4);
-        for (let i = 0; i < frames.length; i++) {
-          frames[i].style.transform = Math.abs(vel) > 0.25
-            ? 'rotateX(' + tiltDeg + 'deg) scale(' + squeeze + ')'
-            : '';
+
+        if (isMobView) {
+          // Butter-smooth continuous distance-based depth curve on mobile (zero choppy velocity snapping!)
+          for (let i = 0; i < frames.length; i++) {
+            const dist = (i * stepPx - scrollPx) / Math.max(1, stepPx);
+            const ad = Math.min(2.2, Math.abs(dist));
+            const sc = (1 - Math.min(0.11, ad * 0.085)).toFixed(4);
+            const rx = Math.max(-7, Math.min(7, -dist * 4.2)).toFixed(2);
+            const op = (1 - Math.min(0.56, ad * 0.42)).toFixed(3);
+            frames[i].style.transform = 'scale(' + sc + ') rotateX(' + rx + 'deg)';
+            frames[i].style.opacity = op;
+          }
+        } else {
+          // Desktop (unchanged): velocity-driven subtle cinema tilt & squeeze
+          const tiltDeg = (-vel * 0.38).toFixed(2);
+          const squeeze = (1 - Math.min(0.032, Math.abs(vel) * 0.0018)).toFixed(4);
+          for (let i = 0; i < frames.length; i++) {
+            frames[i].style.transform = Math.abs(vel) > 0.25
+              ? 'rotateX(' + tiltDeg + 'deg) scale(' + squeeze + ')'
+              : '';
+            frames[i].style.opacity = '';
+          }
         }
 
         // Smoothly fade the giant PRIVO mark as you scroll down from Frame 01
@@ -5879,13 +6431,17 @@
 
       function tickRail() {
         const diff = targetScroll - currentScroll;
-        if (Math.abs(diff) < 0.35 || prefersReduced()) {
+        const isMobView = window.innerWidth <= 768;
+        const eps = isMobView ? 0.25 : 0.35;
+        if (Math.abs(diff) < eps || prefersReduced()) {
           currentScroll = targetScroll;
           applyTrackTransform(currentScroll);
           railRaf = null;
           return;
         }
-        currentScroll += diff * 0.125;
+        // Silky responsive tracking while dragging on mobile, springy glide on release!
+        const ease = isMobView ? (isTouchDragging ? 0.34 : 0.115) : 0.125;
+        currentScroll += diff * ease;
         applyTrackTransform(currentScroll);
         railRaf = window.requestAnimationFrame(tickRail);
       }
@@ -6202,24 +6758,69 @@
         else if (e.deltaY < -28 && infosOpen) setInfosOpen(false);
       }, { passive: true });
 
-      // Touch drag momentum on mobile reel
+      // iOS-grade inertial touch drag + rubber-band bounds on mobile reel
       let dragStartY = 0;
       let dragStartScroll = 0;
+      let lastTouchY = 0;
+      let lastTouchT = 0;
+      let touchVel = 0;
+      let touchMoved = false;
+
       if (viewport) {
         viewport.addEventListener('touchstart', (e) => {
-          if (spotlightOpen) return;
+          if (spotlightOpen || !e.touches[0]) return;
+          isTouchDragging = true;
+          touchMoved = false;
           dragStartY = e.touches[0].clientY;
+          lastTouchY = dragStartY;
+          lastTouchT = performance.now();
           dragStartScroll = targetScroll;
+          touchVel = 0;
           if (snapTimer) window.clearTimeout(snapTimer);
         }, { passive: true });
+
         viewport.addEventListener('touchmove', (e) => {
-          if (spotlightOpen) return;
-          const dy = dragStartY - e.touches[0].clientY;
-          targetScroll = Math.max(0, Math.min(maxScrollPx, dragStartScroll + dy * 1.15));
+          if (spotlightOpen || !e.touches[0]) return;
+          if (e.cancelable) e.preventDefault();
+          const y = e.touches[0].clientY;
+          const now = performance.now();
+          const dt = Math.max(8, now - lastTouchT);
+          const instVel = (lastTouchY - y) / dt; // px per ms
+          touchVel = touchVel * 0.45 + instVel * 0.55;
+          lastTouchY = y;
+          lastTouchT = now;
+
+          const dy = dragStartY - y;
+          if (Math.abs(dy) > 4) touchMoved = true;
+
+          let next = dragStartScroll + dy * 1.05;
+          // Silky rubber-band resistance past first/last frame
+          if (next < 0) next = next * 0.26;
+          else if (next > maxScrollPx) next = maxScrollPx + (next - maxScrollPx) * 0.26;
+
+          targetScroll = next;
           ensureRailLoop();
-        }, { passive: true });
+        }, { passive: false });
+
         viewport.addEventListener('touchend', () => {
-          if (!spotlightOpen) scheduleSnap();
+          if (spotlightOpen) return;
+          isTouchDragging = false;
+          if (!touchMoved) {
+            targetScroll = Math.max(0, Math.min(maxScrollPx, targetScroll));
+            ensureRailLoop();
+            return;
+          }
+          // Project flick inertia to the intended card & glide cleanly into place!
+          const clampedVel = Math.max(-2.2, Math.min(2.2, touchVel));
+          const projected = targetScroll + clampedVel * 235;
+          let targetIdx = Math.round(projected / stepPx);
+          // Ensure a quick deliberate swipe always advances at least 1 card
+          if (Math.abs(clampedVel) > 0.42 && targetIdx === activeIdx) {
+            targetIdx += clampedVel > 0 ? 1 : -1;
+          }
+          targetIdx = Math.max(0, Math.min(COUNT - 1, targetIdx));
+          targetScroll = targetIdx * stepPx;
+          ensureRailLoop();
         }, { passive: true });
       }
 
@@ -6288,10 +6889,14 @@
       let prevX = -9999, prevY = -9999;
       let paraTX = 0, paraTY = 0, paraCX = 0, paraCY = 0;
 
+      let isMobileHero = false;
+
       function buildHeroDots() {
+        if (window.innerWidth <= 768) return;
         const rect = hero.getBoundingClientRect();
         W = Math.max(300, Math.round(rect.width));
         H = Math.max(360, Math.round(rect.height));
+        isMobileHero = false;
         dpr = Math.min(2, window.devicePixelRatio || 1);
         canvas.width = Math.round(W * dpr);
         canvas.height = Math.round(H * dpr);
@@ -6304,7 +6909,7 @@
         octx.clearRect(0, 0, W, H);
         octx.fillStyle = '#FFFFFF';
 
-        // Fit colossal uppercase "PRIVO" across ~88% of viewport width right across center!
+        // Desktop (unchanged): colossal uppercase "PRIVO" across ~88% width behind face
         let fs = Math.min(H * 0.42, W * 0.28);
         octx.font = '800 ' + fs.toFixed(1) + 'px "Plus Jakarta Sans", system-ui, sans-serif';
         const mw = octx.measureText('PRIVO').width || 1;
@@ -6315,9 +6920,9 @@
         octx.fillText('PRIVO', W / 2, H * 0.485);
 
         const img = octx.getImageData(0, 0, W, H).data;
-        const stepX = W < 520 ? 4.4 : W < 960 ? 5.4 : 6.2;
+        const stepX = W < 960 ? 5.4 : 6.2;
         const stepY = stepX * 0.866;
-        const r = W < 520 ? 1.2 : W < 960 ? 1.45 : 1.65;
+        const r = W < 960 ? 1.45 : 1.65;
 
         dots = [];
         let row = 0;
@@ -6380,11 +6985,19 @@
           ctx.fill();
         }
 
-        // Translucent frosted white halftone dots letting the editorial portrait breathe through!
-        draw(bSoft,   'rgba(255, 255, 255, 0.44)', 0.96);
-        draw(bMid,    'rgba(255, 255, 255, 0.68)', 1.04);
-        draw(bBright, 'rgba(244, 240, 255, 0.92)', 1.16);
-        draw(bHot,    'rgba(255, 255, 255, 1.0)',  1.30);
+        if (isMobileHero) {
+          // Luminous editorial halftone masthead on mobile with crisp contrast & violet shimmer
+          draw(bSoft,   'rgba(232, 224, 255, 0.72)', 0.96);
+          draw(bMid,    'rgba(255, 255, 255, 0.94)', 1.05);
+          draw(bBright, 'rgba(196, 181, 253, 0.98)', 1.18);
+          draw(bHot,    'rgba(253, 186, 116, 1.0)',  1.32);
+        } else {
+          // Translucent frosted white halftone dots letting the editorial portrait breathe through!
+          draw(bSoft,   'rgba(255, 255, 255, 0.44)', 0.96);
+          draw(bMid,    'rgba(255, 255, 255, 0.68)', 1.04);
+          draw(bBright, 'rgba(244, 240, 255, 0.92)', 1.16);
+          draw(bHot,    'rgba(255, 255, 255, 1.0)',  1.30);
+        }
       }
 
       function tick(ts) {
@@ -6394,17 +7007,19 @@
         }
         tSec = ts || tSec + 16;
 
-        // Smooth subtle photo depth parallax
+        // Smooth subtle photo depth parallax (clamped gently on mobile to preserve feathered edges)
         paraCX += (paraTX - paraCX) * 0.06;
         paraCY += (paraTY - paraCY) * 0.06;
-        const pTf = 'translate3d(' + (-paraCX * 14).toFixed(1) + 'px, ' + (-paraCY * 10).toFixed(1) + 'px, 0) scale(1.02)';
+        const pScaleX = isMobileHero ? 5 : 14;
+        const pScaleY = isMobileHero ? 3 : 10;
+        const pTf = 'translate3d(' + (-paraCX * pScaleX).toFixed(1) + 'px, ' + (-paraCY * pScaleY).toFixed(1) + 'px, 0) scale(1.02)';
         if (photoLayer) photoLayer.style.transform = pTf;
         if (fgLayer) fgLayer.style.transform = pTf;
 
         // Crisp organic bubble dispersion right inside PRIVO (exact Dribbble video feel!)
-        const radius = W < 520 ? 44 : W < 960 ? 58 : 74;
+        const radius = isMobileHero ? 48 : W < 960 ? 58 : 74;
         const r2 = radius * radius;
-        const maxPush = W < 520 ? 30 : W < 960 ? 44 : 58;
+        const maxPush = isMobileHero ? 26 : W < 960 ? 44 : 58;
 
         pointer.vx *= 0.82;
         pointer.vy *= 0.82;
@@ -6439,6 +7054,10 @@
       }
 
       function resume() {
+        if (window.innerWidth <= 768) {
+          if (raf) { window.cancelAnimationFrame(raf); raf = null; }
+          return;
+        }
         buildHeroDots();
         if (!prefersReduced() && !raf && document.body.classList.contains('mode-intro')) {
           raf = window.requestAnimationFrame(tick);
@@ -6826,6 +7445,337 @@
       }
 
       window.PrivoAbout = { animateCounts };
+    })();
+
+    /* ==================== FULL-SCREEN MOBILE CINEMA INTRO FILM (<= 768px) ==================== */
+    (function () {
+      const film = document.getElementById('mob-film');
+      const canvas = document.getElementById('mf-canvas');
+      if (!film || !canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const skipBtn = document.getElementById('mf-skip');
+      const replayBtn = document.getElementById('mf-replay');
+      const progFill = document.getElementById('mf-prog-fill');
+
+      const DURATION = 2650; // Crisp minimal crystallization -> PRIVO lifts -> CTA + minimal text
+      const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+      const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+      const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+      const prefersReduced = () =>
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobIntro = () =>
+        window.innerWidth <= 768 && document.body.classList.contains('mode-intro');
+
+      let W = 0, H = 0, dpr = 1;
+      let raf = null;
+      let startAt = 0;
+      let ended = false;
+      let booted = false;
+      let waitObserver = null;
+
+      let wordTargets = []; // Dense hex halftone PRIVO dots
+      let dustSeeds = [];   // Delicate ambient floating dust
+      const ptr = { x: -9999, y: -9999, active: false };
+
+      function buildAssets() {
+        const r = film.getBoundingClientRect();
+        if (r.width < 40 || r.height < 40) return;
+        W = Math.round(r.width);
+        H = Math.round(r.height);
+        dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Rasterize razor-sharp PRIVO wordmark into dense hex halftone targets
+        const off = document.createElement('canvas');
+        off.width = W;
+        off.height = H;
+        const octx = off.getContext('2d');
+        octx.fillStyle = '#FFFFFF';
+        let fs = Math.min(W * 0.29, H * 0.145);
+        octx.font = '800 ' + fs.toFixed(1) + 'px "Plus Jakarta Sans", system-ui, sans-serif';
+        const mw = octx.measureText('PRIVO').width || 1;
+        fs = fs * Math.min(1.06, (W * 0.86) / mw);
+        octx.font = '800 ' + fs.toFixed(1) + 'px "Plus Jakarta Sans", system-ui, sans-serif';
+        octx.textAlign = 'center';
+        octx.textBaseline = 'middle';
+        octx.fillText('PRIVO', W * 0.5, H * 0.5);
+
+        const data = octx.getImageData(0, 0, W, H).data;
+        const stepX = W < 430 ? 3.5 : 4.2;
+        const stepY = stepX * 0.866;
+        wordTargets = [];
+        let row = 0;
+        for (let y = stepY * 0.5; y < H; y += stepY, row++) {
+          const xo = (row % 2) * (stepX * 0.5);
+          for (let x = xo; x < W; x += stepX) {
+            const ix = Math.round(x), iy = Math.round(y);
+            if (ix < 0 || ix >= W || iy < 0 || iy >= H) continue;
+            if (data[(iy * W + ix) * 4 + 3] > 125) {
+              wordTargets.push({
+                ox: x - W * 0.5,
+                hy: y - H * 0.5,
+                x: x,
+                y: y,
+                vx: 0,
+                vy: 0,
+                col: x / W,
+                ph: Math.sin(x * 0.045 + y * 0.032) * 3.14,
+              });
+            }
+          }
+        }
+
+        dustSeeds = [];
+        for (let i = 0; i < 34; i++) {
+          dustSeeds.push({
+            x: Math.random(),
+            y: Math.random(),
+            spd: 6 + (i % 5) * 2.2,
+            tw: Math.random() * Math.PI * 2,
+            sz: 0.75 + Math.random() * 0.6,
+          });
+        }
+      }
+
+      function finishFilm() {
+        if (ended) return;
+        ended = true;
+        film.classList.add('mf-ended');
+        if (progFill) progFill.style.transform = 'scaleX(1)';
+      }
+
+      function renderFrame(now) {
+        if (!isMobIntro()) {
+          raf = null;
+          return;
+        }
+        const rawT = ended ? DURATION + (now - startAt) : (now - startAt);
+        const t = ended ? DURATION : Math.min(DURATION, rawT);
+        const sec = now * 0.001;
+
+        if (!ended && progFill) {
+          progFill.style.transform = 'scaleX(' + clamp01(t / DURATION).toFixed(4) + ')';
+        }
+        if (!ended && t >= 2250) finishFilm();
+
+        // 1. Velvety obsidian backdrop + serene breathing violet-amber aurora
+        ctx.fillStyle = '#040407';
+        ctx.fillRect(0, 0, W, H);
+
+        const cx = W * 0.5;
+        const liftP = easeInOutCubic(clamp01((t - 1550) / 880));
+        const auroraY = H * (0.46 - 0.145 * liftP);
+        const pulse = 0.86 + 0.14 * Math.sin(sec * 1.05);
+
+        const bg1 = ctx.createRadialGradient(
+          cx - W * 0.16 + Math.sin(sec * 0.42) * 22,
+          auroraY - 30 + Math.cos(sec * 0.34) * 14,
+          10,
+          cx,
+          auroraY,
+          Math.max(W, H) * 0.58
+        );
+        bg1.addColorStop(0, 'rgba(124, 58, 237, ' + (0.34 * pulse).toFixed(3) + ')');
+        bg1.addColorStop(0.45, 'rgba(67, 56, 202, ' + (0.14 * pulse).toFixed(3) + ')');
+        bg1.addColorStop(1, 'rgba(4, 4, 7, 0)');
+        ctx.fillStyle = bg1;
+        ctx.fillRect(0, 0, W, H);
+
+        const bg2 = ctx.createRadialGradient(
+          cx + W * 0.28 + Math.cos(sec * 0.36) * 18,
+          auroraY + 115,
+          8,
+          cx + W * 0.18,
+          auroraY + 95,
+          W * 0.72
+        );
+        bg2.addColorStop(0, 'rgba(251, 146, 60, ' + (0.15 * pulse).toFixed(3) + ')');
+        bg2.addColorStop(1, 'rgba(4, 4, 7, 0)');
+        ctx.fillStyle = bg2;
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. Subtle opening sonar pulse behind PRIVO crystallization
+        if (t < 1550) {
+          const rt = clamp01(t / 1450);
+          ctx.strokeStyle = 'rgba(196, 181, 253, ' + ((1 - rt) * 0.32).toFixed(3) + ')';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.arc(cx, H * 0.46, easeOutExpo(rt) * W * 0.72, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // 3. Swirling luminous halftone "PRIVO" crystallizing straight into place -> crown lift -> touch scatter
+        const formP = easeOutExpo(clamp01(t / 1480));
+        const wordY = H * (0.46 - 0.175 * liftP); // glides cleanly up to 28.5% above minimal text & button
+        const wordSc = 1 - 0.05 * liftP;
+        const sheenX = ((t - 1050) / 1050) * (W * 1.4) - W * 0.2;
+        const rad = 54, r2 = rad * rad;
+
+        for (let i = 0; i < wordTargets.length; i++) {
+          const d = wordTargets[i];
+          const gx = cx + d.ox * wordSc;
+          const gy = wordY + d.hy * wordSc;
+
+          let dx, dy;
+          if (!ended && formP < 0.999) {
+            const spread = 1 - formP;
+            const swAng = spread * 2.0 + d.ph;
+            const offR = spread * (W * 0.44 + Math.abs(d.ox) * 0.58);
+            dx = gx + Math.cos(swAng) * offR;
+            dy = gy + Math.sin(swAng) * offR * 0.62;
+            d.x = dx;
+            d.y = dy;
+            d.vx = 0;
+            d.vy = 0;
+          } else {
+            let tx = gx, ty = gy;
+            if (ptr.active) {
+              const ex = gx - ptr.x;
+              const ey = gy - ptr.y;
+              const d2 = ex * ex + ey * ey;
+              if (d2 < r2 && d2 > 0.01) {
+                const dist = Math.sqrt(d2);
+                const push = Math.pow(1 - dist / rad, 1.35) * 32;
+                tx = gx + (ex / dist) * push;
+                ty = gy + (ey / dist) * push;
+              }
+            }
+            d.vx = (d.vx + (tx - d.x) * 0.14) * 0.72;
+            d.vy = (d.vy + (ty - d.y) * 0.14) * 0.72;
+            d.x += d.vx;
+            d.y += d.vy;
+            dx = d.x;
+            dy = d.y;
+          }
+
+          const disp = Math.abs(dx - gx) + Math.abs(dy - gy);
+          const sheen = Math.max(0, 1 - Math.abs(dx - sheenX) / 56);
+          const shimmer = 0.8 + 0.2 * Math.sin(sec * 2.1 + d.ph);
+          const baseA = Math.min(1, formP * 1.45) * shimmer;
+
+          if (disp > 4 || sheen > 0.42) {
+            ctx.fillStyle = 'rgba(255, 255, 255, ' + Math.min(1, baseA + 0.14).toFixed(3) + ')';
+          } else if (d.col < 0.34) {
+            ctx.fillStyle = 'rgba(210, 198, 255, ' + baseA.toFixed(3) + ')';
+          } else if (d.col < 0.68) {
+            ctx.fillStyle = 'rgba(255, 255, 255, ' + baseA.toFixed(3) + ')';
+          } else {
+            ctx.fillStyle = 'rgba(253, 200, 145, ' + baseA.toFixed(3) + ')';
+          }
+
+          const rr = (disp > 4 ? 1.55 : sheen > 0.3 ? 1.36 : 1.1) * (0.72 + 0.28 * formP);
+          ctx.beginPath();
+          ctx.arc(dx, dy, rr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 4. Whisper-quiet drifting ambient starlight dust
+        const da = clamp01(t / 1200) * 0.34;
+        for (let i = 0; i < dustSeeds.length; i++) {
+          const p = dustSeeds[i];
+          const px = (p.x * W + sec * p.spd) % W;
+          const py = p.y * H + Math.sin(sec * 0.55 + p.tw) * 14;
+          const a = da * (0.35 + 0.65 * Math.sin(sec * 1.6 + p.tw));
+          ctx.fillStyle = 'rgba(255, 255, 255, ' + a.toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(px, py, p.sz, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        raf = window.requestAnimationFrame(renderFrame);
+      }
+
+      function startPlayback() {
+        if (!isMobIntro()) return;
+        buildAssets();
+        ended = false;
+        film.classList.remove('mf-ended', 'mf-leaving');
+        if (progFill) progFill.style.transform = 'scaleX(0)';
+        if (prefersReduced()) {
+          startAt = performance.now() - DURATION;
+          finishFilm();
+        } else {
+          startAt = performance.now();
+        }
+        if (!raf) raf = window.requestAnimationFrame(renderFrame);
+      }
+
+      function bootWhenReady() {
+        if (!isMobIntro()) return;
+        if (document.documentElement.classList.contains('pl-active')) {
+          if (waitObserver) return;
+          waitObserver = new MutationObserver(() => {
+            if (!document.documentElement.classList.contains('pl-active')) {
+              waitObserver.disconnect();
+              waitObserver = null;
+              booted = true;
+              startPlayback();
+            }
+          });
+          waitObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+        } else if (!booted) {
+          booted = true;
+          startPlayback();
+        }
+      }
+
+      function skipToEnd() {
+        if (!isMobIntro()) return;
+        startAt = performance.now() - DURATION;
+        finishFilm();
+        if (!raf) raf = window.requestAnimationFrame(renderFrame);
+      }
+
+      if (skipBtn) skipBtn.addEventListener('click', skipToEnd);
+      if (replayBtn) replayBtn.addEventListener('click', startPlayback);
+
+      const setPtr = (e) => {
+        const touch = e.touches && e.touches[0];
+        if (!touch || !ended) return;
+        const r = canvas.getBoundingClientRect();
+        ptr.x = touch.clientX - r.left;
+        ptr.y = touch.clientY - r.top;
+        ptr.active = true;
+      };
+      canvas.addEventListener('touchstart', setPtr, { passive: true });
+      canvas.addEventListener('touchmove', setPtr, { passive: true });
+      canvas.addEventListener('touchend', () => { ptr.active = false; }, { passive: true });
+
+      function refresh() {
+        if (!isMobIntro()) {
+          if (raf) { window.cancelAnimationFrame(raf); raf = null; }
+          return;
+        }
+        if (!booted) bootWhenReady();
+        else {
+          buildAssets();
+          if (!raf) raf = window.requestAnimationFrame(renderFrame);
+        }
+      }
+
+      window.addEventListener('resize', () => {
+        if (isMobIntro()) {
+          buildAssets();
+          if (!booted) bootWhenReady();
+          else if (!raf) raf = window.requestAnimationFrame(renderFrame);
+        } else if (raf) {
+          window.cancelAnimationFrame(raf);
+          raf = null;
+        }
+      }, { passive: true });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          if (isMobIntro()) buildAssets();
+        });
+      }
+
+      window.PrivoMobFilm = { refresh, replay: startPlayback, skip: skipToEnd };
+      bootWhenReady();
     })();
   </script>
 </body>
