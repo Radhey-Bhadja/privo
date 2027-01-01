@@ -3906,31 +3906,6 @@
         color: rgba(212, 212, 216, 0.52);
       }
 
-      /* Thin bottom hairline progress indicator (hidden once finale settles) */
-      .mf-prog {
-        position: absolute;
-        left: 22px;
-        right: 22px;
-        bottom: max(18px, env(safe-area-inset-bottom, 0px) + 12px);
-        height: 1px;
-        background: rgba(255, 255, 255, 0.08);
-        overflow: hidden;
-        z-index: 6;
-        transition: opacity 0.4s ease;
-      }
-      .mf-prog i {
-        display: block;
-        height: 100%;
-        width: 100%;
-        transform-origin: left center;
-        transform: scaleX(0);
-        background: rgba(250, 250, 250, 0.7);
-      }
-      #mob-film.mf-ended .mf-prog {
-        opacity: 0;
-        pointer-events: none;
-      }
-
       /* FINALE: Dead-center clean smoked-glass Swipe Pill (zero fake neon halos) */
       .mf-final {
         position: absolute;
@@ -5267,9 +5242,6 @@
       <span>Built for quiet conversations.</span>
       <em>Chat &bull; Calls &bull; File Sharing</em>
     </div>
-
-    <!-- Bottom 1px hairline progress -->
-    <div class="mf-prog" aria-hidden="true"><i id="mf-prog-fill"></i></div>
 
     <!-- Finale: Pure monochrome smoked-glass Swipe Pill -->
     <div class="mf-final" id="mf-final">
@@ -7823,7 +7795,6 @@
       if (!film || !canvas) return;
       const ctx = canvas.getContext('2d');
 
-      const progFill = document.getElementById('mf-prog-fill');
       const calib = document.getElementById('mf-calib');
       const calibPct = document.getElementById('mf-calib-pct');
       const calibBar = document.getElementById('mf-calib-bar');
@@ -8039,7 +8010,6 @@
         ended = true;
         film.classList.add('mf-ended');
         syncBeats(99999);
-        if (progFill) progFill.style.transform = 'scaleX(1)';
       }
 
       function renderFrame(now) {
@@ -8061,9 +8031,6 @@
         const t = ended ? DURATION : Math.min(DURATION, rawT);
         const sec = now * 0.001;
 
-        if (!ended && progFill) {
-          progFill.style.transform = 'scaleX(' + clamp01(t / DURATION).toFixed(4) + ')';
-        }
         if (!ended) syncBeats(t);
         if (!ended && t >= 4880) finishFilm();
 
@@ -8197,7 +8164,6 @@
         buildAssets();
         ended = false;
         film.classList.remove('mf-ended', 'mf-leaving');
-        if (progFill) progFill.style.transform = 'scaleX(0)';
         syncBeats(0);
         if (prefersReduced()) {
           startAt = performance.now() - DURATION;
