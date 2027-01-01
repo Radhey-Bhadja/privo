@@ -3553,6 +3553,43 @@
         pointer-events: none;
       }
 
+      /* Mobile slide-in sheet transition: Sites glides in from right while #mob-film parallax-exits left */
+      @keyframes mf-push-out {
+        0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+        100% { transform: translate3d(-28%, 0, 0) scale(0.965); opacity: 0.4; }
+      }
+      @keyframes mf-push-in {
+        0%   { transform: translate3d(100%, 0, 0); }
+        100% { transform: translate3d(0, 0, 0); }
+      }
+      body.mf-slide-active #mob-film {
+        display: block !important;
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        z-index: 20;
+        background: #09090D;
+        overflow: hidden;
+        pointer-events: none;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        will-change: transform, opacity;
+        animation: mf-push-out 0.64s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      body.mf-slide-active #reel-shell {
+        z-index: 30;
+        box-shadow: -28px 0 72px rgba(0, 0, 0, 0.85), -1px 0 0 rgba(255, 255, 255, 0.16);
+        will-change: transform;
+        animation: mf-push-in 0.64s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      body.mf-slide-active #privo-topbar {
+        z-index: 85;
+        box-shadow: -28px 0 72px rgba(0, 0, 0, 0.45);
+        will-change: transform;
+        animation: mf-push-in 0.64s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
       /* Full-screen Retina 60fps Canvas (fixed viewport lock prevents DPR drift) */
       #mf-canvas {
         position: fixed;
@@ -4043,6 +4080,15 @@
         background: rgba(255, 255, 255, 0.88);
         color: #09090B;
         text-shadow: none;
+      }
+      .mf-swipe-knob svg {
+        width: 20px;
+        height: 20px;
+        display: block;
+        filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.35));
+      }
+      .mf-swipe-track.is-done .mf-swipe-knob svg {
+        filter: none;
       }
 
       /* Faded minimalistic bottom footer */
@@ -5262,7 +5308,7 @@
       <div class="mf-swipe-track" id="mf-swipe-track" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Slide right to open sites">
         <div class="mf-swipe-fill" id="mf-swipe-fill" aria-hidden="true"></div>
         <span class="mf-swipe-label" id="mf-swipe-label"><span>Slide to open sites</span></span>
-        <span class="mf-swipe-knob" id="mf-swipe-knob" aria-hidden="true">→</span>
+        <span class="mf-swipe-knob" id="mf-swipe-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6L15.5 12L9.5 18" /></svg></span>
       </div>
     </div>
 
@@ -6089,13 +6135,33 @@
     }
 
     let ihLeavingTimer = null;
+    let mfSlideTimer = null;
 
     function enterSites() {
       const isMob = window.innerWidth <= 768;
-      const targetEl = isMob
-        ? document.getElementById('mob-film')
-        : document.getElementById('intro-hero');
-      const leaveCls = isMob ? 'mf-leaving' : 'ih-leaving';
+      if (isMob) {
+        const mobFilm = document.getElementById('mob-film');
+        if (!mobFilm || !document.body.classList.contains('mode-intro')) {
+          navigate('reel');
+          return;
+        }
+        if (document.body.classList.contains('mf-slide-active')) return;
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+          navigate('reel');
+          return;
+        }
+        if (mfSlideTimer) window.clearTimeout(mfSlideTimer);
+        document.body.classList.add('mf-slide-active');
+        navigate('reel');
+        mfSlideTimer = window.setTimeout(() => {
+          document.body.classList.remove('mf-slide-active');
+          mfSlideTimer = null;
+        }, 660);
+        return;
+      }
+      const targetEl = document.getElementById('intro-hero');
+      const leaveCls = 'ih-leaving';
       if (!targetEl || !document.body.classList.contains('mode-intro')) {
         navigate('reel');
         return;
@@ -6106,12 +6172,22 @@
       ihLeavingTimer = window.setTimeout(() => {
         targetEl.classList.remove(leaveCls);
         navigate('reel');
-      }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 120 : (isMob ? 400 : 520));
+      }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 120 : 520);
     }
 
     function navigate(view, event) {
       if (event) event.preventDefault();
       if (ihLeavingTimer) { window.clearTimeout(ihLeavingTimer); ihLeavingTimer = null; }
+      const nextNorm = (!view || view === 'home' || view === 'intro')
+        ? 'intro'
+        : (view === 'sites' || view === 'apps' || view === 'reel' || view === 'grid')
+          ? 'reel'
+          : view;
+      if (nextNorm !== 'reel' && mfSlideTimer) {
+        window.clearTimeout(mfSlideTimer);
+        mfSlideTimer = null;
+        document.body.classList.remove('mf-slide-active');
+      }
 
       const hero = document.getElementById('intro-hero');
       const mobFilm = document.getElementById('mob-film');
@@ -8214,11 +8290,14 @@
       let maxDrag = 0;
       const labelSpan = swipeLabel ? swipeLabel.querySelector('span') : null;
 
+      const CHEVRON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6L15.5 12L9.5 18" /></svg>';
+      const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12.5L10.2 16.2L17.5 8.5" /></svg>';
+
       function resetSwipeVisual() {
         if (!swipeTrack || !swipeKnob || !swipeFill || !swipeLabel) return;
         swipeTrack.classList.remove('is-dragging', 'is-done');
         swipeKnob.style.transform = 'translate3d(0, 0, 0)';
-        swipeKnob.textContent = '→';
+        swipeKnob.innerHTML = CHEVRON_SVG;
         swipeFill.style.width = '56px';
         swipeLabel.style.opacity = '1';
         if (labelSpan) labelSpan.textContent = 'Slide to open sites';
@@ -8234,7 +8313,7 @@
         const travel = tr ? Math.max(0, tr.width - 58) : maxDrag;
         if (swipeKnob) {
           swipeKnob.style.transform = 'translate3d(' + travel.toFixed(1) + 'px, 0, 0)';
-          swipeKnob.textContent = '✓';
+          swipeKnob.innerHTML = CHECK_SVG;
         }
         if (swipeFill) swipeFill.style.width = '100%';
         if (swipeLabel) swipeLabel.style.opacity = '0';
