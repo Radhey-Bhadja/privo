@@ -3564,6 +3564,46 @@
         touch-action: none;
       }
 
+      /* Monumental faded background watermarks at top & bottom (mobile only, EGYPT-style) */
+      .mf-wm {
+        position: absolute;
+        left: 0;
+        right: 0;
+        z-index: 3;
+        text-align: center;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        font-size: clamp(4.2rem, 22.5vw, 6.6rem);
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 0.84;
+        text-transform: uppercase;
+        white-space: nowrap;
+        pointer-events: none;
+        user-select: none;
+        -webkit-user-select: none;
+        overflow: hidden;
+        opacity: 0;
+        transform: translate3d(0, 0, 0);
+        transition: opacity 1s cubic-bezier(0.19, 1, 0.22, 1) 0.1s;
+      }
+      #mob-film.mf-ended .mf-wm {
+        opacity: 1;
+      }
+      .mf-wm-top {
+        top: max(12px, env(safe-area-inset-top, 0px) + 6px);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.115) 0%, rgba(196, 181, 253, 0.055) 62%, transparent 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .mf-wm-bottom {
+        bottom: max(12px, env(safe-area-inset-bottom, 0px) + 8px);
+        background: linear-gradient(0deg, rgba(255, 255, 255, 0.11) 0%, rgba(196, 181, 253, 0.05) 64%, transparent 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
       /* Subtle cinema vignette frame */
       .mf-vignette {
         position: absolute;
@@ -5038,6 +5078,10 @@
     <canvas id="mf-canvas" aria-label="PRIVO"></canvas>
     <div class="mf-grid" aria-hidden="true"></div>
     <div class="mf-vignette" aria-hidden="true"></div>
+
+    <!-- Monumental faded top & bottom watermarks matching EGYPT reference -->
+    <div class="mf-wm mf-wm-top" aria-hidden="true">Private</div>
+    <div class="mf-wm mf-wm-bottom" aria-hidden="true">Secure</div>
 
     <!-- Faded minimalistic top text -->
     <div class="mf-top-faded" aria-hidden="true">Privo &bull; Web Privacy Suite</div>
@@ -7745,20 +7789,39 @@
         if (!ended) syncBeats(t);
         if (!ended && t >= 4680) finishFilm();
 
-        // 1. Matte zinc-950 architectural surface (zero neon, zero purple/green blobs)
-        ctx.fillStyle = '#09090B';
+        // 1. Exact obsidian-violet-warm theme match with Sites (#reel-shell)
+        ctx.fillStyle = '#09090D';
         ctx.fillRect(0, 0, W, H);
 
         const cx = W * 0.5;
         const liftP = easeInOutQuart(clamp01((t - 3850) / 920));
         const wordY = H * (0.45 - 0.16 * liftP);
 
-        // Single ultra-subtle neutral overhead studio wash
-        const topWash = ctx.createRadialGradient(cx, 0, 12, cx, H * 0.18, Math.max(W, H) * 0.72);
-        topWash.addColorStop(0, 'rgba(255, 255, 255, 0.055)');
-        topWash.addColorStop(0.55, 'rgba(255, 255, 255, 0.015)');
-        topWash.addColorStop(1, 'rgba(9, 9, 11, 0)');
-        ctx.fillStyle = topWash;
+        const violetWash = ctx.createRadialGradient(
+          W * 0.18,
+          H * 0.24,
+          10,
+          W * 0.18,
+          H * 0.24,
+          Math.max(W, H) * 0.62
+        );
+        violetWash.addColorStop(0, 'rgba(124, 58, 237, 0.175)');
+        violetWash.addColorStop(0.55, 'rgba(99, 102, 241, 0.055)');
+        violetWash.addColorStop(1, 'rgba(9, 9, 13, 0)');
+        ctx.fillStyle = violetWash;
+        ctx.fillRect(0, 0, W, H);
+
+        const warmWash = ctx.createRadialGradient(
+          W * 0.86,
+          H * 0.78,
+          10,
+          W * 0.86,
+          H * 0.78,
+          Math.max(W, H) * 0.54
+        );
+        warmWash.addColorStop(0, 'rgba(234, 88, 12, 0.085)');
+        warmWash.addColorStop(1, 'rgba(9, 9, 13, 0)');
+        ctx.fillStyle = warmWash;
         ctx.fillRect(0, 0, W, H);
 
         // 2. Act II -> III -> Finale: Crisp pure monochrome #FAFAFA halftone PRIVO
@@ -7824,7 +7887,7 @@
               const bp = easeInOutQuart(clamp01((shutterP - b * 0.08) / 0.84));
               const hRem = bh * (1 - bp);
               if (hRem > 0.5) {
-                ctx.fillStyle = '#09090B';
+                ctx.fillStyle = '#09090D';
                 ctx.fillRect(0, startY + b * bh, W, hRem + 1);
                 ctx.fillStyle = 'rgba(255, 255, 255, ' + (0.08 * (1 - bp)).toFixed(3) + ')';
                 ctx.fillRect(22, startY + b * bh + hRem, W - 44, 1);
@@ -7947,8 +8010,8 @@
           dragging = false;
           swipeTrack.classList.remove('is-dragging');
           const p = maxDrag > 0 ? curX / maxDrag : 0;
-          // Mobile view: SWIPE ONLY — plain taps give a subtle horizontal hint, never redirect
-          if (p >= 0.65) {
+          // Mobile view: SWIPE ONLY — open Sites cleanly once dragged 60%+
+          if (p >= 0.60) {
             completeSwipe();
           } else if (curX < 10) {
             swipeKnob.style.transform = 'translate3d(14px, 0, 0)';
